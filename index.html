@@ -68,6 +68,7 @@ h1,h2,h3,h4{font-family:var(--f-head);font-weight:600;line-height:1.3;color:var(
 @keyframes spin{to{transform:rotate(360deg)}}
 .icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid transparent;background:none;display:inline-grid;place-items:center;cursor:pointer;color:var(--muted);transition:.15s}
 .icon-btn:hover{background:var(--line-2);color:var(--text)}
+.icon-btn.on{color:var(--teal);background:var(--teal-50)}
 .icon-btn.danger:hover{background:var(--red-50);color:var(--red)}
 .icon-btn .msr{font-size:20px}
 
@@ -853,6 +854,36 @@ tr.tr-todo td{background:#fffbeb}.tr-todo-t{color:#b45309;font-weight:600}
 .pf-ck{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:14px}.pf-ck input{width:18px;height:18px;accent-color:#0e7c86}
 .pf-secret{margin-top:14px;padding:12px 14px;border-radius:12px;border:1.5px solid #f2c48d;background:#fffaf2}
 .pf-secret-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:8px}.pf-secret-h .msr{color:#c2410c}.pf-secret-h small{color:#9a3412;font-size:12.5px}
+/* ภาพเลื่อนประกาศหน้าแรก (build 2569-11-29.1): 3 รูป รูปกลางใหญ่ ซ้าย-ขวาเล็กกว่า หมุนสลับอัตโนมัติ */
+.ann-slider{position:relative;margin:-14px 0 22px}
+.sl-stage{position:relative;height:350px;overflow:hidden}
+.sl-item{position:absolute;top:14%;height:70%;left:33%;width:34%;opacity:0;z-index:1;border:0;padding:0;margin:0;cursor:pointer;
+  border-radius:18px;overflow:hidden;background:#0b2545;box-shadow:var(--sh-2);transition:left .6s cubic-bezier(.4,.1,.2,1),top .6s cubic-bezier(.4,.1,.2,1),width .6s cubic-bezier(.4,.1,.2,1),height .6s cubic-bezier(.4,.1,.2,1),opacity .5s,filter .5s;pointer-events:none}
+.sl-item.pos-c{left:21%;width:58%;top:2%;height:92%;opacity:1;z-index:3;pointer-events:auto;box-shadow:var(--sh-3)}
+.sl-item.pos-l{left:1%;opacity:.8;z-index:2;pointer-events:auto;filter:saturate(.85) brightness(.9)}
+.sl-item.pos-r{left:65%;opacity:.8;z-index:2;pointer-events:auto;filter:saturate(.85) brightness(.9)}
+.sl-item.pos-l:hover,.sl-item.pos-r:hover{opacity:1;filter:none}
+.sl-bg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(18px) brightness(.75);transform:scale(1.1)}
+.sl-item img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+.sl-item .sl-ph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.55);font-size:44px}
+.sl-item.ready .sl-ph{display:none}
+.sl-cap{position:absolute;left:0;right:0;bottom:0;padding:26px 18px 12px;color:#fff;text-align:left;font-family:var(--f-head);font-size:15px;font-weight:500;line-height:1.35;
+  background:linear-gradient(transparent,rgba(5,18,36,.85));opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.sl-item.pos-c .sl-cap{opacity:1}
+.sl-cap b{font-weight:500;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sl-cap a{flex-shrink:0;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-size:13px;text-decoration:none;white-space:nowrap}
+.sl-cap a:hover{background:rgba(255,255,255,.3)}
+.sl-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;
+  background:rgba(255,255,255,.92);color:var(--navy);box-shadow:var(--sh-2)}
+.sl-nav:hover{background:#fff}
+.sl-nav.prev{left:10px}.sl-nav.next{right:10px}
+.sl-dots{display:flex;justify-content:center;gap:7px;margin-top:12px}
+.sl-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:#c5d0de;cursor:pointer;transition:width .3s,background .3s}
+.sl-dots button.on{width:24px;background:var(--teal)}
+.ann-slider.n1 .sl-nav,.ann-slider.n1 .sl-dots{display:none}
+@media (max-width:860px){.sl-stage{height:285px}.sl-item.pos-c{left:13%;width:74%}.sl-item.pos-l{left:-14%;width:30%}.sl-item.pos-r{left:84%;width:30%}}
+@media (max-width:600px){.sl-stage{height:225px}.sl-nav{width:34px;height:34px}.sl-cap{font-size:13.5px;padding:20px 12px 9px}}
+@media (prefers-reduced-motion:reduce){.sl-item{transition:none}}
 .ann-new{display:inline-block;padding:1px 7px;border-radius:999px;background:#dc2626;color:#fff;font-size:11px;font-weight:700;letter-spacing:.5px;line-height:18px;vertical-align:1px}
 .nav-new{margin-left:auto;padding:0 6px;border-radius:999px;background:#dc2626;color:#fff;font-size:10px;font-weight:700;font-style:normal;line-height:16px}
 
@@ -1136,8 +1167,8 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.15.0',
-  BUILD: '2569-11-25.6'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.16.0',
+  BUILD: '2569-11-29.1'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
@@ -1367,6 +1398,7 @@ const FORMS = {
     { k: 'title', label: 'หัวข้อประกาศ', req: true, col: 2 },
     { k: 'content', label: 'รายละเอียด', type: 'textarea', col: 2 },
     { k: 'file', label: 'รูปภาพประกาศ (ถ้ามี) เช่น โปสเตอร์', type: 'file', col: 2, imageOnly: true },
+    { k: 'slide', label: 'แสดงในภาพเลื่อนหน้าแรก', type: 'check', col: 2, hint: 'ต้องมีรูปภาพประกาศ · แสดงใต้แถบชื่อผู้ใช้งานในหน้าแรก หมุนสลับครั้งละ 3 รูป (รูปกลางใหญ่ ซ้าย-ขวาเล็กกว่า) · เฉพาะช่วงวันที่แสดงผล' },
     { k: 'url', label: 'ลิงก์ (ถ้ามี)', type: 'url', col: 2, ph: 'วางลิงก์ที่ขึ้นต้นด้วย https เช่น แบบฟอร์มลงทะเบียน' },
     { k: 'priority', label: 'ระดับความสำคัญ', type: 'select', def: 'normal', options: Object.keys(PRIORITY).map(k => [k, PRIORITY[k].label]) },
     { k: 'status', label: 'สถานะ', type: 'select', def: 'active', options: [['active', 'แสดง'], ['inactive', 'ไม่แสดง']] },
@@ -2025,12 +2057,15 @@ function openForm(entity, rec) {
       const fe = file ? pdfError(file, ff && ff.imageOnly) : '';
       if (fe) { toast(fe, 'err'); return false; }
       if (entity === 'Posters' && !isEdit && !file) { toast('กรุณาเลือกรูปโปสเตอร์', 'err'); return false; }
+      if (entity === 'Announcements' && fd.slide === 'Y' && !file && !(isEdit && rec.fileId && fd.removeFile !== 'Y')) {
+        toast('ประกาศที่แสดงในภาพเลื่อนหน้าแรกต้องมีรูปภาพ — เลือกรูปภาพประกาศ หรือเอาเครื่องหมายออก', 'err'); return false; }
     },
     onOk: async () => {
       const form = $('#mForm');
       const data = collect(form);
       let file = pickedFile();
-      if (file && entity === 'Posters' && !(file.size < 450000 && /[.]jpe?g$/i.test(file.name))) {
+      if (entity === 'Announcements') data.slide = data.slide === 'Y' ? 'Y' : '';   // เอาเครื่องหมายออก = ไม่แสดงในภาพเลื่อน
+      if (file && (entity === 'Posters' || (entity === 'Announcements' && file.size > 1048576)) && !(file.size < 450000 && /[.]jpe?g$/i.test(file.name))) {
         $('#mOk .btn-label').textContent = 'กำลังย่อรูป...';
         try { const bl = await resizeImage(file, 1500, 0.82); file = new File([bl], file.name.replace(/[.][^.]+$/, '') + '.jpg', { type: 'image/jpeg' }); } catch (e) { }
       }
@@ -2151,6 +2186,7 @@ async function removeRecord(entity, id) {
 }
 
 function showLogin(pane) {
+  slReset();
   $('#appView').classList.add('hidden');
   $('#loginView').classList.remove('hidden');
   showPane(pane || 'home');
@@ -2438,7 +2474,7 @@ function initIdle() {
  * หน้าเว็บสลับไปแสดงเหมือนผู้ใช้งานทั่วไป + แถบสีม่วงด้านบน · กด "กลับสู่หน้าผู้ดูแล" เพื่อกลับ (token ผู้ดูแลเดิมยังอยู่) */
 let PREVIEW = null;
 const PREVIEW_MIN = 30;
-const PREVIEW_READ = ['getBootstrap', 'logout', 'getFile', 'getThumbs', 'getLogo', 'getLoginPosters', 'getPosterImage', 'getLoginConfig',
+const PREVIEW_READ = ['getBootstrap', 'logout', 'getFile', 'getThumbs', 'getLogo', 'getLoginPosters', 'getPosterImage', 'getLoginConfig', 'getAnnImage',
   'chatStatus', 'getChatImage', 'listRequests', 'listPrintForms', 'listActivities', 'myAttendance', 'myQr', 'myPending', 'staffStatus',
   'listPips', 'getPipPeriods', 'listTrainReports', 'getTrainReport', 'trPhoto', 'trPrintDoc', 'trLookupPerson', 'bkList'];
 const PREVIEW_MSG = 'โหมดดูตัวอย่างหน้าผู้ใช้งาน — ดูได้อย่างเดียว ไม่บันทึกข้อมูล (กด "กลับสู่หน้าผู้ดูแล" เพื่อทำงานต่อ)';
@@ -2630,6 +2666,7 @@ function render() {
   c.innerHTML = def.render();
   c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
   loadThumbs();
+  slInit();
   if (S.page === 'chat') afterChatRender();
 }
 function openSidebar() { $('#sidebar').classList.add('open'); $('#sbBackdrop').classList.add('show'); }
@@ -2736,6 +2773,7 @@ function renderDashboard() {
       ${CH.unread ? `<button class="btn btn-glass" data-go="chat"><span class="msr">forum</span>ข้อความใหม่ ${CH.unread}</button>` : ''}
     </div>` : ''}
   </div></div>
+  ${showAnn ? annSliderHtml() : ''}
   ${A ? '' : myTodoHtml()}
   ${stats.length ? `<div class="grid stats">${stats.map(s => `
     <div class="card stat" style="${cvar(s.color)}" data-go="${s.page}">
@@ -2885,6 +2923,131 @@ async function openAnnMail(id) {
     }
   });
 }
+/* ===== ภาพเลื่อนประกาศหน้าแรก (build 2569-11-29.1) =====
+ * แสดงประกาศที่ผู้ดูแลติ๊ก "แสดงในภาพเลื่อนหน้าแรก" + มีรูปภาพ + อยู่ในช่วงวันที่แสดงผล (ใหม่สุดก่อน ไม่เกิน 10 รูป)
+ * ครั้งละ 3 รูป: กลางใหญ่ ซ้าย-ขวาเล็กกว่า · หมุนทุก 5 วินาที · หยุดเมื่อชี้เมาส์/แท็บไม่ได้เปิดอยู่ · คลิกรูปข้าง = เลื่อนมากลาง · คลิกรูปกลาง = เปิดดูรูปเต็ม */
+const SL_MAX = 10, SL_MS = 5000;
+const SL = { idx: 0, ids: '', timer: null, hover: false, img: {}, busy: {} };
+function slList() {
+  return (S.announcements || []).filter(a => a.slide === 'Y' && a.fileId && fileKind(a.fileName) === 'image' && annState(a) === 'live').slice(0, SL_MAX);
+}
+function slKey(a) { return a.id + ':' + a.fileId; }
+function slSrc(a) { return SL.img[slKey(a)] || S.thumbs[thumbKey('Announcements', a)] || ''; }
+function annSliderHtml() {
+  const list = slList();
+  if (!list.length) return '';
+  const ids = list.map(slKey).join('|');
+  if (ids !== SL.ids) { SL.ids = ids; SL.idx = 0; }
+  SL.idx = ((SL.idx % list.length) + list.length) % list.length;
+  return `<section class="ann-slider n${Math.min(list.length, 3)}" id="annSlider" aria-roledescription="carousel" aria-label="ประกาศ / ข่าวสาร">
+    <div class="sl-stage">${list.map((a, i) => { const src = slSrc(a);
+      return `<div class="sl-item${src ? ' ready' : ''}" role="button" tabindex="-1" data-i="${i}" data-sl="${esc(slKey(a))}" aria-label="${esc(a.title)}">
+        <span class="sl-bg"${src ? ` style="background-image:url('${src}')"` : ''}></span>
+        <span class="sl-ph msr">image</span>${src ? `<img src="${src}" alt="${esc(a.title)}">` : ''}
+        <span class="sl-cap"><b>${annIsNew(a) ? ANN_NEW + ' ' : ''}${esc(a.title)}</b>${isUrl(a.url) ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">เปิดลิงก์ ›</a>` : ''}</span></div>`; }).join('')}
+      <button type="button" class="sl-nav prev" data-action="slStep" data-step="-1" aria-label="ประกาศก่อนหน้า"><span class="msr">chevron_left</span></button>
+      <button type="button" class="sl-nav next" data-action="slStep" data-step="1" aria-label="ประกาศถัดไป"><span class="msr">chevron_right</span></button>
+    </div>
+    <div class="sl-dots">${list.map((a, i) => `<button type="button" data-action="slGo" data-i="${i}" aria-label="ประกาศที่ ${i + 1}: ${esc(a.title)}"></button>`).join('')}</div>
+  </section>`;
+}
+function slPaint() {
+  const box = $('#annSlider'); if (!box) return;
+  const items = $$('.sl-item', box), n = items.length; if (!n) return;
+  const i = SL.idx;
+  items.forEach((el, k) => {
+    const pos = k === i ? 'pos-c' : (n > 1 && k === (i + 1) % n) ? 'pos-r' : (n > 2 && k === (i - 1 + n) % n) ? 'pos-l' : '';
+    el.classList.remove('pos-c', 'pos-l', 'pos-r'); if (pos) el.classList.add(pos);
+    el.tabIndex = pos ? 0 : -1;
+    el.dataset.action = pos === 'pos-c' ? 'slOpen' : pos ? 'slGo' : '';
+    if (pos === 'pos-c') el.dataset.id = el.dataset.sl.split(':')[0];
+  });
+  $$('.sl-dots button', box).forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+}
+function slGo(i, user) {
+  const n = $$('#annSlider .sl-item').length; if (!n) return;
+  SL.idx = ((i % n) + n) % n; slPaint();
+  if (user) slTimer();
+}
+function slTimer() {
+  clearTimeout(SL.timer); SL.timer = null;
+  const box = $('#annSlider');
+  if (!box || $$('.sl-item', box).length < 2) return;
+  SL.timer = setTimeout(() => {
+    SL.timer = null;
+    if (!$('#annSlider')) return;
+    if (!SL.hover && !document.hidden && !$('#modal:not(.hidden)')) SL.idx++;
+    slGo(SL.idx, false); slTimer();
+  }, SL_MS);
+}
+function slInit() {
+  const box = $('#annSlider');
+  if (!box) { clearTimeout(SL.timer); SL.timer = null; return; }
+  SL.hover = false;
+  box.addEventListener('mouseenter', () => { SL.hover = true; });
+  box.addEventListener('mouseleave', () => { SL.hover = false; });
+  box.addEventListener('focusin', () => { SL.hover = true; });
+  box.addEventListener('focusout', () => { SL.hover = false; });
+  box.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); slGo(SL.idx - 1, true); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); slGo(SL.idx + 1, true); }
+    else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('sl-item')) { e.preventDefault(); e.target.click(); }
+  });
+  let x0 = null;
+  box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) slGo(SL.idx + (dx < 0 ? 1 : -1), true); }, { passive: true });
+  slPaint(); slTimer(); slLoad();
+}
+/** โหลดรูปเต็มทีละ 2 รูป (รูปกลางก่อน) — จำไว้ในหน่วยความจำจนกว่าจะออกจากระบบ */
+function slLoad() {
+  const list = slList(); if (!list.length) return;
+  const n = list.length, order = [];
+  for (let d = 0; d < n; d++) order.push(list[(SL.idx + (d % 2 ? (d + 1) / 2 : -d / 2) + n * 2) % n]);
+  const need = order.filter((a, k) => order.indexOf(a) === k && !SL.img[slKey(a)] && !SL.busy[slKey(a)]);
+  const tok = S.token;
+  const one = async () => {
+    while (need.length && S.token === tok) {
+      const a = need.shift(), k = slKey(a);
+      SL.busy[k] = true;
+      try {
+        const url = await api('getAnnImage', S.token, a.id);
+        if (url && S.token === tok) { SL.img[k] = url; slFill(k, url, a.title); }
+      } catch (e) { /* แสดงภาพย่อ/ไอคอนแทน */ }
+      finally { delete SL.busy[k]; }
+    }
+  };
+  one(); one();
+}
+function slFill(k, url, title) {
+  $$('#annSlider .sl-item').forEach(el => {
+    if (el.dataset.sl !== k) return;
+    const img = el.querySelector('img');
+    if (img) img.src = url; else el.querySelector('.sl-ph').insertAdjacentHTML('afterend', `<img src="${url}" alt="${esc(title || '')}">`);
+    el.querySelector('.sl-bg').style.backgroundImage = "url('" + url + "')";
+    el.classList.add('ready');
+  });
+}
+function slOpen(id) {
+  const a = (S.announcements || []).find(x => x.id === id); if (!a) return;
+  const src = SL.img[slKey(a)];
+  if (src) return showImage(src, a.title, a.fileName || 'ประกาศ.jpg', Number(a.fileSize) || 0);
+  return openFile('Announcements', id, false);
+}
+function slReset() { clearTimeout(SL.timer); SL.timer = null; SL.img = {}; SL.busy = {}; SL.ids = ''; SL.idx = 0; }
+/** ผู้ดูแล: เปิด/ปิดการแสดงประกาศในภาพเลื่อนหน้าแรก จากหน้าประกาศ / ข่าวสาร */
+async function annSlideToggle(id) {
+  const a = (S.announcements || []).find(x => x.id === id); if (!a) return;
+  const on = a.slide !== 'Y';
+  if (on && !(a.fileId && fileKind(a.fileName) === 'image')) { toast('ประกาศนี้ยังไม่มีรูปภาพ — กดแก้ไขเพื่อเพิ่มรูปภาพประกาศก่อน', 'err'); return; }
+  loader(true);
+  try {
+    S.announcements = await api('saveRecord', S.token, 'Announcements', { id: a.id, slide: on ? 'Y' : '' });
+    const st = annState(a);
+    toast(on ? (st === 'live' ? 'แสดงในภาพเลื่อนหน้าแรกแล้ว' : 'ตั้งให้แสดงในภาพเลื่อนแล้ว — จะเห็นเมื่อประกาศอยู่ในช่วงวันที่แสดงผล') : 'นำออกจากภาพเลื่อนหน้าแรกแล้ว');
+    render();
+  } catch (e) { toast(e.message, 'err'); }
+  finally { loader(false); }
+}
 function renderAnnouncements() {
   const list = S.announcements.filter(a => match(S.f.annQ, a.title, a.content));
   return `
@@ -2903,8 +3066,10 @@ function renderAnnouncements() {
         <div class="ann-meta">${lockTag(a)}<span class="badge ${st.cls}">${st.label}</span><span class="badge" style="background:${col(p.color).soft};color:${col(p.color).main}">${p.label}</span>
           <span><span class="msr">date_range</span>${a.startDate ? fmtDate(a.startDate) : 'ทันที'} – ${a.endDate ? fmtDate(a.endDate) : 'ไม่กำหนด'}</span>
           <span><span class="msr">person</span>${esc(a.updatedBy || '-')} · ${timeAgo(a.updatedAt)}</span>
+          ${isAdmin() && a.slide === 'Y' ? `<span class="badge b-blue" title="แสดงในภาพเลื่อนหน้าแรก (ใต้แถบชื่อผู้ใช้งาน)"><span class="msr" style="font-size:14px;vertical-align:-2px">view_carousel</span> ภาพเลื่อนหน้าแรก</span>` : ''}
           ${isAdmin() && a.mailedAt && a.mailedAt !== 'sending' ? `<span class="badge b-blue" title="ส่งโดย ${esc(a.mailedBy || '-')}"><span class="msr" style="font-size:14px;vertical-align:-2px">mark_email_read</span> ส่งอีเมลแล้ว ${esc(a.mailedCount || 0)} คน · ${fmtDate(a.mailedAt, true)}</span>` : ''}</div></div>
       ${isAdmin() ? `<div class="actions" style="display:flex;gap:2px;align-self:flex-start">
+        <button class="icon-btn${a.slide === 'Y' ? ' on' : ''}" data-action="annSlide" data-id="${esc(a.id)}" title="${a.slide === 'Y' ? 'นำออกจากภาพเลื่อนหน้าแรก' : (a.fileId ? 'แสดงในภาพเลื่อนหน้าแรก' : 'แสดงในภาพเลื่อนหน้าแรก (ต้องมีรูปภาพก่อน)')}" aria-pressed="${a.slide === 'Y'}"><span class="msr">${a.slide === 'Y' ? 'view_carousel' : 'add_photo_alternate'}</span></button>
         <button class="icon-btn" data-action="annMail" data-id="${esc(a.id)}" title="แจ้งเตือนทางอีเมลถึงบุคลากร"><span class="msr">forward_to_inbox</span></button>
         <button class="icon-btn" data-edit="Announcements" data-id="${esc(a.id)}" title="แก้ไข"><span class="msr">edit</span></button>
         <button class="icon-btn danger" data-del="Announcements" data-id="${esc(a.id)}" title="ลบ"><span class="msr">delete</span></button></div>` : ''}
@@ -8681,6 +8846,10 @@ function bindEvents() {
       case 'pipSign': return pipSign(d.id);
       case 'pipGoSign': return pipGoSign();
       case 'annMail': return openAnnMail(d.id);
+      case 'annSlide': return annSlideToggle(d.id);
+      case 'slGo': return slGo(Number(d.i), true);
+      case 'slStep': return slGo(SL.idx + Number(d.step), true);
+      case 'slOpen': if (e.target.closest('a[href]')) return; return slOpen(d.id);   // กด "เปิดลิงก์" ในคำบรรยาย = เปิดลิงก์อย่างเดียว
       case 'navEdit': return openNavEdit(d.key);
       case 'pipEval': return pipEvalStart(d.id);
       case 'pipEvalCancel': return (async () => { if (!(await ask(ASK.cancel))) return; S.pv.mode = 'view'; S.pv.data = null; render(); })();
