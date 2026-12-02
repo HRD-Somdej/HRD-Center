@@ -889,6 +889,97 @@ tr.tr-todo td{background:#fffbeb}.tr-todo-t{color:#b45309;font-weight:600}
 
 @media (max-width:560px){.pf-card-a{justify-content:stretch}.pf-card-a .btn{flex:1}}
 @media(max-width:560px){.mail-sum{grid-template-columns:1fr}.pip-sign-act{flex-wrap:wrap}}
+/* build 2569-12-02.1 — หลักสูตรออนไลน์ */
+.el-sec{display:flex;align-items:center;gap:8px;font-size:16.5px;margin:4px 0 12px}.el-sec .msr{color:var(--teal)}.el-sec small{font-weight:400;font-size:13px}
+.el-pr-h{margin-top:26px}
+.el-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:22px}
+.el-card{display:flex;flex-direction:column;overflow:hidden}
+.el-cover{height:150px;background:#eef2f7 center/cover;display:grid;place-items:center;color:#9aa8bb;overflow:hidden;flex-shrink:0}
+.el-cover img{width:100%;height:100%;object-fit:cover;display:block}.el-cover .msr{font-size:44px}
+.el-cover.none{background:linear-gradient(135deg,var(--c-soft),#fff);color:var(--c)}
+.el-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.el-body h4{font-size:16.5px;line-height:1.35}.el-body h2{font-size:21px}
+.el-tags{display:flex;flex-wrap:wrap;gap:6px;min-height:0}.el-tags:empty{display:none}
+.el-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.el-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--line-2);color:var(--text-2)}
+.el-chip .msr{font-size:15px}.el-chip.req{background:var(--teal-50);color:var(--teal)}.el-chip b{color:var(--red)}
+.el-arrow{font-size:16px!important;color:#b6c1d1}
+.el-prog small{color:var(--muted);font-size:12.5px}
+.el-bar{height:8px;border-radius:999px;background:var(--line-2);overflow:hidden;margin:4px 0 2px}.el-bar.sm{height:6px}
+.el-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal-2),var(--teal))}
+.el-done{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-weight:600;font-size:14px}.el-done.big{font-size:15.5px;margin-top:8px}
+.el-cnt{display:flex;align-items:center;gap:6px;color:var(--text-2)}.el-cnt .msr{font-size:18px;color:var(--muted)}
+.el-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:6px}
+.el-choose{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.el-opt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px;border:1.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;text-align:left;transition:.15s}
+.el-opt:hover{border-color:var(--teal);background:var(--teal-50)}.el-opt .msr{font-size:30px;color:var(--teal)}.el-opt b{font-size:16px}.el-opt small{color:var(--muted);font-size:12.5px}
+.el-head{display:flex;overflow:hidden;margin-bottom:18px}.el-head .el-cover{width:300px;height:auto;min-height:190px}
+.el-detail{white-space:pre-line;color:var(--text-2);font-size:14.5px}
+.el-steps{display:grid;gap:14px}
+.el-step{display:flex;gap:16px;padding:18px 20px}
+.el-step-no{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--line-2);color:var(--text-2);font-weight:700;flex-shrink:0}
+.el-step.st-done .el-step-no{background:var(--green);color:#fff}.el-step.st-open .el-step-no{background:var(--teal);color:#fff}
+.el-step.st-locked{opacity:.75}
+.el-step-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}.el-step-h h3{display:flex;align-items:center;gap:8px;font-size:16px;margin-right:4px}.el-step-h h3 .msr{color:var(--teal)}
+.el-step .btn{margin-top:8px}
+.el-why{display:flex;align-items:center;gap:6px;color:var(--amber)}.el-why .msr{font-size:17px}
+.el-score{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;background:var(--line-2);font-size:14px;margin-top:6px}
+.el-score.ok{background:var(--green-50);color:var(--green)}.el-score.no{background:var(--red-50);color:var(--red)}.el-score .msr{font-size:19px}
+.el-lessons{display:grid;gap:8px;margin-top:8px}
+.el-lesson{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.el-lesson .btn{margin-top:0}.el-lesson .grow{flex:1;min-width:160px}.el-lesson b{display:block;font-weight:500}.el-lesson small{font-size:12.5px}
+.el-l-ic{color:var(--teal)}.el-lesson.done{background:#f6fbf8;border-color:#cdebd8}.el-lesson.done .el-l-ic{color:var(--green)}
+.el-video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}.el-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.el-text{white-space:pre-line;line-height:1.75;margin-top:10px}
+.el-quiz-h{display:flex;align-items:center;gap:16px;padding:18px 22px;margin-bottom:14px;position:sticky;top:8px;z-index:5}
+.el-quiz-h h2{display:flex;align-items:center;gap:8px;font-size:19px}.el-quiz-h h2 .msr{color:var(--teal)}
+.el-qcount{text-align:center;min-width:78px;padding:8px 10px;border-radius:12px;background:var(--teal-50);color:var(--teal);font-size:22px;line-height:1.1}.el-qcount small{display:block;font-size:11.5px}
+.el-q{padding:16px 20px;margin-bottom:12px}.el-q.miss{border-color:var(--red);box-shadow:0 0 0 3px var(--red-50)}
+.el-qt{margin-bottom:10px;white-space:pre-line}
+.el-opts{display:grid;gap:8px}
+.el-o{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.el-o:hover{background:#fafcfe}.el-o input{margin-top:4px;width:17px;height:17px;accent-color:var(--teal)}.el-o:has(input:checked){border-color:var(--teal);background:var(--teal-50)}
+.el-rate{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.el-rate label{cursor:pointer}.el-rate input{position:absolute;opacity:0;pointer-events:none}
+.el-rate span{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border:1px solid var(--line);border-radius:12px}.el-rate b{font-size:18px}.el-rate small{font-size:11.5px;color:var(--muted)}
+.el-rate input:checked+span{border-color:var(--teal);background:var(--teal-50);color:var(--teal)}
+.el-quiz-f{display:flex;align-items:center;gap:12px;margin:18px 0 10px}
+.el-ed-card{margin-bottom:12px}.el-ed-card .card-h small{font-weight:400;font-size:13px;margin-left:6px}
+.el-ed-note{display:flex;align-items:flex-start;gap:6px;margin:4px 2px 14px}.el-ed-note .msr{font-size:18px;color:var(--teal)}
+.el-ed-part{margin-bottom:14px}.el-ed-part.off{background:#fafbfd}
+.el-ed-ph{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 20px}.el-ed-ph h3{display:flex;align-items:center;gap:8px;font-size:16px}.el-ed-ph h3 .msr{color:var(--teal)}
+.el-ed-part.off .el-ed-ph h3{color:var(--muted)}.el-ed-part.off .el-ed-ph h3 .msr{color:var(--muted)}
+.el-ed-pb{padding:0 20px 18px;display:grid;gap:10px}
+.el-switch{position:relative;width:44px;height:24px;flex-shrink:0}.el-switch input{opacity:0;width:0;height:0;position:absolute}
+.el-switch span{position:absolute;inset:0;border-radius:999px;background:#cfd8e3;cursor:pointer;transition:.2s}
+.el-switch span:before{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.el-switch input:checked+span{background:var(--teal)}.el-switch input:checked+span:before{transform:translateX(20px)}
+.el-win{padding:0;margin:0}
+.el-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.el-row label.btn{cursor:pointer}
+.el-qed{display:grid;gap:10px}
+.el-qe{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px;background:#fff}
+.el-qe.row{display:flex;align-items:center;gap:8px}.el-qe.row .input{flex:1}.el-qe.row select.input{flex:0 0 140px}
+.el-qe-h{display:flex;align-items:center;gap:8px}.el-qe-h .grow{flex:1}
+.input.sm{height:36px;padding:0 10px;font-size:14px;width:auto}
+.el-qe-c{display:grid;gap:6px}
+.el-qe-o{display:flex;align-items:center;gap:8px}.el-qe-o .input{flex:1}.el-qe-o input[type=radio]{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
+.el-rhead{display:flex;flex-wrap:wrap;gap:12px;padding:18px 22px;margin-bottom:18px}.el-rhead h2{font-size:20px}.el-rhead .grow{flex:1;min-width:240px;display:grid;gap:4px}
+.el-stats{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-bottom:16px}
+.el-stat{cursor:default}.el-stat:hover{transform:none;box-shadow:var(--sh-1)}.el-stat .grow{flex:1}.el-stat .s-val small{font-size:14px;font-weight:400;color:var(--muted)}
+.el-sc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding:16px 22px 20px}
+.el-sc-grid div{display:grid;gap:2px}.el-sc-grid small{color:var(--muted)}.el-sc-grid b{font-family:var(--f-head);font-size:28px}.el-sc-grid b.up{color:var(--green)}
+.el-ok{color:var(--green)}.el-no{color:var(--red)}
+.el-tbl td{padding:10px 14px}.el-tbl th{padding:12px 14px}
+.el-eval{display:grid;gap:18px;padding:18px 22px}
+.el-ev-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.el-avg{font-family:var(--f-head);font-size:24px;color:var(--teal)}.el-avg small{font-size:13px;color:var(--muted)}
+.el-dist{display:grid;gap:4px;max-width:520px}.el-dist div{display:grid;grid-template-columns:110px 1fr 34px;align-items:center;gap:8px;font-size:12.5px}.el-dist .el-bar{margin:0}
+.el-texts{margin:6px 0 0 18px;display:grid;gap:4px;font-size:14px;color:var(--text-2)}
+.el-as-prev{margin-top:12px}.el-as-sum{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.el-as-tbl{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:12px}.el-as-tbl .tbl td,.el-as-tbl .tbl th{padding:8px 12px}
+.el-as-mail{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+@media (max-width:760px){.el-head{flex-direction:column}.el-head .el-cover{width:100%;min-height:150px}.el-choose{grid-template-columns:1fr}.el-rate small{display:none}.el-quiz-h{top:0}}
 </style>
 <style>
 /* build 2569-11-17.1–17.2 — เข้าสู่ระบบด้วย SOMDEJ HR Connect */
@@ -1167,8 +1258,8 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.16.0',
-  BUILD: '2569-11-29.1'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.17.0',
+  BUILD: '2569-12-02.1'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
@@ -1379,6 +1470,7 @@ const FORMS = {
     { k: 'description', label: 'คำอธิบาย (แสดงบนหัวหน้าเมนู)', type: 'textarea', col: 2 },
     { k: 'sortOrder', label: 'ลำดับในแถบเมนู', type: 'number', ph: '1' },
     { k: 'status', label: 'สถานะ', type: 'select', def: 'active', options: [['active', 'แสดง'], ['inactive', 'ซ่อน']] },
+    { k: 'elearn', label: 'อนุญาตหลักสูตรออนไลน์ในเมนูนี้', type: 'check', col: 2, hint: 'ปุ่ม "เพิ่มรายการ" จะเลือกได้ทั้ง ประชาสัมพันธ์ (แบบเดิม) และ หลักสูตรออนไลน์ (Pretest · เนื้อหา · Posttest · แบบประเมิน) — ใช้กับเมนูประเภทหน้ารวมรายการ' },
     AUDIENCE_LIST_FIELD,
     ALLOW_FIELD,
     { k: 'color', label: 'สีธีม', type: 'color', def: 'teal' },
@@ -1709,7 +1801,7 @@ function menuOf(page) { return String(page || '').indexOf('m:') === 0 ? S.menus.
 function pageDef(page) {
   if (PAGES[page]) return PAGES[page];
   const m = menuOf(page);
-  return m ? { title: m.name, render: () => renderMenuPage(m.id), custom: true } : null;
+  return m ? { title: m.name, render: () => renderMenuPage(m.id), custom: true, load: elHas(m) ? () => elLoad(m.id) : null } : null;
 }
 function canSee(page) {
   if (!S.user) return false;
@@ -2064,7 +2156,8 @@ function openForm(entity, rec) {
       const form = $('#mForm');
       const data = collect(form);
       let file = pickedFile();
-      if (entity === 'Announcements') data.slide = data.slide === 'Y' ? 'Y' : '';   // เอาเครื่องหมายออก = ไม่แสดงในภาพเลื่อน
+      if (entity === 'Announcements') data.slide = data.slide === 'Y' ? 'Y' : '';
+      if (entity === 'Menus') data.elearn = data.elearn === 'Y' && data.type !== 'link' ? 'Y' : '';   // build 2569-12-02.1   // เอาเครื่องหมายออก = ไม่แสดงในภาพเลื่อน
       if (file && (entity === 'Posters' || (entity === 'Announcements' && file.size > 1048576)) && !(file.size < 450000 && /[.]jpe?g$/i.test(file.name))) {
         $('#mOk .btn-label').textContent = 'กำลังย่อรูป...';
         try { const bl = await resizeImage(file, 1500, 0.82); file = new File([bl], file.name.replace(/[.][^.]+$/, '') + '.jpg', { type: 'image/jpeg' }); } catch (e) { }
@@ -2297,6 +2390,7 @@ function applyBoot(d) {
   S.pfCfg = d.pfCfg || null;
   S.trSum = d.trSum || { todo: 0, draft: 0, count: 0 }; S.trCanWrite = !S.trSum.signOnly;
   S.bkSum = d.bkSum || { open: 0, mine: 0, wait: 0 }; S.bk.data = null; S.bk.roster = null;
+  S.elSum = d.elSum || { menus: {}, todo: 0, todoMenu: '', assigned: 0 }; S.el.data = null; S.el.view = null;
   applyNavLabels();
   bootSave(d);
 }
@@ -2343,8 +2437,8 @@ async function onHrcLogin(e) {
 /** อ่าน ?hrc_ticket= และ ?page= จากลิงก์ แล้วลบออกจากแถบที่อยู่ทันที */
 function readUrlParams() {
   const q = location.search;
-  const t = q.match(/[?&]hrc_ticket=([a-f0-9]+)/i), p = q.match(/[?&]page=([a-z]+)/i);
-  if (p) { const k = GOTO_ALIAS[p[1].toLowerCase()]; if (k) store.set('hrd_goto', k); }
+  const t = q.match(/[?&]hrc_ticket=([a-f0-9]+)/i), p = q.match(/[?&]page=(m(?::|%3A)[A-Za-z0-9]+|[a-z]+)/i);
+  if (p) { const mm = /^m(?::|%3A)([A-Za-z0-9]+)$/i.exec(p[1]); const k = mm ? 'm:' + mm[1] : GOTO_ALIAS[p[1].toLowerCase()]; if (k) store.set('hrd_goto', k); }
   if (t || p) {
     const rest = q.replace(/^\?/, '').split('&').filter(x => x && !/^(hrc_ticket|page)=/i.test(x)).join('&');
     try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) { }
@@ -2703,6 +2797,8 @@ function myTodoHtml() {
   if (canSee('booking')) { const bs = S.bkSum || {};
     if (bs.mine || bs.wait) t.push({ go: 'booking', icon: 'event_available', b: 'กิจกรรมที่ท่านจองไว้', s: (bs.mine ? 'จองสำเร็จ ' + bs.mine + ' รายการ' : '') + (bs.mine && bs.wait ? ' · ' : '') + (bs.wait ? 'สำรอง ' + bs.wait + ' รายการ' : ''), n: bs.mine + bs.wait });
     else t.push({ go: 'booking', icon: 'event_seat', b: navName('booking'), s: bs.open ? 'เปิดรับจอง ' + bs.open + ' รุ่น' : 'ดูกิจกรรม/โครงการที่เปิดรับจอง' }); }
+  const es = S.elSum || {};   // หลักสูตรออนไลน์ที่ได้รับมอบหมาย/ลงทะเบียนแต่ยังไม่จบ (build 2569-12-02.1)
+  if (es.todo && es.todoMenu && S.menus.some(m => m.id === es.todoMenu)) t.push({ go: 'm:' + es.todoMenu, icon: 'school', warn: 1, b: 'หลักสูตรออนไลน์ที่ยังเรียนไม่จบ', s: es.assigned ? 'ได้รับมอบหมาย ' + es.assigned + ' หลักสูตร' : 'หลักสูตรที่ท่านลงทะเบียนไว้', n: es.todo });
   if (isStaff()) t.push({ go: 'staffscan', icon: 'qr_code_scanner', b: 'สแกนลงทะเบียนกิจกรรม', s: 'สำหรับเจ้าหน้าที่ลงทะเบียน' });
   t.push({ act: 'profile', icon: hrcLocked() ? 'verified' : 'badge', b: 'ข้อมูลส่วนตัว', s: hrcLocked() ? 'ข้อมูลจาก SOMDEJ HR Connect' : 'ตรวจและแก้ไขข้อมูลของท่าน' });
   return `<div class="card" id="myTodo"><div class="card-h"><h3><span class="msr">task_alt</span>งานของฉัน</h3></div><div class="card-b"><div class="todo-grid">${t.map(x =>
@@ -5837,6 +5933,761 @@ document.addEventListener('change', e => {
   if (n === 'bkRSt') { S.bk.rSt = e.target.value; return render(); }
 });
 
+/* ===================== หลักสูตรออนไลน์ (build 2569-12-02.1) =====================
+ * อยู่ในเมนูที่ผู้ดูแลสร้างเอง (หน้ารวมรายการ) ที่เปิด "อนุญาตหลักสูตรออนไลน์" เช่น "หลักสูตรที่น่าสนใจ"
+ * ผู้ดูแล: กด "เพิ่มรายการ" → เลือก ประชาสัมพันธ์ (แบบเดิม) หรือ หลักสูตรออนไลน์ → ตั้งค่า 4 ส่วน (Pretest · เนื้อหา · Posttest · แบบประเมิน)
+ *          มอบหมายด้วยรหัสบุคลากร · หน้าสรุปผล (จำนวน · ร้อยละ · คะแนนเฉลี่ย) · ส่งออก Excel
+ * บุคลากร: เห็นหลักสูตรที่ได้รับมอบหมาย/เปิดให้สมัคร → เรียนตามลำดับ · ส่วนที่บังคับต้องทำก่อนจึงไปต่อได้ */
+const EL_ORDER = ['pre', 'lesson', 'post', 'eval'];
+const EL_PART = { pre: ['Pretest', 'แบบทดสอบก่อนเรียน (Pretest)', 'quiz'], lesson: ['เนื้อหา', 'เนื้อหาหลักสูตร', 'menu_book'],
+  post: ['Posttest', 'แบบทดสอบหลังเรียน (Posttest)', 'fact_check'], eval: ['แบบประเมิน', 'แบบประเมินหลักสูตร', 'rate_review'] };
+const EL_MODE = { assign: ['มอบหมายเท่านั้น', 'b-purple'], open: ['เปิดให้สมัครเอง', 'b-blue'], both: ['มอบหมาย + เปิดให้สมัคร', 'b-blue'] };
+const EL_LTYPE = { video: ['วิดีโอ', 'smart_display'], pdf: ['ไฟล์ PDF', 'picture_as_pdf'], link: ['ลิงก์เว็บ', 'link'], text: ['ข้อความ', 'article'] };
+const EL_ST = { locked: ['ยังทำไม่ได้', 'b-gray'], notyet: ['ยังไม่เปิด', 'b-amber'], ended: ['ปิดแล้ว', 'b-gray'], open: ['ทำได้เลย', 'b-blue'],
+  done: ['เสร็จแล้ว', 'b-green'], nomore: ['ทำครบจำนวนครั้งแล้ว', 'b-red'] };
+const EL_EVAL_DEFAULT = [['เนื้อหาหลักสูตรตรงกับความต้องการของท่าน', 'rate'], ['ท่านนำความรู้ที่ได้รับไปใช้ในการปฏิบัติงานได้', 'rate'],
+  ['รูปแบบการนำเสนอเข้าใจง่าย', 'rate'], ['ระยะเวลาของหลักสูตรเหมาะสม', 'rate'], ['ความพึงพอใจโดยรวมต่อหลักสูตร', 'rate'], ['ข้อเสนอแนะเพิ่มเติม', 'text']];
+const EL_RATE = ['น้อยที่สุด', 'น้อย', 'ปานกลาง', 'มาก', 'มากที่สุด'];
+const EL_CH = ['ก', 'ข', 'ค', 'ง', 'จ', 'ฉ'];
+S.el = { menu: '', data: null, view: null, q: '', rq: '', rSt: 'active', rTab: 'list', opened: {} };
+S.elSum = { menus: {}, todo: 0, todoMenu: '', assigned: 0 };
+
+function elHas(m) { return !!m && m.type !== 'link' && (m.elearn === 'Y' || ((S.elSum || {}).menus || {})[m.id] > 0); }
+async function elLoad(menuId) { S.el.view = null; S.el.q = ''; await elFetch(menuId); }
+async function elFetch(menuId) {
+  S.el.data = await api('elList', S.token, menuId); S.el.menu = menuId;
+  S.elSum.menus = Object.assign({}, S.elSum.menus, { [menuId]: S.el.data.list.length });
+}
+function elDT(s) { if (!s) return ''; const d = String(s).slice(0, 10), t = String(s).slice(11, 16); return thDateShort(d) + (t ? ' ' + t.replace(':', '.') + ' น.' : ''); }
+function elWinText(a, b) { return !a && !b ? '' : (a ? elDT(a) : 'ตั้งแต่วันนี้') + ' – ' + (b ? elDT(b) : 'ไม่กำหนดวันปิด'); }
+function elInLocal(s) { return s ? String(s).replace(' ', 'T').slice(0, 16) : ''; }
+function elFromLocal(s) { return s ? String(s).replace('T', ' ').slice(0, 16) : ''; }
+function elPctTxt(v) { return v == null ? '-' : (Math.round(v * 10) / 10) + '%'; }
+function elCourse(id) { return ((S.el.data || {}).list || []).find(c => c.id === id); }
+function elOnParts(c) { return EL_ORDER.filter(k => c.parts && c.parts[k] && c.parts[k].on); }
+function elProgress(c, my) {
+  const on = elOnParts(c), req = on.filter(k => c.parts[k].req), need = req.length ? req : on;
+  const n = need.filter(k => my && my.states && my.states[k] && my.states[k].st === 'done').length;
+  return { n, total: need.length, pct: need.length ? Math.round(n / need.length * 100) : 0 };
+}
+function elModeBadge(c) { const x = EL_MODE[c.mode] || EL_MODE.both; return `<span class="badge ${x[1]}">${x[0]}</span>`; }
+function elWinBadge(c) { return c.win === 'notyet' ? '<span class="badge b-amber">ยังไม่เปิดอบรม</span>' : c.win === 'ended' ? '<span class="badge b-gray">ปิดการอบรมแล้ว</span>' : ''; }
+function elPartChips(c) {
+  return `<div class="el-chips">${elOnParts(c).map(k => `<span class="el-chip${c.parts[k].req ? ' req' : ''}" title="${esc(EL_PART[k][1])}${c.parts[k].req ? ' (บังคับ)' : ' (ไม่บังคับ)'}"><span class="msr">${EL_PART[k][2]}</span>${EL_PART[k][0]}${c.parts[k].req ? '<b>*</b>' : ''}</span>`).join('<span class="el-arrow msr">chevron_right</span>')}</div>`;
+}
+function elCover(c, m) {
+  return c.fileId ? `<div class="el-cover" data-thumbkey="${esc(thumbKey('ElCourses', c))}" data-ent="ElCourses" data-id="${esc(c.id)}">${S.thumbs[thumbKey('ElCourses', c)] ? `<img src="${S.thumbs[thumbKey('ElCourses', c)]}" alt="">` : '<span class="msr">school</span>'}</div>`
+    : `<div class="el-cover none" style="${cvar((m && m.color) || 'teal')}"><span class="msr">school</span></div>`;
+}
+
+/* ---------- หน้าเมนู: รายการหลักสูตร ---------- */
+function elListHtml(m) {
+  const d = S.el.data;
+  if (!d || d.menuId !== m.id) return '';
+  const list = d.list.filter(c => match(S.f.menuQ, c.title, c.organizer, c.detail));
+  if (!list.length) return d.list.length && S.f.menuQ ? `<p class="muted small" style="margin:0 0 16px">ไม่พบหลักสูตรตามคำค้นหา</p>` : '';
+  return `<h3 class="el-sec"><span class="msr">school</span>หลักสูตรออนไลน์ <small class="muted">${list.length} หลักสูตร</small></h3>
+  <div class="el-grid">${list.map(c => elCardHtml(c, m)).join('')}</div>`;
+}
+function elCardHtml(c, m) {
+  const A = isAdmin(), my = c.my, pr = my ? elProgress(c, my) : null;
+  let status = '';
+  if (my) status = my.complete ? `<div class="el-done"><span class="msr fill">verified</span>จบหลักสูตรแล้ว</div>`
+    : `<div class="el-prog"><div class="el-bar"><i style="width:${pr.pct}%"></i></div><small>${my.startedAt ? 'ความคืบหน้า ' + pr.n + '/' + pr.total + ' ส่วน' : 'ยังไม่เริ่มเรียน'}</small></div>`;
+  const btn = my ? `<button class="btn btn-primary btn-sm" data-action="elOpen" data-id="${esc(c.id)}"><span class="msr">${my.complete ? 'visibility' : 'play_arrow'}</span>${my.complete ? 'ทบทวน' : my.startedAt ? 'เรียนต่อ' : 'เข้าเรียน'}</button>`
+    : c.canEnroll ? `<button class="btn btn-primary btn-sm" data-action="elOpen" data-id="${esc(c.id)}"><span class="msr">how_to_reg</span>เข้าอบรม</button>`
+    : `<button class="btn btn-soft btn-sm" data-action="elOpen" data-id="${esc(c.id)}"><span class="msr">visibility</span>ดูรายละเอียด</button>`;
+  return `<div class="card el-card" data-cid="${esc(c.id)}">
+    ${elCover(c, m)}
+    <div class="el-body">
+      <div class="el-tags">${my && my.src === 'assign' ? '<span class="badge b-amber">ได้รับมอบหมาย</span>' : ''}${A ? elModeBadge(c) : ''}${elWinBadge(c)}${A && c.status !== 'active' ? '<span class="tag">ไม่แสดง (ร่าง)</span>' : ''}</div>
+      <h4>${esc(c.title)}</h4>
+      ${c.organizer || c.startAt || c.endAt ? `<p class="muted small">${esc([c.organizer, elWinText(c.startAt, c.endAt)].filter(Boolean).join(' · '))}</p>` : ''}
+      ${elPartChips(c)}
+      ${status}
+      ${A ? `<p class="small el-cnt"><span class="msr">groups</span>ผู้เข้าอบรม <b>${c.nEnroll || 0}</b> คน · จบหลักสูตร <b>${c.nDone || 0}</b> คน</p>` : ''}
+      <div class="el-act">${btn}
+        ${A ? `<button class="btn btn-light btn-sm" data-action="elReport" data-id="${esc(c.id)}"><span class="msr">monitoring</span>สรุปผล/รายชื่อ</button>
+          <span style="margin-left:auto;display:flex;gap:2px"><button class="icon-btn" data-action="elEdit" data-id="${esc(c.id)}" title="แก้ไขหลักสูตร"><span class="msr">edit</span></button>
+          <button class="icon-btn danger" data-action="elDel" data-id="${esc(c.id)}" title="ลบหลักสูตร"><span class="msr">delete</span></button></span>` : ''}</div>
+    </div></div>`;
+}
+function elAddChoice(menuId) {
+  openModal({ title: 'เพิ่มรายการในเมนูนี้', icon: 'add_circle', noOk: true, cancelText: 'ปิด',
+    body: `<p class="muted small" style="margin-bottom:12px">เลือกประเภทรายการที่ต้องการเพิ่ม</p><div class="el-choose">
+      <button type="button" class="el-opt" data-elpick="pr"><span class="msr">campaign</span><b>ประชาสัมพันธ์</b><small>ลิงก์ · ไฟล์ PDF · รูปภาพ (แบบเดิม)</small></button>
+      <button type="button" class="el-opt" data-elpick="course"><span class="msr">school</span><b>หลักสูตรออนไลน์</b><small>Pretest · เนื้อหา · Posttest · แบบประเมิน · มอบหมาย · สรุปผล</small></button></div>`,
+    onOpen: () => $$('#mBody [data-elpick]').forEach(b => b.addEventListener('click', () => {
+      closeModal(true);
+      if (b.dataset.elpick === 'pr') openForm('MenuItems', { menuId }); else elEditOpen(null, menuId);
+    }))
+  });
+}
+
+/* ---------- มุมมองภายในเมนู ---------- */
+function elViewHtml(m) {
+  const v = S.el.view;
+  const back = `<button class="btn btn-light" data-action="elBack"><span class="msr">arrow_back</span>กลับไปหน้า ${esc(m.name)}</button>`;
+  if (v.kind === 'edit') return elEditHtml(m, back);
+  if (v.kind === 'report') return elReportHtml(m, back);
+  if (v.kind === 'quiz') return elQuizHtml(m);
+  return elCourseViewHtml(m, back);
+}
+async function elOpenCourse(id, keep) {
+  loader(true);
+  try { const d = await api('elGet', S.token, id); S.el.view = { kind: 'course', id, d }; if (!keep) window.scrollTo(0, 0); render(); }
+  catch (e) { toast(e.message, 'err'); } finally { loader(false); }
+}
+function elStBadge(s) { const x = EL_ST[s.st] || EL_ST.locked; return `<span class="badge ${x[1]}">${x[0]}</span>`; }
+function elCourseViewHtml(m, back) {
+  const d = S.el.view.d, my = d.my, pr = my ? elProgress(d, my) : null;
+  const note = !my && d.admin ? `<div class="pf-warn"><span class="msr">admin_panel_settings</span><span>โหมดผู้ดูแล: ดูเนื้อหาได้ แต่ทำแบบทดสอบไม่ได้${d.canEnroll ? ' — ถ้าต้องการทดลองเรียน กด "เข้าอบรม"' : ''}${d.needLink ? ' (ต้องผูกบัญชีบุคลากรก่อนจึงเข้าอบรมได้)' : ''}</span></div>`
+    : !my && !d.canEnroll ? `<div class="pf-warn"><span class="msr">info</span><span>${d.win === 'ended' ? 'หลักสูตรนี้ปิดการอบรมแล้ว' : d.needLink ? 'กรุณาผูกบัญชีบุคลากรก่อนเข้าอบรม' : 'หลักสูตรนี้เปิดเฉพาะผู้ได้รับมอบหมาย'}</span></div>` : '';
+  return `<div class="toolbar">${back}<div class="grow"></div>
+    <button class="btn btn-light" data-action="elRefreshCourse"><span class="msr">refresh</span>รีเฟรช</button>
+    ${d.admin ? `<button class="btn btn-light" data-action="elReport" data-id="${esc(d.id)}"><span class="msr">monitoring</span>สรุปผล/รายชื่อ</button>` : ''}</div>
+  <div class="card el-head">
+    ${elCover(d, m)}
+    <div class="el-body">
+      <div class="el-tags">${my && my.src === 'assign' ? '<span class="badge b-amber">ได้รับมอบหมาย</span>' : ''}${elModeBadge(d)}${elWinBadge(d)}</div>
+      <h2>${esc(d.title)}</h2>
+      ${d.organizer ? `<p class="muted">จัดโดย ${esc(d.organizer)}</p>` : ''}
+      ${d.startAt || d.endAt ? `<p class="small"><span class="msr" style="font-size:17px;vertical-align:-3px">event</span> ช่วงเวลาอบรม ${esc(elWinText(d.startAt, d.endAt))}</p>` : ''}
+      ${d.detail ? `<p class="el-detail">${esc(d.detail)}</p>` : ''}
+      ${elPartChips(d)}
+      ${my ? (my.complete ? `<div class="el-done big"><span class="msr fill">verified</span>ท่านจบหลักสูตรนี้แล้ว${my.doneAt ? ' เมื่อ ' + esc(thStamp(my.doneAt)) : ''}</div>`
+        : `<div class="el-prog"><div class="el-bar"><i style="width:${pr.pct}%"></i></div><small>ความคืบหน้า ${pr.n}/${pr.total} ส่วน${elOnParts(d).some(k => d.parts[k].req) ? ' (นับเฉพาะส่วนที่บังคับ)' : ''}</small></div>`) : ''}
+      ${!my && d.canEnroll ? `<div style="margin-top:14px"><button class="btn btn-primary" data-action="elEnroll" data-id="${esc(d.id)}"><span class="msr">how_to_reg</span>เข้าอบรม</button></div>` : ''}
+    </div>
+  </div>
+  ${note}
+  <div class="el-steps">${elOnParts(d).map((k, i) => elStepHtml(d, k, i + 1)).join('')}</div>`;
+}
+function elStepHtml(d, k, no) {
+  const my = d.my, p = d.parts[k], s = my ? my.states[k] : null;
+  const win = (k !== 'lesson' && (p.openAt || p.closeAt)) ? `<p class="small muted">เปิดให้ทำ ${esc(elWinText(p.openAt, p.closeAt))}</p>` : '';
+  let body = '';
+  if (k === 'pre' || k === 'post') {
+    const n = d.qn[k];
+    const info = [n + ' ข้อ'];
+    if (k === 'post') { info.push('เกณฑ์ผ่าน ' + p.pass + '%'); info.push(p.maxTry ? 'ทำได้ ' + p.maxTry + ' ครั้ง' : 'ทำซ้ำได้จนกว่าจะผ่าน'); }
+    else info.push('ทำได้ 1 ครั้ง');
+    let res = '';
+    if (my && k === 'pre' && my.preScore != null) res = `<div class="el-score"><span class="msr">grading</span>คะแนน <b>${my.preScore}/${my.preMax}</b> (${elPctTxt(my.prePct)})</div>`;
+    if (my && k === 'post' && my.postTries) res = `<div class="el-score ${my.postPassed ? 'ok' : 'no'}"><span class="msr">${my.postPassed ? 'check_circle' : 'cancel'}</span>คะแนนดีที่สุด <b>${my.postBest}/${my.postMax}</b> (${elPctTxt(my.postPct)}) · ${my.postPassed ? 'ผ่านเกณฑ์' : 'ยังไม่ผ่านเกณฑ์'} · ทำแล้ว ${my.postTries} ครั้ง${p.maxTry ? ' จาก ' + p.maxTry : ''}</div>`;
+    const go = s && s.st === 'open' ? `<button class="btn btn-primary btn-sm" data-action="elQuiz" data-k="${k}"><span class="msr">edit_square</span>${k === 'post' && my.postTries ? 'ทำอีกครั้ง' : 'เริ่มทำแบบทดสอบ'}</button>` : '';
+    body = `<p class="small muted">${esc(info.join(' · '))}</p>${res}${go}`;
+  } else if (k === 'eval') {
+    body = s && s.st === 'done' ? '<div class="el-score ok"><span class="msr">check_circle</span>ส่งแบบประเมินแล้ว ขอบคุณสำหรับความคิดเห็น</div>'
+      : `<p class="small muted">${d.qn.eval} ข้อ · ใช้เวลาประมาณ 2 นาที</p>${s && s.st === 'open' ? `<button class="btn btn-primary btn-sm" data-action="elQuiz" data-k="eval"><span class="msr">rate_review</span>ทำแบบประเมิน</button>` : ''}`;
+  } else {
+    const canOpen = (my && s && (s.st === 'open' || s.st === 'done')) || (d.admin && !my);
+    const doneL = (my && my.lessonsDone) || [];
+    body = `<div class="el-lessons">${d.lessons.map((l, i) => {
+      const done = doneL.indexOf(l.id) > -1, t = EL_LTYPE[l.type] || EL_LTYPE.link, opened = S.el.opened[d.id + ':' + l.id];
+      return `<div class="el-lesson${done ? ' done' : ''}"><span class="el-l-ic msr">${done ? 'task_alt' : t[1]}</span>
+        <div class="grow"><b>บทที่ ${i + 1} ${esc(l.title)}</b><small class="muted">${t[0]}${l.fileSize ? ' · ' + fmtSize(l.fileSize) : ''}${done ? ' · เรียนแล้ว' : ''}</small></div>
+        ${canOpen ? `<button class="btn btn-soft btn-sm" data-action="elLesson" data-id="${esc(l.id)}"><span class="msr">open_in_new</span>เปิดบทเรียน</button>` : ''}
+        ${my && canOpen && !done ? `<button class="btn btn-light btn-sm" data-action="elLessonDone" data-id="${esc(l.id)}"${opened ? '' : ' disabled title="เปิดบทเรียนก่อน"'}><span class="msr">done</span>เรียนจบบทนี้</button>` : ''}
+      </div>`; }).join('')}</div>`;
+  }
+  return `<div class="card el-step ${s ? 'st-' + s.st : ''}">
+    <div class="el-step-no">${s && s.st === 'done' ? '<span class="msr">check</span>' : no}</div>
+    <div class="grow">
+      <div class="el-step-h"><h3><span class="msr">${EL_PART[k][2]}</span>${EL_PART[k][1]}</h3>${p.req ? '<span class="tag">บังคับ</span>' : '<span class="tag">ไม่บังคับ</span>'}${s ? elStBadge(s) : ''}</div>
+      ${s && s.why && s.st !== 'done' ? `<p class="small el-why"><span class="msr">lock</span>${esc(s.why)}</p>` : ''}
+      ${s && s.st === 'notyet' ? `<p class="small el-why"><span class="msr">schedule</span>ยังไม่ถึงเวลาเปิด</p>` : ''}
+      ${win}${body}
+    </div></div>`;
+}
+function elYoutube(u) {
+  const m = String(u).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  if (m) return 'https://www.youtube.com/embed/' + m[1];
+  const g = String(u).match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+  if (g) return 'https://drive.google.com/file/d/' + g[1] + '/preview';
+  return '';
+}
+async function elOpenLesson(id) {
+  const d = S.el.view.d, l = d.lessons.find(x => x.id === id); if (!l) return;
+  const mark = () => { S.el.opened[d.id + ':' + l.id] = 1; const b = $(`#content [data-action="elLessonDone"][data-id="${l.id}"]`); if (b) { b.disabled = false; b.removeAttribute('title'); } };
+  if (l.type === 'pdf') {
+    const win = window.open('', '_blank');
+    loader(true);
+    try {
+      const f = await api('elFile', S.token, d.id, l.id);
+      const bin = atob(f.data), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+      if (win && !win.closed) win.location.href = url; else { const a = document.createElement('a'); a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }
+      setTimeout(() => URL.revokeObjectURL(url), 120000); mark();
+    } catch (e) { if (win) win.close(); toast(e.message, 'err'); } finally { loader(false); }
+    return;
+  }
+  if (l.type === 'link') { window.open(l.url, '_blank', 'noopener'); mark(); return; }
+  const emb = l.type === 'video' ? elYoutube(l.url) : '';
+  openModal({ title: l.title, icon: EL_LTYPE[l.type][1], size: 'lg', noOk: true, cancelText: 'ปิด',
+    body: (l.type === 'video' ? (emb ? `<div class="el-video"><iframe src="${esc(emb)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : '')
+      + `<p style="margin-top:10px"><a class="btn btn-soft btn-sm" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="msr">open_in_new</span>${emb ? 'เปิดวิดีโอในแท็บใหม่' : 'เปิดวิดีโอ'}</a></p>` : '')
+      + (l.text ? `<div class="el-text">${esc(l.text)}</div>` : '') });
+  mark();
+}
+
+/* ---------- ทำแบบทดสอบ / แบบประเมิน ---------- */
+function elShuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function elStartQuiz(k) {
+  const d = S.el.view.d;
+  const qs = k === 'pre' ? d.preQs : k === 'post' ? d.postQs : d.evalQs;
+  if (!qs || !qs.length) return toast('ยังเปิดส่วนนี้ไม่ได้ กรุณารีเฟรช', 'err');
+  const sh = (d.parts[k] || {}).shuffle;
+  const items = (sh ? elShuffle(qs) : qs).map(q => Object.assign({}, q, { order: q.choices ? (sh && q.type !== 'tf' ? elShuffle(q.choices.map((c, i) => i)) : q.choices.map((c, i) => i)) : null }));
+  S.el.view = { kind: 'quiz', k, id: d.id, d, items, ans: {} };
+  render(); window.scrollTo(0, 0);
+}
+function elQuizHtml(m) {
+  const v = S.el.view, d = v.d, k = v.k, isEval = k === 'eval';
+  const n = v.items.length, need = v.items.filter(q => !isEval || q.type === 'rate').length;
+  const got = v.items.filter(q => (!isEval || q.type === 'rate') && v.ans[q.id] !== undefined && v.ans[q.id] !== '').length;
+  const p = d.parts[k], my = d.my;
+  const lead = isEval ? 'ให้คะแนน 1–5 ตามความคิดเห็นของท่าน (5 = มากที่สุด) · ผลแสดงเป็นภาพรวม ไม่ระบุชื่อผู้ตอบ'
+    : k === 'pre' ? 'เลือกคำตอบที่ถูกต้องที่สุดข้อเดียว · ตอบครบทุกข้อแล้วกด "ส่งคำตอบ" · ทำได้ 1 ครั้ง ส่งแล้วแก้ไขไม่ได้'
+    : `เลือกคำตอบที่ถูกต้องที่สุดข้อเดียว · เกณฑ์ผ่าน ${p.pass}%${p.maxTry ? ' · ครั้งที่ ' + (my.postTries + 1) + ' จาก ' + p.maxTry : ''} · ระบบแสดงคะแนนหลังส่ง`;
+  return `<div class="card el-quiz-h"><div class="grow"><small class="muted">${esc(d.title)}</small><h2><span class="msr">${EL_PART[k][2]}</span>${EL_PART[k][1]}</h2><p class="small">${esc(lead)}</p></div>
+    <div class="el-qcount" id="elQCount"><b>${got}</b>/${need}<small>ตอบแล้ว</small></div></div>
+  <form id="elQuizForm" onsubmit="return false">${v.items.map((q, i) => isEval ? elEvalItemHtml(q, i, v.ans[q.id]) : `
+    <div class="card el-q" data-qid="${esc(q.id)}"><p class="el-qt"><b>${i + 1}.</b> ${esc(q.q)}</p>
+      <div class="el-opts">${q.order.map((ci, j) => `<label class="el-o"><input type="radio" name="elq_${esc(q.id)}" value="${ci}" data-elans="${esc(q.id)}"${String(v.ans[q.id]) === String(ci) ? ' checked' : ''}><span><b>${q.type === 'tf' ? '' : EL_CH[j] + '.'}</b> ${esc(q.choices[ci])}</span></label>`).join('')}</div></div>`).join('')}</form>
+  <div class="el-quiz-f"><button class="btn btn-light" data-action="elQuizCancel"><span class="msr">close</span>ยกเลิก</button><div class="grow"></div>
+    <button class="btn btn-primary" data-action="elQuizSend"><span class="msr">send</span>${isEval ? 'ส่งแบบประเมิน' : 'ส่งคำตอบ'}</button></div>`;
+}
+function elEvalItemHtml(q, i, val) {
+  if (q.type === 'text') return `<div class="card el-q" data-qid="${esc(q.id)}"><p class="el-qt"><b>${i + 1}.</b> ${esc(q.q)} <small class="muted">(ไม่บังคับ)</small></p>
+    <textarea class="input" rows="3" maxlength="1000" data-elans="${esc(q.id)}" placeholder="พิมพ์ความคิดเห็น">${esc(val || '')}</textarea></div>`;
+  return `<div class="card el-q" data-qid="${esc(q.id)}"><p class="el-qt"><b>${i + 1}.</b> ${esc(q.q)}</p>
+    <div class="el-rate">${[1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="elq_${esc(q.id)}" value="${n}" data-elans="${esc(q.id)}"${String(val) === String(n) ? ' checked' : ''}><span><b>${n}</b><small>${EL_RATE[n - 1]}</small></span></label>`).join('')}</div></div>`;
+}
+function elQuizCount() {
+  const v = S.el.view; if (!v || v.kind !== 'quiz') return;
+  const isEval = v.k === 'eval';
+  const need = v.items.filter(q => !isEval || q.type === 'rate');
+  const got = need.filter(q => v.ans[q.id] !== undefined && v.ans[q.id] !== '').length;
+  const c = $('#elQCount'); if (c) c.innerHTML = `<b>${got}</b>/${need.length}<small>ตอบแล้ว</small>`;
+}
+async function elQuizSend() {
+  const v = S.el.view, isEval = v.k === 'eval';
+  const miss = v.items.findIndex(q => (!isEval || q.type === 'rate') && (v.ans[q.id] === undefined || v.ans[q.id] === ''));
+  $$('#elQuizForm .el-q').forEach(el => el.classList.remove('miss'));
+  if (miss > -1) {
+    const el = $(`#elQuizForm .el-q[data-qid="${v.items[miss].id}"]`); if (el) { el.classList.add('miss'); if (el.scrollIntoView) el.scrollIntoView({ block: 'center' }); }
+    return toast('ยังไม่ได้ตอบข้อ ' + (miss + 1), 'err');
+  }
+  if (!(await ask({ tone: 'primary', icon: 'send', title: isEval ? 'ยืนยันส่งแบบประเมิน?' : 'ยืนยันส่งคำตอบ?', message: isEval ? 'ส่งแล้วแก้ไขไม่ได้' : 'ส่งแล้วแก้ไขคำตอบไม่ได้ · ระบบจะแสดงคะแนนทันที', okText: 'ยืนยันส่ง', cancelText: 'กลับไปตรวจสอบ' }))) return;
+  const ans = {}; v.items.forEach(q => { if (v.ans[q.id] !== undefined && v.ans[q.id] !== '') ans[q.id] = q.type === 'text' ? v.ans[q.id] : Number(v.ans[q.id]); });
+  loader(true);
+  try {
+    const r = await api('elSubmit', S.token, v.id, v.k, ans);
+    const d = await api('elGet', S.token, v.id);
+    S.el.view = { kind: 'course', id: v.id, d }; render(); window.scrollTo(0, 0);
+    if (S.el.data) { const c = elCourse(v.id); if (c) c.my = d.my; }
+    elResultBox(r);
+    if (r.complete) { S.elSum.todo = Math.max(0, (S.elSum.todo || 0) - (d.my && d.my.doneAt ? 1 : 0)); }
+  } catch (e) { toast(e.message, 'err'); } finally { loader(false); }
+}
+function elResultBox(r) {
+  if (r.kind === 'eval') return ask({ tone: 'primary', icon: 'favorite', title: 'ส่งแบบประเมินแล้ว', message: 'ขอบคุณสำหรับความคิดเห็น' + (r.complete ? ' · ท่านจบหลักสูตรนี้แล้ว' : ''), okText: 'ตกลง', noCancel: true });
+  const title = r.kind === 'pre' ? 'ผลแบบทดสอบก่อนเรียน' : r.passed ? 'ผ่านเกณฑ์แบบทดสอบหลังเรียน' : 'ยังไม่ผ่านเกณฑ์';
+  const msg = `ได้ ${r.score}/${r.max} คะแนน (${elPctTxt(r.pct)})` + (r.kind === 'post' ? ` · เกณฑ์ผ่าน ${r.pass}%` + (!r.passed ? (r.left === 0 ? ' · ทำครบจำนวนครั้งแล้ว' : r.left > 0 ? ' · ทำได้อีก ' + r.left + ' ครั้ง' : ' · ทบทวนเนื้อหาแล้วทำใหม่ได้') : '') : '') + (r.complete ? ' · ท่านจบหลักสูตรนี้แล้ว' : '');
+  return ask({ tone: r.kind === 'post' && !r.passed ? 'warn' : 'primary', icon: r.kind === 'post' && !r.passed ? 'sentiment_neutral' : 'emoji_events', title, message: msg, okText: 'ตกลง', noCancel: true });
+}
+
+/* ---------- ผู้ดูแล: สร้าง/แก้ไขหลักสูตร ---------- */
+function elBlankQ() { return { id: '', q: '', type: 'choice', choices: ['', '', '', ''], ans: -1 }; }
+function elDefaultEval() { return EL_EVAL_DEFAULT.map(x => ({ id: '', q: x[0], type: x[1] })); }
+async function elEditOpen(id, menuId) {
+  let dr;
+  if (id) {
+    loader(true);
+    try { const c = await api('elGetEdit', S.token, id); dr = Object.assign({}, c, { cfg: JSON.parse(JSON.stringify(c.parts)), lessons: c.lessons, pre: c.pre, post: c.post, eval: c.eval }); }
+    catch (e) { toast(e.message, 'err'); return; } finally { loader(false); }
+  } else {
+    dr = { menuId, title: '', detail: '', organizer: BK_ORG, mode: 'both', status: 'active', startAt: '', endAt: '', sortOrder: '',
+      cfg: { pre: { on: true, req: true, shuffle: false }, lesson: { on: true, req: true }, post: { on: true, req: true, pass: 80, maxTry: 0, same: true, shuffle: true }, eval: { on: true, req: false } },
+      lessons: [], pre: [elBlankQ()], post: [], eval: elDefaultEval(), nAnswers: 0 };
+  }
+  ['pre', 'lesson', 'post', 'eval'].forEach(k => { dr.cfg[k] = dr.cfg[k] || {}; });
+  if (!dr.eval || !dr.eval.length) dr.eval = elDefaultEval();
+  S.el.view = { kind: 'edit', id: id || '', dr, dirty: false };
+  render(); window.scrollTo(0, 0);
+}
+function elEdChk(path, label, val, hint) { return `<label class="check"><input type="checkbox" data-ek="${path}"${val ? ' checked' : ''}> ${esc(label)}</label>${hint ? `<small class="hint">${esc(hint)}</small>` : ''}`; }
+function elEdIn(path, label, val, o) {
+  o = o || {};
+  const inp = o.type === 'textarea' ? `<textarea class="input" data-ek="${path}" rows="${o.rows || 3}" maxlength="${o.max || 5000}" placeholder="${esc(o.ph || '')}">${esc(val)}</textarea>`
+    : `<input class="input" data-ek="${path}" type="${o.type || 'text'}" value="${esc(o.type === 'datetime-local' ? elInLocal(val) : val)}" placeholder="${esc(o.ph || '')}"${o.max ? ` maxlength="${o.max}"` : ''}${o.min != null ? ` min="${o.min}"` : ''}${o.maxv != null ? ` max="${o.maxv}"` : ''}>`;
+  return `<label class="field${o.col2 ? ' col-2' : ''}"><span>${esc(label)}${o.req ? ' <span class="req">*</span>' : ''}</span>${inp}${o.hint ? `<small class="hint">${esc(o.hint)}</small>` : ''}</label>`;
+}
+function elEditHtml(m, back) {
+  const v = S.el.view, dr = v.dr, cf = dr.cfg;
+  const winRow = k => `<div class="form-grid el-win">${elEdIn('cfg.' + k + '.openAt', 'เปิดให้ทำ', cf[k].openAt || '', { type: 'datetime-local', hint: 'เว้นว่าง = ตามช่วงเปิดอบรม' })}${elEdIn('cfg.' + k + '.closeAt', 'ปิดรับ', cf[k].closeAt || '', { type: 'datetime-local', hint: 'เว้นว่าง = ตามช่วงเปิดอบรม' })}</div>`;
+  const part = (k, inner) => `<div class="card el-ed-part${cf[k].on ? '' : ' off'}" id="elEd_${k}">
+    <div class="el-ed-ph"><label class="el-switch"><input type="checkbox" data-ek="cfg.${k}.on" data-rerender="1"${cf[k].on ? ' checked' : ''}><span></span></label>
+      <h3><span class="msr">${EL_PART[k][2]}</span>${EL_ORDER.indexOf(k) + 1}. ${EL_PART[k][1]}</h3>
+      ${cf[k].on ? `<label class="check" style="margin-left:auto"><input type="checkbox" data-ek="cfg.${k}.req"${cf[k].req ? ' checked' : ''}> บังคับทำ</label>` : '<span class="muted small" style="margin-left:auto">ไม่มีส่วนนี้</span>'}</div>
+    ${cf[k].on ? `<div class="el-ed-pb">${inner}</div>` : ''}</div>`;
+  return `<div class="toolbar">${back}<div class="grow"></div>
+    <button class="btn btn-light" data-action="elEdCancel"><span class="msr">close</span>ยกเลิก</button>
+    <button class="btn btn-primary" data-action="elEdSave"><span class="msr">save</span>${v.id ? 'บันทึกการแก้ไข' : 'บันทึกหลักสูตร'}</button></div>
+  ${dr.nAnswers ? `<div class="pf-warn"><span class="msr">info</span><span>หลักสูตรนี้มีผู้ส่งคำตอบแล้ว ${dr.nAnswers} รายการ — คะแนนที่บันทึกแล้วไม่เปลี่ยน แต่การแก้ข้อสอบอาจทำให้เทียบคะแนนก่อน/หลังเรียนไม่ตรงกัน</span></div>` : ''}
+  <div class="card el-ed-card"><div class="card-h"><h3><span class="msr">school</span>${v.id ? 'แก้ไขหลักสูตรออนไลน์' : 'สร้างหลักสูตรออนไลน์'} <small class="muted">ในเมนู ${esc(m.name)}</small></h3></div>
+    <div class="card-b form-grid">
+      ${elEdIn('title', 'ชื่อหลักสูตร', dr.title, { req: true, col2: true, max: 200 })}
+      ${elEdIn('organizer', 'หน่วยงานที่จัด', dr.organizer, { max: 200 })}
+      <label class="field"><span>การแสดงผล</span><select class="input" data-ek="status"><option value="active"${dr.status === 'active' ? ' selected' : ''}>แสดงให้บุคลากรเห็น</option><option value="hidden"${dr.status === 'hidden' ? ' selected' : ''}>ไม่แสดง (ร่าง)</option></select></label>
+      ${elEdIn('detail', 'รายละเอียดหลักสูตร', dr.detail, { type: 'textarea', col2: true, ph: 'วัตถุประสงค์ หัวข้อ วิทยากร ฯลฯ' })}
+      ${elEdIn('startAt', 'เริ่มเปิดอบรม', dr.startAt, { type: 'datetime-local', hint: 'เว้นว่าง = เปิดทันที' })}
+      ${elEdIn('endAt', 'ปิดการอบรม', dr.endAt, { type: 'datetime-local', hint: 'เว้นว่าง = ไม่กำหนด · หลังปิดยังดูเนื้อหาทบทวนได้' })}
+      <div class="field col-2"><span>ผู้เข้าอบรม</span><div class="seg">${Object.keys(EL_MODE).map(k => `<label><input type="radio" name="elMode" data-ek="mode" value="${k}"${dr.mode === k ? ' checked' : ''}><span>${EL_MODE[k][0]}</span></label>`).join('')}</div>
+        <small class="hint">มอบหมายเท่านั้น = บุคลากรที่ไม่ได้รับมอบหมายมองไม่เห็นหลักสูตร · เปิดให้สมัคร = ทุกคนกด "เข้าอบรม" เองได้ · มอบหมายด้วยรหัสบุคลากรได้ที่หน้า "สรุปผล/รายชื่อ"</small></div>
+      <div class="field"><span>ภาพปก (ไม่บังคับ)</span>
+        ${dr.fileId && dr.removeFile !== 'Y' ? `<div class="file-current"><span class="msr">image</span><span class="fc-name">${esc(dr.fileName || 'ภาพปก')}</span><button type="button" class="btn btn-light btn-sm" data-action="elEdCoverDel">ลบภาพปก</button></div>` : ''}
+        <input type="file" class="input" id="elCover" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">${v.cover ? `<small class="hint">เลือกแล้ว: ${esc(v.cover.name)}</small>` : ''}</div>
+      ${elEdIn('sortOrder', 'ลำดับการแสดง', dr.sortOrder || '', { type: 'number', min: 1, hint: 'เลขน้อยแสดงก่อน' })}
+    </div></div>
+  <p class="muted small el-ed-note"><span class="msr">info</span>เรียงลำดับตายตัว: Pretest → เนื้อหา → Posttest → แบบประเมิน · ไม่จำเป็นต้องมีทุกส่วน · ส่วนที่ติ๊ก "บังคับทำ" ต้องทำให้เสร็จก่อนจึงจะเปิดส่วนถัดไป · "จบหลักสูตร" = ทำส่วนที่บังคับครบ (ถ้าไม่บังคับเลย = ทำครบทุกส่วน)</p>
+  ${part('pre', `${winRow('pre')}<div class="el-row">${elEdChk('cfg.pre.shuffle', 'สลับลำดับข้อและตัวเลือก', cf.pre.shuffle)}</div><p class="small muted">ทำได้ 1 ครั้ง · ผู้เรียนเห็นคะแนน ไม่เห็นเฉลย</p>${elQEdHtml('pre')}`)}
+  ${part('lesson', elLessonEdHtml())}
+  ${part('post', `${winRow('post')}<div class="form-grid">${elEdIn('cfg.post.pass', 'เกณฑ์ผ่าน (ร้อยละ)', cf.post.pass == null ? 80 : cf.post.pass, { type: 'number', min: 0, maxv: 100 })}
+      ${elEdIn('cfg.post.maxTry', 'จำนวนครั้งที่ทำได้', cf.post.maxTry || 0, { type: 'number', min: 0, maxv: 99, hint: '0 = ทำซ้ำได้จนกว่าจะผ่าน' })}</div>
+    <div class="el-row">${elEdChk('cfg.post.shuffle', 'สลับลำดับข้อและตัวเลือก', cf.post.shuffle)}<label class="check"><input type="checkbox" data-ek="cfg.post.same" data-rerender="1"${cf.post.same ? ' checked' : ''}> ใช้ข้อสอบชุดเดียวกับ Pretest</label></div>
+    ${cf.post.same ? `<p class="small muted"><span class="msr" style="font-size:16px;vertical-align:-3px">link</span>ใช้ข้อสอบจากส่วน Pretest (${dr.pre.length} ข้อ) — เทียบคะแนนก่อน/หลังเรียนได้ตรง</p>` : elQEdHtml('post')}`)}
+  ${part('eval', `${winRow('eval')}${elEvalEdHtml()}`)}
+  <div class="el-quiz-f"><button class="btn btn-light" data-action="elEdCancel"><span class="msr">close</span>ยกเลิก</button><div class="grow"></div>
+    <button class="btn btn-primary" data-action="elEdSave"><span class="msr">save</span>${v.id ? 'บันทึกการแก้ไข' : 'บันทึกหลักสูตร'}</button></div>`;
+}
+function elQEdHtml(k) {
+  const qs = S.el.view.dr[k];
+  return `<div class="el-qed">${qs.map((q, i) => `<div class="el-qe" data-i="${i}">
+    <div class="el-qe-h"><b>ข้อ ${i + 1}</b><select class="input sm" data-ek="${k}.${i}.type" data-rerender="1"><option value="choice"${q.type !== 'tf' ? ' selected' : ''}>ปรนัย (เลือกตอบ)</option><option value="tf"${q.type === 'tf' ? ' selected' : ''}>ถูก / ผิด</option></select>
+      <span class="grow"></span><button type="button" class="icon-btn" data-action="elEdMove" data-k="${k}" data-i="${i}" data-dir="-1" title="เลื่อนขึ้น"${i ? '' : ' disabled'}><span class="msr">arrow_upward</span></button>
+      <button type="button" class="icon-btn danger" data-action="elEdDel" data-k="${k}" data-i="${i}" title="ลบข้อนี้"><span class="msr">delete</span></button></div>
+    <textarea class="input" rows="2" maxlength="1000" data-ek="${k}.${i}.q" placeholder="พิมพ์คำถาม">${esc(q.q)}</textarea>
+    <div class="el-qe-c">${(q.type === 'tf' ? ['ถูก', 'ผิด'] : q.choices).map((c, j) => `<div class="el-qe-o"><label title="ติ๊กคำตอบที่ถูก"><input type="radio" name="ans_${k}_${i}" data-ek="${k}.${i}.ans" value="${j}"${q.ans === j ? ' checked' : ''}></label>
+      ${q.type === 'tf' ? `<span>${c}</span>` : `<input class="input sm" data-ek="${k}.${i}.choices.${j}" value="${esc(c)}" maxlength="300" placeholder="ตัวเลือก ${EL_CH[j]}">
+      ${q.choices.length > 2 ? `<button type="button" class="icon-btn" data-action="elEdChoiceDel" data-k="${k}" data-i="${i}" data-j="${j}" title="ลบตัวเลือก"><span class="msr">close</span></button>` : ''}`}</div>`).join('')}
+      ${q.type !== 'tf' && q.choices.length < 6 ? `<button type="button" class="btn btn-light btn-sm" data-action="elEdChoiceAdd" data-k="${k}" data-i="${i}"><span class="msr">add</span>เพิ่มตัวเลือก</button>` : ''}
+      <small class="hint">ติ๊กวงกลมหน้าตัวเลือกที่เป็นคำตอบที่ถูก</small></div></div>`).join('')}
+    <div class="el-row"><button type="button" class="btn btn-soft btn-sm" data-action="elEdAdd" data-k="${k}"><span class="msr">add</span>เพิ่มข้อ</button>
+      <label class="btn btn-light btn-sm"><span class="msr">upload_file</span>นำเข้าจาก Excel<input type="file" class="hidden" data-elimp="${k}" accept=".xlsx,.csv,.txt"></label>
+      <button type="button" class="btn btn-light btn-sm" data-action="elEdTpl"><span class="msr">download</span>แม่แบบ Excel</button>
+      <span class="muted small">${qs.length} ข้อ</span></div></div>`;
+}
+function elLessonEdHtml() {
+  const ls = S.el.view.dr.lessons;
+  return `<p class="small muted">ผู้เรียนเปิดบทเรียนแล้วกด "เรียนจบบทนี้" ทีละบท · วิดีโอใช้ลิงก์ YouTube หรือ Google Drive (เปิดในระบบได้) · PDF ไม่เกิน ${MAX_UPLOAD_MB} MB</p>
+  <div class="el-qed">${ls.map((l, i) => `<div class="el-qe" data-i="${i}">
+    <div class="el-qe-h"><b>บทที่ ${i + 1}</b><select class="input sm" data-ek="lessons.${i}.type" data-rerender="1">${Object.keys(EL_LTYPE).map(t => `<option value="${t}"${l.type === t ? ' selected' : ''}>${EL_LTYPE[t][0]}</option>`).join('')}</select>
+      <span class="grow"></span><button type="button" class="icon-btn" data-action="elEdMove" data-k="lessons" data-i="${i}" data-dir="-1" title="เลื่อนขึ้น"${i ? '' : ' disabled'}><span class="msr">arrow_upward</span></button>
+      <button type="button" class="icon-btn danger" data-action="elEdDel" data-k="lessons" data-i="${i}" title="ลบบทนี้"><span class="msr">delete</span></button></div>
+    <input class="input" data-ek="lessons.${i}.title" value="${esc(l.title)}" maxlength="200" placeholder="ชื่อบทเรียน">
+    ${l.type === 'video' || l.type === 'link' ? `<input class="input" data-ek="lessons.${i}.url" value="${esc(l.url || '')}" placeholder="https://..." style="margin-top:8px">` : ''}
+    ${l.type === 'pdf' ? `<div class="el-row" style="margin-top:8px">${l.fileId ? `<span class="pdf-chip" style="margin:0"><span class="msr">picture_as_pdf</span>${esc(l.fileName)}</span>` : ''}${l.file ? `<span class="pdf-chip" style="margin:0"><span class="msr">upload</span>${esc(l.file.name)} (รออัปโหลด)</span>` : ''}
+      <label class="btn btn-light btn-sm"><span class="msr">upload_file</span>${l.fileId || l.file ? 'เปลี่ยนไฟล์' : 'เลือกไฟล์ PDF'}<input type="file" class="hidden" data-elpdf="${i}" accept="application/pdf,.pdf"></label></div>` : ''}
+    <textarea class="input" rows="${l.type === 'text' ? 5 : 2}" maxlength="20000" data-ek="lessons.${i}.text" placeholder="${l.type === 'text' ? 'พิมพ์เนื้อหาบทเรียน' : 'คำอธิบายเพิ่มเติม (ไม่บังคับ)'}" style="margin-top:8px">${esc(l.text || '')}</textarea>
+  </div>`).join('')}
+  <div class="el-row"><button type="button" class="btn btn-soft btn-sm" data-action="elEdAdd" data-k="lessons"><span class="msr">add</span>เพิ่มบทเรียน</button><span class="muted small">${ls.length} บท</span></div></div>`;
+}
+function elEvalEdHtml() {
+  const es = S.el.view.dr.eval;
+  return `<p class="small muted">คะแนน 1–5 (ผู้ตอบต้องเลือก) หรือข้อความ (ไม่บังคับตอบ) · รายงานแสดงค่าเฉลี่ยรวม ไม่ระบุชื่อผู้ตอบ</p>
+  <div class="el-qed">${es.map((q, i) => `<div class="el-qe row" data-i="${i}"><b>${i + 1}.</b>
+    <input class="input" data-ek="eval.${i}.q" value="${esc(q.q)}" maxlength="500" placeholder="คำถามประเมิน">
+    <select class="input sm" data-ek="eval.${i}.type"><option value="rate"${q.type !== 'text' ? ' selected' : ''}>คะแนน 1–5</option><option value="text"${q.type === 'text' ? ' selected' : ''}>ข้อความ</option></select>
+    <button type="button" class="icon-btn danger" data-action="elEdDel" data-k="eval" data-i="${i}" title="ลบข้อนี้"><span class="msr">delete</span></button></div>`).join('')}
+  <div class="el-row"><button type="button" class="btn btn-soft btn-sm" data-action="elEdAdd" data-k="eval"><span class="msr">add</span>เพิ่มคำถาม</button></div></div>`;
+}
+function elSetPath(obj, path, val) {
+  const ks = path.split('.'); let o = obj;
+  for (let i = 0; i < ks.length - 1; i++) { const k = /^[0-9]+$/.test(ks[i]) ? Number(ks[i]) : ks[i]; if (o[k] == null) o[k] = {}; o = o[k]; }
+  const last = ks[ks.length - 1]; o[/^[0-9]+$/.test(last) ? Number(last) : last] = val;
+}
+function elEdInput(el) {
+  const v = S.el.view; if (!v || v.kind !== 'edit') return;
+  const path = el.dataset.ek;
+  let val = el.type === 'checkbox' ? el.checked : el.value;
+  if (el.type === 'datetime-local') val = elFromLocal(val);
+  if (/\.ans$/.test(path)) val = Number(val);
+  elSetPath(v.dr, path, val); v.dirty = true;
+  if (/^lessons\.[0-9]+\.type$/.test(path)) { const l = v.dr.lessons[Number(path.split('.')[1])]; if (val !== 'pdf') l.file = null; }
+  if (/^(pre|post)\.[0-9]+\.type$/.test(path)) { const q = elSetQType(v.dr, path); if (q) q.ans = -1; }
+  if (path === 'cfg.post.same' && !val && !v.dr.post.length) v.dr.post = v.dr.pre.length ? JSON.parse(JSON.stringify(v.dr.pre)).map(q => Object.assign(q, { id: '' })) : [elBlankQ()];
+  if (/^cfg\.[a-z]+\.on$/.test(path) && val) { const k = path.split('.')[1]; if (k === 'lesson' && !v.dr.lessons.length) v.dr.lessons.push({ id: '', title: '', type: 'video', url: '' }); if (k === 'pre' && !v.dr.pre.length) v.dr.pre.push(elBlankQ()); if (k === 'eval' && !v.dr.eval.length) v.dr.eval = elDefaultEval(); }
+  if (el.dataset.rerender) { const y = window.scrollY; render(); window.scrollTo(0, y); }
+}
+function elSetQType(dr, path) { const p = path.split('.'); return dr[p[0]][Number(p[1])]; }
+function elEdStruct(a, d) {
+  const v = S.el.view, dr = v.dr, k = d.k, i = Number(d.i);
+  if (a === 'elEdAdd') { if (k === 'lessons') dr.lessons.push({ id: '', title: '', type: 'video', url: '' }); else if (k === 'eval') dr.eval.push({ id: '', q: '', type: 'rate' }); else dr[k].push(elBlankQ()); }
+  if (a === 'elEdDel') dr[k].splice(i, 1);
+  if (a === 'elEdMove' && i > 0) { const t = dr[k][i - 1]; dr[k][i - 1] = dr[k][i]; dr[k][i] = t; }
+  if (a === 'elEdChoiceAdd' && dr[k][i].choices.length < 6) dr[k][i].choices.push('');
+  if (a === 'elEdChoiceDel') { const q = dr[k][i], j = Number(d.j); q.choices.splice(j, 1); if (q.ans === j) q.ans = -1; else if (q.ans > j) q.ans--; }
+  v.dirty = true;
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+}
+function elEdCheck(dr) {
+  const cf = dr.cfg;
+  if (!String(dr.title || '').trim()) return 'กรุณากรอกชื่อหลักสูตร';
+  if (!EL_ORDER.some(k => cf[k].on)) return 'กรุณาเปิดอย่างน้อย 1 ส่วน';
+  if (dr.startAt && dr.endAt && dr.endAt <= dr.startAt) return 'ช่วงเปิดอบรม: เวลาปิดต้องหลังเวลาเปิด';
+  const qCheck = (qs, label) => {
+    if (!qs.length) return label + ': ยังไม่มีข้อสอบ';
+    for (let i = 0; i < qs.length; i++) {
+      const q = qs[i], ch = q.type === 'tf' ? ['ถูก', 'ผิด'] : q.choices.map(c => String(c || '').trim());
+      if (!String(q.q || '').trim()) return label + ' ข้อ ' + (i + 1) + ': กรุณาพิมพ์คำถาม';
+      if (q.type !== 'tf' && ch.some(c => !c)) return label + ' ข้อ ' + (i + 1) + ': กรอกตัวเลือกให้ครบ หรือลบตัวเลือกที่ว่าง';
+      if (!(q.ans >= 0 && q.ans < ch.length)) return label + ' ข้อ ' + (i + 1) + ': กรุณาติ๊กคำตอบที่ถูก';
+    }
+    return '';
+  };
+  if (cf.pre.on || (cf.post.on && cf.post.same)) { const e = qCheck(dr.pre, 'Pretest'); if (e) return cf.pre.on ? e : 'Posttest ใช้ชุดเดียวกับ Pretest — ' + e; }
+  if (cf.post.on && !cf.post.same) { const e = qCheck(dr.post, 'Posttest'); if (e) return e; }
+  if (cf.post.on && !(Number(cf.post.pass) >= 0 && Number(cf.post.pass) <= 100)) return 'เกณฑ์ผ่านต้องอยู่ระหว่าง 0–100';
+  if (cf.lesson.on) {
+    if (!dr.lessons.length) return 'เนื้อหาหลักสูตร: ยังไม่มีบทเรียน';
+    for (let i = 0; i < dr.lessons.length; i++) {
+      const l = dr.lessons[i], n = 'บทที่ ' + (i + 1);
+      if (!String(l.title || '').trim()) return n + ': กรุณาพิมพ์ชื่อบทเรียน';
+      if ((l.type === 'video' || l.type === 'link') && !/^https:[/][/]\S+$/.test(String(l.url || '').trim())) return n + ': ลิงก์ต้องขึ้นต้นด้วย https://';
+      if (l.type === 'pdf' && !l.fileId && !l.file) return n + ': กรุณาเลือกไฟล์ PDF';
+      if (l.type === 'text' && !String(l.text || '').trim()) return n + ': กรุณาพิมพ์เนื้อหา';
+    }
+  }
+  if (cf.eval.on && (!dr.eval.length || dr.eval.some(q => !String(q.q || '').trim()))) return 'แบบประเมิน: กรุณาพิมพ์คำถามให้ครบ';
+  return '';
+}
+async function elEdSave() {
+  const v = S.el.view, dr = v.dr;
+  const err = elEdCheck(dr);
+  if (err) return toast(err, 'err');
+  if (!(await ask(ASK.save(!!v.id)))) return;
+  loader(true);
+  try {
+    const data = { id: v.id || undefined, menuId: dr.menuId, title: dr.title, detail: dr.detail, organizer: dr.organizer, mode: dr.mode, status: dr.status,
+      startAt: dr.startAt || '', endAt: dr.endAt || '', sortOrder: dr.sortOrder || '', cfg: dr.cfg,
+      pre: dr.pre, post: dr.cfg.post.same ? [] : dr.post, eval: dr.eval, lessons: [] };
+    for (const l of dr.lessons) {
+      const o = { id: l.id, title: l.title, type: l.type, url: l.url || '', text: l.text || '', fileId: l.type === 'pdf' ? l.fileId || '' : '' };
+      if (l.type === 'pdf' && l.file) { setLoaderText('กำลังอัปโหลด ' + l.file.name); const up = await api('uploadDocFile', S.token, { name: l.file.name, data: await fileToBase64(l.file) }); o.fileId = up.fileId; l.fileId = up.fileId; l.fileName = up.fileName; l.file = null; }
+      data.lessons.push(o);
+    }
+    if (v.cover) {
+      let f = v.cover;
+      if (!(f.size < 450000 && /[.]jpe?g$/i.test(f.name))) { try { const bl = await resizeImage(f, 1500, 0.82); f = new File([bl], f.name.replace(/[.][^.]+$/, '') + '.jpg', { type: 'image/jpeg' }); } catch (e) { } }
+      setLoaderText('กำลังอัปโหลดภาพปก');
+      const up = await api('uploadDocFile', S.token, { name: f.name, data: await fileToBase64(f) });
+      data.fileId = up.fileId; data.thumb = await imageThumb(f);
+    } else if (dr.removeFile === 'Y') data.removeFile = 'Y';
+    setLoaderText('');
+    const r = await api('elSave', S.token, data);
+    await elFetch(dr.menuId || S.el.menu); S.el.view = null; render(); window.scrollTo(0, 0);
+    toast(v.id ? 'บันทึกการแก้ไขหลักสูตรแล้ว' : 'สร้างหลักสูตรแล้ว — มอบหมายบุคลากรได้ที่ปุ่ม "สรุปผล/รายชื่อ"');
+    return r;
+  } catch (e) { toast(e.message, 'err'); } finally { setLoaderText(''); loader(false); }
+}
+/** นำเข้าข้อสอบจาก Excel/CSV: คอลัมน์ คำถาม · ตัวเลือก 1–6 · คำตอบที่ถูก (เลขตัวเลือก หรือ ก ข ค ง) */
+async function elImportQs(k, file) {
+  try {
+    const buf = await file.arrayBuffer(), u8 = new Uint8Array(buf);
+    const table = u8[0] === 0x50 && u8[1] === 0x4b ? await readXlsx(buf) : parseDelimited(decodeText(buf));
+    const hi = table.findIndex(r => r.some(c => /คำถาม/.test(String(c))));
+    if (hi < 0) return toast('ไม่พบหัวคอลัมน์ "คำถาม" — ใช้แม่แบบ Excel ของระบบ', 'err');
+    const H = table[hi].map(c => String(c || '').trim());
+    const qc = H.findIndex(c => /คำถาม/.test(c)), ac = H.findIndex(c => /คำตอบ|เฉลย/.test(c));
+    const cc = H.map((c, i) => /ตัวเลือก/.test(c) ? i : -1).filter(i => i > -1).slice(0, 6);
+    if (ac < 0 || cc.length < 2) return toast('ต้องมีคอลัมน์ "ตัวเลือก" อย่างน้อย 2 คอลัมน์ และคอลัมน์ "คำตอบที่ถูก"', 'err');
+    const out = [], bad = [];
+    table.slice(hi + 1).forEach((r, ri) => {
+      const q = String(r[qc] == null ? '' : r[qc]).trim(); if (!q) return;
+      const ch = cc.map(i => String(r[i] == null ? '' : r[i]).trim()).filter(Boolean);
+      const a = String(r[ac] == null ? '' : r[ac]).trim().replace(/[.)]/g, '');
+      let ans = /^[0-9]+$/.test(a) ? Number(a) - 1 : EL_CH.indexOf(a) > -1 ? EL_CH.indexOf(a) : 'abcdef'.indexOf(a.toLowerCase()) > -1 && a.length === 1 ? 'abcdef'.indexOf(a.toLowerCase()) : ch.indexOf(a);
+      const tf = ch.length === 2 && ch[0] === 'ถูก' && ch[1] === 'ผิด';
+      if (ch.length < 2 || !(ans >= 0 && ans < ch.length)) { bad.push(hi + ri + 2); return; }
+      out.push({ id: '', q: q.slice(0, 1000), type: tf ? 'tf' : 'choice', choices: tf ? ['', ''] : ch.map(c => c.slice(0, 300)), ans });
+    });
+    if (!out.length) return toast('ไม่พบข้อสอบที่ครบถ้วนในไฟล์' + (bad.length ? ' (แถวที่ไม่ครบ: ' + bad.slice(0, 8).join(', ') + ')' : ''), 'err');
+    const dr = S.el.view.dr;
+    dr[k] = dr[k].filter(q => String(q.q || '').trim()).concat(out); S.el.view.dirty = true;
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+    toast('นำเข้า ' + out.length + ' ข้อ' + (bad.length ? ' · ข้ามแถวที่ไม่ครบ ' + bad.length + ' แถว (แถว ' + bad.slice(0, 8).join(', ') + ')' : ''), bad.length ? 'info' : 'ok');
+  } catch (e) { toast('อ่านไฟล์ไม่สำเร็จ: ' + e.message, 'err'); }
+}
+function elTemplateXlsx() {
+  const rows = [['แม่แบบข้อสอบหลักสูตรออนไลน์ HRD Center — กรอกตั้งแต่แถวที่ 4 (ข้อมูลสมมติ ลบแล้วใส่ของจริงได้)'], ['คำตอบที่ถูก: ใส่เลขตัวเลือก 1–6 หรือ ก ข ค ง · ข้อถูก/ผิด ใส่ตัวเลือก 1 = ถูก ตัวเลือก 2 = ผิด'],
+    ['ข้อที่', 'คำถาม', 'ตัวเลือก 1', 'ตัวเลือก 2', 'ตัวเลือก 3', 'ตัวเลือก 4', 'ตัวเลือก 5', 'ตัวเลือก 6', 'คำตอบที่ถูก'],
+    [1, 'ตัวอย่าง: การล้างมือที่ถูกต้องควรใช้เวลาอย่างน้อยกี่วินาที', '5 วินาที', '10 วินาที', '20 วินาที', '60 วินาที', '', '', 3],
+    [2, 'ตัวอย่าง: การสื่อสารเชิงบวกช่วยลดความขัดแย้งในทีม', 'ถูก', 'ผิด', '', '', '', '', 1],
+    [3, 'ตัวอย่าง: ข้อใดคือหลักการรักษาความลับของผู้ป่วย', 'เล่าให้เพื่อนร่วมงานฟัง', 'เปิดเผยเฉพาะผู้เกี่ยวข้องในการรักษา', 'โพสต์ในกลุ่มไลน์', 'ถ่ายรูปเก็บไว้', '', '', 'ข']];
+  const blob = xlsxBlob([{ name: 'ข้อสอบ', rows, styles: { 0: 1, 1: 3, 2: 2, 3: 3, 4: 3, 5: 3 }, widths: [7, 50, 22, 22, 22, 22, 14, 14, 12], merges: ['A1:I1', 'A2:I2'], freeze: 3 }]);
+  saveBlobAs(blob, 'แม่แบบข้อสอบ_หลักสูตรออนไลน์.xlsx');
+}
+
+/* ---------- ผู้ดูแล: สรุปผล / รายชื่อ / มอบหมาย ---------- */
+async function elOpenReport(id, keep) {
+  loader(true);
+  try { const r = await api('elReport', S.token, id); S.el.view = { kind: 'report', id, r }; if (!keep) { S.el.rq = ''; S.el.rSt = 'active'; S.el.rTab = 'list'; window.scrollTo(0, 0); } render(); }
+  catch (e) { toast(e.message, 'err'); } finally { loader(false); }
+}
+function elRowState(x) {
+  if (x.status !== 'active') return ['ยกเลิกแล้ว', 'b-gray'];
+  if (x.doneAt) return ['จบหลักสูตร', 'b-green'];
+  if (x.startedAt) return ['กำลังเรียน', 'b-blue'];
+  return ['ยังไม่เริ่ม', 'b-amber'];
+}
+function elRows() {
+  const R = S.el.view.r, f = S.el;
+  return R.rows.filter(x => (f.rSt === 'all' || (f.rSt === 'cancel' ? x.status !== 'active' : x.status === 'active' && (f.rSt === 'active' || (f.rSt === 'done' ? !!x.doneAt : f.rSt === 'notdone' ? !x.doneAt : f.rSt === 'nostart' ? !x.startedAt : true))))
+    && match(f.rq, x.employeeId, x.fullName, x.department, x.unit, x.position));
+}
+function elReportHtml(m, back) {
+  const R = S.el.view.r, c = R.course, s = R.sum, f = S.el;
+  const stat = (icon, label, o, color, foot) => `<div class="card stat el-stat" style="${cvar(color)}"><div class="s-ic"><span class="msr">${icon}</span></div>
+    <div class="grow"><div class="s-val">${o.n != null ? o.n : o}<small> คน</small></div><div class="s-lbl">${label}</div>${o.pct != null ? `<div class="el-bar sm"><i style="width:${Math.min(100, o.pct)}%"></i></div><div class="s-foot">ร้อยละ ${elPctTxt(o.pct)}</div>` : `<div class="s-foot">${foot || ''}</div>`}</div></div>`;
+  const on = k => c.parts[k] && c.parts[k].on;
+  const rows = elRows();
+  return `<div class="toolbar">${back}<div class="grow"></div>
+    <button class="btn btn-light" data-action="elReportRefresh"><span class="msr">refresh</span>รีเฟรช</button>
+    <button class="btn btn-light" data-action="elEdit" data-id="${esc(c.id)}"><span class="msr">edit</span>แก้ไขหลักสูตร</button>
+    <button class="btn btn-light" data-action="elXlsx"><span class="msr">download</span>ส่งออก Excel</button>
+    <button class="btn btn-primary" data-action="elAssign" data-id="${esc(c.id)}"><span class="msr">group_add</span>มอบหมายบุคลากร</button></div>
+  <div class="card el-rhead"><div class="grow"><small class="muted">สรุปผลหลักสูตรออนไลน์</small><h2>${esc(c.title)}</h2>
+    <p class="small muted">${esc([c.organizer, elWinText(c.startAt, c.endAt)].filter(Boolean).join(' · '))}</p>${elPartChips(c)}</div>
+    <div class="el-tags">${elModeBadge(c)}${elWinBadge(c)}${c.status !== 'active' ? '<span class="tag">ไม่แสดง (ร่าง)</span>' : ''}</div></div>
+  <div class="grid stats el-stats">
+    ${stat('groups', 'ผู้เข้าอบรมทั้งหมด', s.total, 'indigo', `มอบหมาย ${s.assign.n} · สมัครเอง ${s.self.n}${s.cancelled ? ' · ยกเลิก ' + s.cancelled : ''}`)}
+    ${stat('play_circle', 'เริ่มเรียนแล้ว', s.started, 'blue')}
+    ${on('pre') ? stat('quiz', 'ทำ Pretest แล้ว', s.pre, 'teal') : ''}
+    ${on('lesson') ? stat('menu_book', 'เรียนเนื้อหาครบ', s.lesson, 'violet') : ''}
+    ${on('post') ? stat('fact_check', 'ทำ Posttest แล้ว', s.post, 'orange') : ''}
+    ${on('post') ? stat('workspace_premium', 'ผ่านเกณฑ์ Posttest (' + c.parts.post.pass + '%)', s.passed, 'green') : ''}
+    ${on('eval') ? stat('rate_review', 'ทำแบบประเมินแล้ว', s.eval, 'pink') : ''}
+    ${stat('verified', 'จบหลักสูตร', s.done, 'green')}
+  </div>
+  <p class="muted small" style="margin:-8px 0 16px">ร้อยละคิดจากผู้เข้าอบรมทั้งหมด ${s.total} คน (ผู้ได้รับมอบหมาย + ผู้สมัครเอง ไม่รวมที่ยกเลิก)${s.noAccount ? ` · ยังไม่เคยเข้าระบบ ${s.noAccount} คน` : ''}</p>
+  ${on('pre') || on('post') ? `<div class="card el-scores"><div class="card-h"><h3><span class="msr">analytics</span>คะแนนเฉลี่ย</h3></div><div class="card-b el-sc-grid">
+    ${on('pre') ? `<div><small>Pretest เฉลี่ย</small><b>${elPctTxt(s.preAvg)}</b><span class="muted small">${s.pre.n} คน · ${R.qn.pre} ข้อ</span></div>` : ''}
+    ${on('post') ? `<div><small>Posttest เฉลี่ย (คะแนนดีที่สุด)</small><b>${elPctTxt(s.postAvg)}</b><span class="muted small">${s.post.n} คน · ${R.qn.post} ข้อ</span></div>` : ''}
+    ${on('pre') && on('post') ? `<div><small>คะแนนเพิ่มขึ้นเฉลี่ย</small><b class="${s.gain > 0 ? 'up' : ''}">${s.gain == null ? '-' : (s.gain > 0 ? '+' : '') + s.gain + '%'}</b><span class="muted small">เทียบคนที่ทำทั้งสองครั้ง ${s.pairN} คน${s.pairN ? ` (${elPctTxt(s.preAvgPair)} → ${elPctTxt(s.postAvgPair)})` : ''}</span></div>` : ''}
+  </div></div>` : ''}
+  <div class="toolbar" style="margin-top:20px"><div class="seg">${[['list', 'รายชื่อผู้เข้าอบรม', s.total], ['eval', 'ผลแบบประเมิน', R.evalN]].filter(t => t[0] !== 'eval' || on('eval')).map(t => `<label><input type="radio" name="elRTab" value="${t[0]}"${f.rTab === t[0] ? ' checked' : ''}><span>${t[1]} <em class="count" style="position:static;margin-left:2px">${t[2]}</em></span></label>`).join('')}</div></div>
+  ${f.rTab === 'eval' && on('eval') ? elEvalAggHtml(R) : `
+  <div class="toolbar">
+    <div class="search"><span class="msr">search</span><input id="elRQ" placeholder="ค้นหารหัส ชื่อ หน่วยงาน..." value="${esc(f.rq)}"></div>
+    <select class="input" id="elRSt" style="width:auto">${[['active', 'ทั้งหมด (ไม่รวมยกเลิก)'], ['done', 'จบหลักสูตร'], ['notdone', 'ยังไม่จบ'], ['nostart', 'ยังไม่เริ่มเรียน'], ['cancel', 'ยกเลิกแล้ว'], ['all', 'ทุกสถานะ']].map(o => `<option value="${o[0]}"${f.rSt === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select>
+    <span class="muted small">${rows.length} คน</span></div>
+  <div class="card">${rows.length ? `<div class="table-wrap"><table class="tbl el-tbl"><thead><tr><th>#</th><th>รหัสบุคลากร</th><th>ชื่อ-สกุล / ตำแหน่ง</th><th>หน่วยงาน</th><th>ที่มา</th>
+    ${on('pre') ? '<th>Pretest</th>' : ''}${on('lesson') ? '<th>เนื้อหา</th>' : ''}${on('post') ? '<th>Posttest</th>' : ''}${on('eval') ? '<th>ประเมิน</th>' : ''}<th>สถานะ</th><th></th></tr></thead>
+    <tbody>${rows.slice(0, 500).map((x, i) => { const st = elRowState(x); return `<tr>
+      <td class="muted">${i + 1}</td><td class="mono">${esc(x.employeeId)}</td>
+      <td><b style="font-weight:500">${esc(x.fullName || '(ยังไม่เคยเข้าระบบ)')}</b><small class="muted" style="display:block">${esc(x.position || '')}</small></td>
+      <td><small>${esc([x.department, x.unit].filter(Boolean).join(' · '))}</small></td>
+      <td>${x.src === 'assign' ? '<span class="tag">มอบหมาย</span>' : '<span class="tag">สมัครเอง</span>'}</td>
+      ${on('pre') ? `<td>${x.prePct == null ? '<span class="muted">-</span>' : `${x.preScore}/${x.preMax} <small class="muted">(${elPctTxt(x.prePct)})</small>`}</td>` : ''}
+      ${on('lesson') ? `<td>${x.lessonsDone}/${x.lessonsTotal}</td>` : ''}
+      ${on('post') ? `<td>${x.postPct == null ? '<span class="muted">-</span>' : `<span class="${x.postPassAt ? 'el-ok' : 'el-no'}">${x.postBest}/${x.postMax}</span> <small class="muted">(${elPctTxt(x.postPct)} · ${x.postTries} ครั้ง)</small>`}</td>` : ''}
+      ${on('eval') ? `<td>${x.evalAt ? '<span class="msr el-ok" title="ส่งแล้ว">check_circle</span>' : '<span class="muted">-</span>'}</td>` : ''}
+      <td><span class="badge ${st[1]}">${st[0]}</span></td>
+      <td>${x.status === 'active' ? `<button class="icon-btn danger" data-action="elUnassign" data-id="${esc(x.id)}" title="ยกเลิกรายชื่อนี้ (ผลการเรียนยังเก็บไว้)"><span class="msr">person_remove</span></button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>
+    ${rows.length > 500 ? `<p class="muted small" style="padding:12px 18px">แสดง 500 คนแรก — ส่งออก Excel เพื่อดูทั้งหมด ${rows.length} คน</p>` : ''}`
+    : emptyState('groups', R.rows.length ? 'ไม่พบรายชื่อตามตัวกรอง' : 'ยังไม่มีผู้เข้าอบรม', R.rows.length ? 'ลองเปลี่ยนคำค้นหาหรือสถานะ' : 'กด "มอบหมายบุคลากร" เพื่อเพิ่มด้วยรหัสบุคลากร' + (c.mode !== 'assign' ? ' หรือรอบุคลากรกดเข้าอบรมเอง' : ''))}</div>`}`;
+}
+function elEvalAggHtml(R) {
+  if (!R.evalN) return `<div class="card">${emptyState('rate_review', 'ยังไม่มีผู้ทำแบบประเมิน', 'ผลจะแสดงเป็นภาพรวม ไม่ระบุชื่อผู้ตอบ')}</div>`;
+  return `<div class="card"><div class="card-b el-eval">${R.evalAgg.map((e, i) => e.type === 'text'
+    ? `<div class="el-ev"><b>${i + 1}. ${esc(e.q)}</b> <small class="muted">${e.n} ความคิดเห็น</small>${e.texts.length ? `<ul class="el-texts">${e.texts.slice(0, 200).map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '<p class="muted small">ไม่มีความคิดเห็น</p>'}</div>`
+    : `<div class="el-ev"><div class="el-ev-h"><b>${i + 1}. ${esc(e.q)}</b><span class="el-avg">${e.avg == null ? '-' : e.avg.toFixed(2)}<small>/5</small></span></div>
+      <div class="el-dist">${[5, 4, 3, 2, 1].map(n => `<div><span>${n} ${EL_RATE[n - 1]}</span><div class="el-bar sm"><i style="width:${e.n ? Math.round(e.dist[n - 1] / e.n * 100) : 0}%"></i></div><small>${e.dist[n - 1]}</small></div>`).join('')}</div></div>`).join('')}
+    <p class="muted small">ผู้ทำแบบประเมิน ${R.evalN} คน · แสดงเป็นภาพรวม ไม่ระบุชื่อผู้ตอบ</p></div></div>`;
+}
+function elXlsx() {
+  const R = S.el.view.r, c = R.course, s = R.sum, on = k => c.parts[k] && c.parts[k].on;
+  const stamp = new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+  const head = ['ลำดับ', 'รหัสบุคลากร', 'ชื่อ-นามสกุล', 'ตำแหน่ง', 'หน่วยงาน', 'หน่วยงานย่อย', 'ที่มา', 'สถานะ'];
+  if (on('pre')) head.push('Pretest (คะแนน)', 'Pretest (เต็ม)', 'Pretest (%)');
+  if (on('lesson')) head.push('บทเรียนที่เรียนแล้ว', 'จำนวนบททั้งหมด');
+  if (on('post')) head.push('Posttest คะแนนดีที่สุด', 'Posttest (เต็ม)', 'Posttest (%)', 'จำนวนครั้งที่ทำ', 'ผ่านเกณฑ์');
+  if (on('eval')) head.push('ทำแบบประเมิน');
+  head.push('มอบหมาย/ลงทะเบียนเมื่อ', 'จบหลักสูตรเมื่อ', 'ยกเลิกเมื่อ');
+  const out = [[c.title], ['สรุปผลหลักสูตรออนไลน์ · ข้อมูล ณ ' + stamp], [], head];
+  const st = { 0: 1, 3: 2 };
+  R.rows.forEach((x, i) => {
+    const r = [i + 1, x.employeeId, x.fullName || '(ยังไม่เคยเข้าระบบ)', x.position || '', x.department || '', x.unit || '', x.src === 'assign' ? 'มอบหมาย' : 'สมัครเอง', elRowState(x)[0]];
+    if (on('pre')) r.push(x.preScore == null ? '' : x.preScore, x.preMax == null ? '' : x.preMax, x.prePct == null ? '' : x.prePct);
+    if (on('lesson')) r.push(x.lessonsDone, x.lessonsTotal);
+    if (on('post')) r.push(x.postBest == null ? '' : x.postBest, x.postMax == null ? '' : x.postMax, x.postPct == null ? '' : x.postPct, x.postTries || '', x.postPassAt ? 'ผ่าน' : x.postTries ? 'ไม่ผ่าน' : '');
+    if (on('eval')) r.push(x.evalAt ? 'ทำแล้ว' : '');
+    r.push(thStamp(x.assignedAt || x.enrolledAt), x.doneAt ? thStamp(x.doneAt) : '', x.cancelAt ? thStamp(x.cancelAt) : '');
+    out.push(r); st[out.length - 1] = 3;
+  });
+  const p = (o) => [o.n, o.pct];
+  const s2 = [['รายการ', 'จำนวน (คน)', 'ร้อยละ'], ['ผู้เข้าอบรมทั้งหมด (ไม่รวมยกเลิก)', s.total, 100], ['ได้รับมอบหมาย', ...p(s.assign)], ['สมัครเอง', ...p(s.self)], ['เริ่มเรียนแล้ว', ...p(s.started)]];
+  if (on('pre')) s2.push(['ทำ Pretest แล้ว', ...p(s.pre)]);
+  if (on('lesson')) s2.push(['เรียนเนื้อหาครบ', ...p(s.lesson)]);
+  if (on('post')) s2.push(['ทำ Posttest แล้ว', ...p(s.post)], ['ผ่านเกณฑ์ Posttest (' + c.parts.post.pass + '%)', ...p(s.passed)]);
+  if (on('eval')) s2.push(['ทำแบบประเมินแล้ว', ...p(s.eval)]);
+  s2.push(['จบหลักสูตร', ...p(s.done)], [], ['คะแนนเฉลี่ย', 'ร้อยละ', 'จำนวนคน']);
+  if (on('pre')) s2.push(['Pretest เฉลี่ย', s.preAvg == null ? '' : s.preAvg, s.pre.n]);
+  if (on('post')) s2.push(['Posttest เฉลี่ย (คะแนนดีที่สุด)', s.postAvg == null ? '' : s.postAvg, s.post.n]);
+  if (on('pre') && on('post')) s2.push(['คะแนนเพิ่มขึ้นเฉลี่ย (คนที่ทำทั้งสองครั้ง)', s.gain == null ? '' : s.gain, s.pairN]);
+  const st2 = { 0: 2 }; for (let i = 1; i < s2.length; i++) st2[i] = s2[i][0] === 'คะแนนเฉลี่ย' ? 2 : 3;
+  const sheets = [{ name: 'สรุป', rows: s2, styles: st2, widths: [44, 14, 12] },
+    { name: 'รายชื่อผู้เข้าอบรม', rows: out, styles: st, widths: [7, 12, 26, 24, 24, 20, 11, 13].concat(head.slice(8).map(() => 14)), merges: ['A1:H1', 'A2:H2'], freeze: 4 }];
+  if (on('eval') && R.evalN) {
+    const s3 = [['ข้อ', 'คำถาม', 'ค่าเฉลี่ย (เต็ม 5)', 'ผู้ตอบ', '5', '4', '3', '2', '1']];
+    R.evalAgg.forEach((e, i) => { if (e.type === 'rate') s3.push([i + 1, e.q, e.avg == null ? '' : e.avg, e.n, e.dist[4], e.dist[3], e.dist[2], e.dist[1], e.dist[0]]); });
+    R.evalAgg.forEach((e, i) => { if (e.type === 'text') { s3.push([], [i + 1, e.q + ' (ความคิดเห็น ไม่ระบุชื่อ)']); e.texts.forEach(t => s3.push(['', t])); } });
+    const st3 = { 0: 2 }; for (let i = 1; i < s3.length; i++) st3[i] = 3;
+    sheets.push({ name: 'ผลแบบประเมิน', rows: s3, styles: st3, widths: [6, 60, 14, 8, 6, 6, 6, 6, 6] });
+  }
+  const fn = 'สรุปผลหลักสูตร_' + safeName(c.title) + '.xlsx';
+  saveBlobAs(xlsxBlob(sheets), fn); toast('ดาวน์โหลด ' + fn + ' แล้ว (' + R.rows.length + ' คน)');
+}
+function elAssignOpen(id) {
+  const c = (S.el.view && S.el.view.r && S.el.view.r.course) || elCourse(id) || {};
+  S.el.as = { id, chk: null, txt: '' };
+  openModal({ title: 'มอบหมายบุคลากรเข้าอบรม', icon: 'group_add', size: 'lg', okText: 'มอบหมาย', confirmCancel: false,
+    body: `<p class="small" style="margin-bottom:10px">หลักสูตร <b>${esc(c.title || '')}</b></p>
+      <label class="field"><span>รหัสบุคลากร (7 หลัก) <span class="req">*</span></span>
+        <textarea class="input mono" id="elAsTxt" rows="5" placeholder="วางรหัสบุคลากร คั่นด้วยเว้นวรรค จุลภาค หรือขึ้นบรรทัดใหม่ เช่น&#10;9000031&#10;9000032"></textarea>
+        <small class="hint">วางจาก Excel ได้ทั้งคอลัมน์ · ครั้งละไม่เกิน 3,000 คน</small></label>
+      <div class="el-row" style="margin-top:8px"><label class="btn btn-light btn-sm"><span class="msr">upload_file</span>นำเข้าจาก Excel/CSV<input type="file" class="hidden" id="elAsFile" accept=".xlsx,.csv,.txt"></label>
+        <button type="button" class="btn btn-soft btn-sm" id="elAsCheck"><span class="msr">fact_check</span>ตรวจรายชื่อ</button></div>
+      <div id="elAsPrev" class="el-as-prev"></div>
+      <div class="el-as-mail"><label class="check"><input type="checkbox" id="elAsMail"> ส่งอีเมลแจ้งผู้ได้รับมอบหมายใหม่</label>
+        <button type="button" class="btn btn-light btn-sm" id="elAsTest"><span class="msr">outgoing_mail</span>ส่งอีเมลทดสอบถึงตัวเอง</button>
+        <small class="hint" style="display:block">ไม่ติ๊ก = ไม่ส่งอีเมล (บุคลากรยังเห็นหลักสูตรใน "งานของฉัน") · ส่งเฉพาะคนที่มีอีเมลในระบบ</small></div>`,
+    onOpen: () => {
+      const t = $('#elAsTxt');
+      t.addEventListener('input', () => { S.el.as.chk = null; $('#elAsPrev').innerHTML = ''; });
+      $('#elAsCheck').addEventListener('click', elAssignCheck);
+      $('#elAsFile').addEventListener('change', async e => {
+        const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+        try {
+          const buf = await f.arrayBuffer(), u8 = new Uint8Array(buf);
+          const table = u8[0] === 0x50 && u8[1] === 0x4b ? await readXlsx(buf) : parseDelimited(decodeText(buf));
+          const ids = []; table.forEach(r => r.forEach(v => { const s = String(v == null ? '' : v).trim(); if (/^[0-9]{7}$/.test(s) && ids.indexOf(s) < 0) ids.push(s); }));
+          if (!ids.length) return toast('ไม่พบรหัสบุคลากร 7 หลักในไฟล์', 'err');
+          t.value = (t.value.trim() ? t.value.trim() + '\n' : '') + ids.join('\n'); S.el.as.chk = null; elAssignCheck();
+        } catch (er) { toast('อ่านไฟล์ไม่สำเร็จ: ' + er.message, 'err'); }
+      });
+      $('#elAsTest').addEventListener('click', async () => {
+        const b = $('#elAsTest'); setBtnLoading(b, true);
+        try { const r = await api('elMailTest', S.token, id); toast('ส่งอีเมลทดสอบไปที่ ' + r.to + ' แล้ว'); } catch (e) { toast(e.message, 'err'); } finally { setBtnLoading(b, false); }
+      });
+    },
+    validate: () => {
+      if (!$('#elAsTxt').value.trim()) { toast('กรุณาวางรหัสบุคลากร', 'err'); return false; }
+      if (!S.el.as.chk) { toast('กด "ตรวจรายชื่อ" ก่อนมอบหมาย', 'err'); elAssignCheck(); return false; }
+    },
+    onOk: async () => {
+      const r = S.el.as.chk, inc = !!($('#elAsInc') || {}).checked, mail = !!$('#elAsMail').checked;
+      const nNew = r.found.filter(x => x.active && x.was !== 'already').length + (inc ? r.unknown.filter(x => x.was !== 'already').length : 0);
+      const nMail = r.found.filter(x => x.active && x.was !== 'already' && x.email).length;
+      if (!nNew) { toast('ไม่มีรายชื่อใหม่ที่จะมอบหมาย', 'err'); return false; }
+      if (!(await ask({ tone: 'primary', icon: 'group_add', title: 'ยืนยันมอบหมาย ' + nNew + ' คน?', message: mail ? 'ระบบจะส่งอีเมลแจ้ง ' + nMail + ' คน (คนที่มีอีเมลในระบบ)' : 'ไม่ส่งอีเมล — บุคลากรเห็นหลักสูตรเมื่อเข้าระบบ', okText: 'ยืนยันมอบหมาย', cancelText: 'กลับไปตรวจสอบ' }))) return false;
+      const emps = r.found.filter(x => x.active).map(x => x.emp).concat(inc ? r.unknown.map(x => x.emp) : []);
+      const res = await api('elAssign', S.token, id, emps, { includeUnknown: inc, mail });
+      toast('มอบหมายแล้ว ' + (res.added + res.back) + ' คน' + (res.already ? ' · มีอยู่แล้ว ' + res.already + ' คน' : '') + (mail ? ' · ส่งอีเมล ' + res.mailed + ' คน' : ''));
+      if (res.mailError) toast(res.mailError, 'err');
+      if (S.el.view && S.el.view.kind === 'report') await elOpenReport(id, true); else { await elFetch(S.el.menu); render(); }
+    }
+  });
+}
+async function elAssignCheck() {
+  const txt = ($('#elAsTxt') || {}).value || '', box = $('#elAsPrev'), b = $('#elAsCheck');
+  if (!txt.trim()) return toast('กรุณาวางรหัสบุคลากร', 'err');
+  setBtnLoading(b, true);
+  try {
+    const r = await api('elAssignCheck', S.token, S.el.as.id, txt); S.el.as.chk = r;
+    const nw = r.found.filter(x => x.active && x.was !== 'already'), al = r.found.filter(x => x.was === 'already'), off = r.found.filter(x => !x.active);
+    box.innerHTML = `<div class="el-as-sum"><span class="badge b-green">พบ ${r.found.length} คน</span>${nw.length ? `<span class="badge b-blue">มอบหมายใหม่ ${nw.length} คน</span>` : ''}${al.length ? `<span class="badge b-gray">ได้รับมอบหมายอยู่แล้ว ${al.length} คน</span>` : ''}
+      ${off.length ? `<span class="badge b-red">ปิดการใช้งาน ${off.length} คน (ข้าม)</span>` : ''}${r.unknown.length ? `<span class="badge b-amber">ไม่พบในระบบ ${r.unknown.length} คน</span>` : ''}${r.bad.length ? `<span class="badge b-red">รูปแบบผิด ${r.bad.length} รายการ</span>` : ''}</div>
+      ${r.bad.length ? `<p class="small el-no">รูปแบบไม่ถูกต้อง (ต้องเป็นตัวเลข 7 หลัก): ${esc(r.bad.slice(0, 15).join(', '))}${r.bad.length > 15 ? ' …' : ''}</p>` : ''}
+      ${r.unknown.length ? `<div class="pf-warn" style="margin:8px 0"><span class="msr">person_search</span><span>ไม่พบในทะเบียน HRD Center (ยังไม่เคยเข้าระบบ): ${esc(r.unknown.slice(0, 15).map(x => x.emp).join(', '))}${r.unknown.length > 15 ? ' …' : ''}
+        <label class="check small" style="display:flex;margin-top:6px"><input type="checkbox" id="elAsInc"> บันทึกรหัสเหล่านี้ด้วย (เห็นหลักสูตรเมื่อเข้าระบบด้วย HR Connect ครั้งแรก · ตรวจรหัสให้ถูกก่อน)</label></span></div>` : ''}
+      ${r.found.length ? `<div class="table-wrap el-as-tbl"><table class="tbl"><thead><tr><th>รหัส</th><th>ชื่อ-สกุล</th><th>หน่วยงาน</th><th>อีเมล</th><th></th></tr></thead><tbody>${r.found.slice(0, 200).map(x => `<tr><td class="mono">${esc(x.emp)}</td><td>${esc(x.name)}</td><td><small>${esc(x.department)}</small></td>
+        <td>${x.email ? '<span class="msr el-ok" title="มีอีเมล">mail</span>' : '<small class="muted">ไม่มี</small>'}</td><td>${!x.active ? '<span class="badge b-red">ปิดการใช้งาน</span>' : x.was === 'already' ? '<span class="badge b-gray">มีอยู่แล้ว</span>' : x.was === 'cancelled' ? '<span class="badge b-amber">เคยยกเลิก</span>' : '<span class="badge b-blue">ใหม่</span>'}</td></tr>`).join('')}</tbody></table>
+        ${r.found.length > 200 ? `<p class="muted small" style="padding:8px">แสดง 200 คนแรกจาก ${r.found.length} คน</p>` : ''}</div>` : ''}`;
+  } catch (e) { toast(e.message, 'err'); } finally { setBtnLoading(b, false); }
+}
+
+/* ---------- ตัวจัดการปุ่ม ---------- */
+async function elAction(a, d) {
+  const busy = async (fn, okMsg) => { loader(true); try { await fn(); if (okMsg) toast(okMsg); } catch (e) { toast(e.message, 'err'); } finally { loader(false); } };
+  const v = S.el.view;
+  switch (a) {
+    case 'elAddChoice': return elAddChoice(d.id);
+    case 'elOpen': return elOpenCourse(d.id);
+    case 'elBack': {
+      if (v && v.kind === 'edit' && v.dirty && !(await ask(ASK.cancel))) return;
+      if (v && v.kind === 'quiz' && Object.keys(v.ans).length && !(await ask(ASK.cancel))) return;
+      S.el.view = null; return busy(async () => { await elFetch(S.el.menu); render(); window.scrollTo(0, 0); });
+    }
+    case 'elRefreshCourse': return elOpenCourse(v.id, true);
+    case 'elEnroll': {
+      if (!(await ask({ tone: 'primary', icon: 'how_to_reg', title: 'เข้าอบรมหลักสูตรนี้?', message: v.d.title, okText: 'เข้าอบรม' }))) return;
+      return busy(async () => { await api('elEnroll', S.token, d.id); S.el.view.d = await api('elGet', S.token, d.id); S.elSum.todo = (S.elSum.todo || 0) + 1; render(); }, 'ลงทะเบียนเข้าอบรมแล้ว');
+    }
+    case 'elLesson': return elOpenLesson(d.id);
+    case 'elLessonDone': return busy(async () => { const r = await api('elLessonDone', S.token, v.id, d.id); S.el.view.d = await api('elGet', S.token, v.id); render(); if (r.my && r.my.states.lesson.st === 'done') toast('เรียนเนื้อหาครบทุกบทแล้ว'); });
+    case 'elQuiz': return elStartQuiz(d.k);
+    case 'elQuizCancel': if (Object.keys(v.ans).length && !(await ask(ASK.cancel))) return; S.el.view = { kind: 'course', id: v.id, d: v.d }; render(); return;
+    case 'elQuizSend': return elQuizSend();
+    case 'elEdit': return elEditOpen(d.id);
+    case 'elEdCancel': if (v.dirty && !(await ask(ASK.cancel))) return; S.el.view = null; render(); return;
+    case 'elEdSave': return elEdSave();
+    case 'elEdAdd': case 'elEdDel': case 'elEdMove': case 'elEdChoiceAdd': case 'elEdChoiceDel': return elEdStruct(a, d);
+    case 'elEdTpl': return elTemplateXlsx();
+    case 'elEdCoverDel': v.dr.removeFile = 'Y'; v.cover = null; v.dirty = true; return render();
+    case 'elDel': {
+      const c = elCourse(d.id); if (!c) return;
+      if (!(await confirmBox('ลบหลักสูตร "' + c.title + '" ?', 'รายชื่อผู้เข้าอบรม ' + (c.nEnroll || 0) + ' คน ผลแบบทดสอบ และแบบประเมินทั้งหมดจะถูกลบด้วย — กู้คืนไม่ได้ (แนะนำให้ส่งออก Excel ก่อน หรือตั้งเป็น "ไม่แสดง" แทน)'))) return;
+      return busy(async () => { await api('elDelete', S.token, c.id); await elFetch(S.el.menu); render(); }, 'ลบหลักสูตรแล้ว');
+    }
+    case 'elReport': return elOpenReport(d.id);
+    case 'elReportRefresh': return elOpenReport(v.id, true);
+    case 'elXlsx': return elXlsx();
+    case 'elAssign': return elAssignOpen(d.id);
+    case 'elUnassign': {
+      const x = v.r.rows.find(y => y.id === d.id); if (!x) return;
+      if (!(await ask({ tone: 'danger', icon: 'person_remove', title: 'ยกเลิกรายชื่อ ' + (x.fullName || x.employeeId) + '?', message: 'ผลการเรียนที่ทำแล้วยังเก็บไว้ · มอบหมายอีกครั้งได้ภายหลัง' + (v.r.course.mode === 'assign' ? ' · ผู้นั้นจะมองไม่เห็นหลักสูตรนี้' : ''), okText: 'ยกเลิกรายชื่อ', cancelText: 'ไม่ยกเลิก' }))) return;
+      return busy(async () => { await api('elUnassign', S.token, x.id); await elOpenReport(v.id, true); }, 'ยกเลิกรายชื่อแล้ว');
+    }
+  }
+}
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.ek && !t.dataset.rerender && t.type !== 'checkbox' && t.type !== 'radio') return elEdInput(t);
+  if (t.dataset && t.dataset.elans && t.tagName === 'TEXTAREA') { const v = S.el.view; if (v && v.kind === 'quiz') v.ans[t.dataset.elans] = t.value.trim(); return; }
+  if (t.id === 'elRQ') {
+    S.el.rq = t.value; clearTimeout(S.el.qt);
+    S.el.qt = setTimeout(() => { if (!S.el.view || S.el.view.kind !== 'report') return; render(); const i = $('#elRQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250);
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.ek && (t.dataset.rerender || t.type === 'checkbox' || t.type === 'radio' || t.tagName === 'SELECT')) return elEdInput(t);
+  if (t.dataset && t.dataset.elans && t.type === 'radio') { const v = S.el.view; if (v && v.kind === 'quiz') { v.ans[t.dataset.elans] = t.value; const q = t.closest('.el-q'); if (q) q.classList.remove('miss'); elQuizCount(); } return; }
+  if (t.dataset && t.dataset.elimp) { const f = t.files[0]; t.value = ''; if (f) elImportQs(t.dataset.elimp, f); return; }
+  if (t.dataset && t.dataset.elpdf != null) {
+    const f = t.files[0]; t.value = ''; if (!f) return;
+    if (fileKind(f.name) !== 'pdf') return toast('บทเรียนแบบ PDF ต้องเป็นไฟล์ .pdf', 'err');
+    if (f.size > MAX_UPLOAD_MB * 1048576) return toast('ไฟล์มีขนาด ' + fmtSize(f.size) + ' เกิน ' + MAX_UPLOAD_MB + ' MB', 'err');
+    S.el.view.dr.lessons[Number(t.dataset.elpdf)].file = f; S.el.view.dirty = true; const y = window.scrollY; render(); window.scrollTo(0, y); return;
+  }
+  if (t.id === 'elCover') { const f = t.files[0]; if (!f) return; const er = pdfError(f, true); if (er) { t.value = ''; return toast(er, 'err'); } S.el.view.cover = f; S.el.view.dirty = true; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (t.name === 'elRTab') { S.el.rTab = t.value; return render(); }
+  if (t.id === 'elRSt') { S.el.rSt = t.value; return render(); }
+});
+
 const PIP_ST = { draft: ['กำหนดเป้าหมาย', 'b-gray', 'edit_note'], signing: ['รอลงนาม', 'b-amber', 'draw'], review: ['รอ ผบ.ที่สูงขึ้นไปลงนาม', 'b-amber', 'forward_to_inbox'], active: ['ลงนามครบ · รอรอบประเมิน', 'b-blue', 'lock_clock'], evalOpen: ['เปิดประเมินผล', 'b-purple', 'grading'], evalReview: ['รอ ผบ.ที่สูงขึ้นไปอนุมัติผล', 'b-amber', 'approval'], evaluated: ['อนุมัติผลแล้ว', 'b-green', 'task_alt'] };
 function pipCanPrint(r) { return !r || (r.status !== 'evalOpen' && r.status !== 'evalReview'); }
 const PIP_EVAL_T = 'ผลลัพธ์การปฏิบัติงานและประเมินผล';
@@ -7825,7 +8676,9 @@ function setAdmTools(open, save) {
 
 function renderMenuPage(menuId) {
   const m = S.menus.find(x => x.id === menuId); if (!m) return '';
+  if (S.el.view && S.el.menu === menuId) return elViewHtml(m);   // หลักสูตรออนไลน์ (build 2569-12-02.1)
   const A = isAdmin();
+  const elOn = A && m.elearn === 'Y', elHtml = elListHtml(m), nEl = S.el.data && S.el.data.menuId === m.id ? S.el.data.list.length : 0;
   const all = S.menuItems.filter(i => i.menuId === menuId);
   const list = all.filter(i => match(S.f.menuQ, i.title, i.description, i.fileName));
   return `
@@ -7840,8 +8693,10 @@ function renderMenuPage(menuId) {
   <div class="toolbar">
     <div class="search"><span class="msr">search</span><input id="menuQ" placeholder="ค้นหาในเมนูนี้..." value="${esc(S.f.menuQ)}"></div>
     <div class="grow"></div>
-    ${A ? `<button class="btn btn-primary" data-action="addItem" data-id="${esc(m.id)}"><span class="msr">add</span>เพิ่มรายการ</button>` : ''}
+    ${A ? `<button class="btn btn-primary" data-action="${elOn ? 'elAddChoice' : 'addItem'}" data-id="${esc(m.id)}"><span class="msr">add</span>เพิ่มรายการ</button>` : ''}
   </div>
+  ${elHtml}
+  ${elHtml && list.length ? '<h3 class="el-sec el-pr-h"><span class="msr">campaign</span>ประชาสัมพันธ์</h3>' : ''}
   ${list.length ? `<div class="item-grid">${list.map(i => {
     const isPdf = !!i.fileId;
     const kind = fileKind(i.fileName);
@@ -7862,9 +8717,9 @@ function renderMenuPage(menuId) {
             <button class="icon-btn danger" data-del="MenuItems" data-id="${esc(i.id)}" title="ลบ"><span class="msr">delete</span></button></span>` : ''}
         </div></div></div></div>`;
   }).join('')}</div>`
-  : `<div class="card">${emptyState('post_add', all.length ? 'ไม่พบรายการ' : 'ยังไม่มีรายการในเมนูนี้',
-      all.length ? 'ลองเปลี่ยนคำค้นหา' : (A ? 'เพิ่มลิงก์ ไฟล์ PDF หรือรูปภาพ รายการแรก' : 'ยังไม่มีข้อมูลในขณะนี้'),
-      !all.length && A ? { label: 'เพิ่มรายการ', attr: `data-action="addItem" data-id="${esc(m.id)}"` } : null)}</div>`}`;
+  : nEl ? '' : `<div class="card">${emptyState('post_add', all.length ? 'ไม่พบรายการ' : 'ยังไม่มีรายการในเมนูนี้',
+      all.length ? 'ลองเปลี่ยนคำค้นหา' : (A ? (elOn ? 'เพิ่มหลักสูตรออนไลน์ หรือ ประชาสัมพันธ์ (ลิงก์ ไฟล์ PDF รูปภาพ) รายการแรก' : 'เพิ่มลิงก์ ไฟล์ PDF หรือรูปภาพ รายการแรก') : 'ยังไม่มีข้อมูลในขณะนี้'),
+      !all.length && A ? { label: 'เพิ่มรายการ', attr: `data-action="${elOn ? 'elAddChoice' : 'addItem'}" data-id="${esc(m.id)}"` } : null)}</div>`}`;
 }
 
 function renderMenusAdmin() {
@@ -8788,6 +9643,7 @@ function bindEvents() {
     if (d.action && d.action.indexOf('pf') === 0) return pfAction(d.action, d);
     if (d.action && d.action.indexOf('tr') === 0) return trAction(d.action, d, el);
     if (d.action && d.action.indexOf('bk') === 0) return bkAction(d.action, d);
+    if (d.action && d.action.indexOf('el') === 0) return elAction(d.action, d);
     switch (d.action) {
       case 'pvStart': closeDropdown(); return pvStart();
       case 'pvExit': closeDropdown(); return pvExit(false);
