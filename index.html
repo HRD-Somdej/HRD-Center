@@ -1129,6 +1129,7 @@ tr.tr-todo td{background:#fffbeb}.tr-todo-t{color:#b45309;font-weight:600}
     <nav class="sb-nav" id="nav">
       <div class="sb-label sb-label-row">เมนูหลัก<button type="button" class="sb-mini admin-only" data-navorder="1" title="จัดลำดับเมนูหลัก"><span class="msr">swap_vert</span></button></div>
       <a data-page="dashboard"><span class="msr">space_dashboard</span>หน้าแรก</a>
+      <a data-page="mycourses" class="hidden"><span class="msr">school</span>หลักสูตรของฉัน<em class="count warn hidden" id="cntMyEl">0</em></a>
       <a data-page="systems"><span class="msr">apps</span>ระบบย่อย<em class="count" id="cntSystems">0</em></a>
       <a data-page="documents"><span class="msr">folder_open</span>คลังข้อมูล<em class="count" id="cntDocs">0</em></a>
       <a data-page="announcements"><span class="msr">campaign</span>ประกาศ / ข่าวสาร<em class="count" id="cntAnn">0</em></a>
@@ -1258,14 +1259,14 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.17.0',
-  BUILD: '2569-12-02.1'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.18.0',
+  BUILD: '2569-12-02.2'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
 const GOTO_ALIAS = { home: 'dashboard', dashboard: 'dashboard', pip: 'pip', myqr: 'checkin', qr: 'checkin', checkin: 'checkin', forms: 'forms', training: 'forms',
   documents: 'documents', docs: 'documents', announcements: 'announcements', news: 'announcements', systems: 'systems', scan: 'staffscan', chat: 'chat',
-  printforms: 'printforms', printform: 'printforms', print: 'printforms', trreport: 'trreport', report: 'trreport', booking: 'booking', book: 'booking', bk: 'booking' };
+  printforms: 'printforms', printform: 'printforms', print: 'printforms', trreport: 'trreport', report: 'trreport', booking: 'booking', book: 'booking', bk: 'booking', mycourses: 'mycourses', courses: 'mycourses', elearning: 'mycourses' };
 
 const PAGES = {
   dashboard:     { title: 'หน้าแรก',             render: renderDashboard, mod: 'dashboard' },
@@ -1278,6 +1279,7 @@ const PAGES = {
   printforms:    { title: 'พิมพ์แบบฟอร์ม', render: renderPrintForms, load: loadPrintForms, mod: 'printforms' },
   trreport:      { title: 'รายงานผลการพัฒนา', render: renderTr, load: loadTr, mod: 'trreport' },
   booking:       { title: 'จองกิจกรรม/โครงการ', render: renderBk, load: loadBk, mod: 'booking' },
+  mycourses:     { title: 'หลักสูตรของฉัน', render: renderMyCourses, load: loadMyCourses },   // build 2569-12-02.2: เห็นเมื่อได้รับมอบหมาย/สมัครหลักสูตรออนไลน์
   staffscan:     { title: 'สแกนลงทะเบียนกิจกรรม', render: renderStaffScan, load: loadStaffActs, staff: true },
   activities:    { title: 'โครงการ/กิจกรรม', render: renderActivities, load: loadActivities, admin: true },
   chat:          { title: 'ข้อความจากผู้ใช้งาน',   render: renderChatAdmin, load: loadChatThreads, admin: true },
@@ -1808,6 +1810,7 @@ function canSee(page) {
   if (menuOf(page)) return true;
   const p = PAGES[page];
   if (!p) return false;
+  if (page === 'mycourses') return !!(S.elSum && S.elSum.mine);
   if (p.staff) return !isAdmin() && isStaff();
   if (isAdmin()) return (!p.userOnly || !!S.me) && (!p.su || S.user.role === 'superadmin');
   if (page === 'pip' && !(S.pip && S.pip.count)) return false;
@@ -2721,6 +2724,9 @@ function refreshCounts() {
   const na = $('#nav a[data-page=pip]'); if (na && S.user) na.classList.toggle('hidden', !canSee('pip'));
   const tn = ((S.trSum && S.trSum.todo) || 0), ct = $('#cntTr');
   if (ct) { ct.textContent = tn; ct.classList.toggle('hidden', !tn); ct.title = isAdmin() ? 'รายงานที่รอท่านลงนาม / รอรับเรื่อง' : 'รายงานที่รอท่านลงนาม'; }
+  const me = S.elSum || {}, nm = $('#nav a[data-page=mycourses]'), cm = $('#cntMyEl');   // หลักสูตรของฉัน (build 2569-12-02.2)
+  if (nm) nm.classList.toggle('hidden', !S.user || !me.mine);
+  if (cm) { cm.textContent = me.todo || 0; cm.classList.toggle('hidden', !me.todo); cm.title = 'หลักสูตรที่ยังเรียนไม่จบ'; }
   const bo = (S.bkSum && S.bkSum.open) || 0, cb = $('#cntBk');
   if (cb) { cb.textContent = bo; cb.classList.toggle('hidden', !bo); cb.title = 'รุ่นที่เปิดรับจองอยู่'; }
 }
@@ -2798,7 +2804,7 @@ function myTodoHtml() {
     if (bs.mine || bs.wait) t.push({ go: 'booking', icon: 'event_available', b: 'กิจกรรมที่ท่านจองไว้', s: (bs.mine ? 'จองสำเร็จ ' + bs.mine + ' รายการ' : '') + (bs.mine && bs.wait ? ' · ' : '') + (bs.wait ? 'สำรอง ' + bs.wait + ' รายการ' : ''), n: bs.mine + bs.wait });
     else t.push({ go: 'booking', icon: 'event_seat', b: navName('booking'), s: bs.open ? 'เปิดรับจอง ' + bs.open + ' รุ่น' : 'ดูกิจกรรม/โครงการที่เปิดรับจอง' }); }
   const es = S.elSum || {};   // หลักสูตรออนไลน์ที่ได้รับมอบหมาย/ลงทะเบียนแต่ยังไม่จบ (build 2569-12-02.1)
-  if (es.todo && es.todoMenu && S.menus.some(m => m.id === es.todoMenu)) t.push({ go: 'm:' + es.todoMenu, icon: 'school', warn: 1, b: 'หลักสูตรออนไลน์ที่ยังเรียนไม่จบ', s: es.assigned ? 'ได้รับมอบหมาย ' + es.assigned + ' หลักสูตร' : 'หลักสูตรที่ท่านลงทะเบียนไว้', n: es.todo });
+  if (es.todo && es.mine) t.push({ go: 'mycourses', icon: 'school', warn: 1, b: 'หลักสูตรออนไลน์ที่ยังเรียนไม่จบ', s: es.assigned ? 'ได้รับมอบหมาย ' + es.assigned + ' หลักสูตร' : 'หลักสูตรที่ท่านลงทะเบียนไว้', n: es.todo });
   if (isStaff()) t.push({ go: 'staffscan', icon: 'qr_code_scanner', b: 'สแกนลงทะเบียนกิจกรรม', s: 'สำหรับเจ้าหน้าที่ลงทะเบียน' });
   t.push({ act: 'profile', icon: hrcLocked() ? 'verified' : 'badge', b: 'ข้อมูลส่วนตัว', s: hrcLocked() ? 'ข้อมูลจาก SOMDEJ HR Connect' : 'ตรวจและแก้ไขข้อมูลของท่าน' });
   return `<div class="card" id="myTodo"><div class="card-h"><h3><span class="msr">task_alt</span>งานของฉัน</h3></div><div class="card-b"><div class="todo-grid">${t.map(x =>
@@ -5955,8 +5961,36 @@ S.elSum = { menus: {}, todo: 0, todoMenu: '', assigned: 0 };
 function elHas(m) { return !!m && m.type !== 'link' && (m.elearn === 'Y' || ((S.elSum || {}).menus || {})[m.id] > 0); }
 async function elLoad(menuId) { S.el.view = null; S.el.q = ''; await elFetch(menuId); }
 async function elFetch(menuId) {
+  if (menuId === EL_MY) return elFetchMine();
   S.el.data = await api('elList', S.token, menuId); S.el.menu = menuId;
   S.elSum.menus = Object.assign({}, S.elSum.menus, { [menuId]: S.el.data.list.length });
+}
+/* ---------- เมนู "หลักสูตรของฉัน" (build 2569-12-02.2) ---------- */
+const EL_MY = '__my';
+const EL_MY_MENU = { id: EL_MY, name: 'หลักสูตรของฉัน', color: 'teal', icon: 'school' };
+async function elFetchMine() {
+  S.el.data = await api('elMyList', S.token); S.el.menu = EL_MY;
+  const l = S.el.data.list;
+  S.elSum = Object.assign({}, S.elSum, { mine: l.length, done: l.filter(c => c.my && c.my.complete).length, todo: l.filter(c => c.my && !c.my.complete && c.win !== 'ended').length });
+  refreshCounts();
+}
+async function loadMyCourses() { S.el.view = null; S.el.myTab = S.el.myTab || 'todo'; await elFetchMine(); }
+function renderMyCourses() {
+  if (S.el.view && S.el.menu === EL_MY) return elViewHtml(EL_MY_MENU);
+  const d = S.el.data;
+  if (!d || d.menuId !== EL_MY) return `<div class="card">${emptyState('school', 'โหลดข้อมูลไม่สำเร็จ', 'กดรีเฟรชหน้าอีกครั้ง')}</div>`;
+  const all = d.list, todo = all.filter(c => !c.my.complete), done = all.filter(c => c.my.complete);
+  const tab = S.el.myTab === 'done' ? 'done' : S.el.myTab === 'all' ? 'all' : 'todo';
+  const list = (tab === 'done' ? done : tab === 'all' ? all : todo).filter(c => match(S.el.myQ || '', c.title, c.organizer, c.menuName));
+  return `<div class="req-note"><span class="msr">school</span><div><b>หลักสูตรของฉัน</b>
+    หลักสูตรออนไลน์ที่ท่านได้รับมอบหมายหรือสมัครเข้าอบรมไว้ รวมทุกเมนูไว้ที่นี่ · กด <b>เข้าเรียน</b> เพื่อเรียนต่อจากที่ค้างไว้</div></div>
+  <div class="toolbar">
+    <div class="seg">${[['todo', 'กำลังเรียน', todo.length], ['done', 'จบแล้ว', done.length], ['all', 'ทั้งหมด', all.length]].map(t => `<label><input type="radio" name="elMyTab" value="${t[0]}" ${tab === t[0] ? 'checked' : ''}><span>${t[1]} <em class="count" style="position:static;margin-left:2px">${t[2]}</em></span></label>`).join('')}</div>
+    <div class="search"><span class="msr">search</span><input id="elMyQ" placeholder="ค้นหาชื่อหลักสูตร..." value="${esc(S.el.myQ || '')}"></div>
+    <div class="grow"></div>
+    <button class="btn btn-light" data-action="elMyRefresh"><span class="msr">refresh</span>รีเฟรช</button></div>
+  ${list.length ? `<div class="el-grid">${list.map(c => elCardHtml(c, { id: c.menuId, name: c.menuName, color: c.menuColor || 'teal' }, true)).join('')}</div>`
+    : `<div class="card">${emptyState(tab === 'done' ? 'workspace_premium' : 'task_alt', S.el.myQ ? 'ไม่พบหลักสูตร' : tab === 'done' ? 'ยังไม่มีหลักสูตรที่เรียนจบ' : tab === 'todo' ? 'ไม่มีหลักสูตรค้างเรียน' : 'ยังไม่มีหลักสูตร', S.el.myQ ? 'ลองเปลี่ยนคำค้นหา' : tab === 'todo' && done.length ? 'ท่านเรียนจบทุกหลักสูตรแล้ว ดูได้ที่แท็บ "จบแล้ว"' : 'หลักสูตรที่ได้รับมอบหมายหรือสมัครไว้จะแสดงที่นี่')}</div>`}`;
 }
 function elDT(s) { if (!s) return ''; const d = String(s).slice(0, 10), t = String(s).slice(11, 16); return thDateShort(d) + (t ? ' ' + t.replace(':', '.') + ' น.' : ''); }
 function elWinText(a, b) { return !a && !b ? '' : (a ? elDT(a) : 'ตั้งแต่วันนี้') + ' – ' + (b ? elDT(b) : 'ไม่กำหนดวันปิด'); }
@@ -5989,8 +6023,8 @@ function elListHtml(m) {
   return `<h3 class="el-sec"><span class="msr">school</span>หลักสูตรออนไลน์ <small class="muted">${list.length} หลักสูตร</small></h3>
   <div class="el-grid">${list.map(c => elCardHtml(c, m)).join('')}</div>`;
 }
-function elCardHtml(c, m) {
-  const A = isAdmin(), my = c.my, pr = my ? elProgress(c, my) : null;
+function elCardHtml(c, m, mine) {
+  const A = isAdmin() && !mine, my = c.my, pr = my ? elProgress(c, my) : null;
   let status = '';
   if (my) status = my.complete ? `<div class="el-done"><span class="msr fill">verified</span>จบหลักสูตรแล้ว</div>`
     : `<div class="el-prog"><div class="el-bar"><i style="width:${pr.pct}%"></i></div><small>${my.startedAt ? 'ความคืบหน้า ' + pr.n + '/' + pr.total + ' ส่วน' : 'ยังไม่เริ่มเรียน'}</small></div>`;
@@ -6000,7 +6034,7 @@ function elCardHtml(c, m) {
   return `<div class="card el-card" data-cid="${esc(c.id)}">
     ${elCover(c, m)}
     <div class="el-body">
-      <div class="el-tags">${my && my.src === 'assign' ? '<span class="badge b-amber">ได้รับมอบหมาย</span>' : ''}${A ? elModeBadge(c) : ''}${elWinBadge(c)}${A && c.status !== 'active' ? '<span class="tag">ไม่แสดง (ร่าง)</span>' : ''}</div>
+      <div class="el-tags">${mine && c.menuName ? `<span class="tag"><span class="msr" style="font-size:14px">${esc(c.menuIcon || 'folder_shared')}</span>${esc(c.menuName)}</span>` : ''}${my && my.src === 'assign' ? '<span class="badge b-amber">ได้รับมอบหมาย</span>' : ''}${my && my.src === 'self' && mine ? '<span class="badge b-blue">สมัครเอง</span>' : ''}${A ? elModeBadge(c) : ''}${elWinBadge(c)}${A && c.status !== 'active' ? '<span class="tag">ไม่แสดง (ร่าง)</span>' : ''}</div>
       <h4>${esc(c.title)}</h4>
       ${c.organizer || c.startAt || c.endAt ? `<p class="muted small">${esc([c.organizer, elWinText(c.startAt, c.endAt)].filter(Boolean).join(' · '))}</p>` : ''}
       ${elPartChips(c)}
@@ -6188,7 +6222,7 @@ async function elQuizSend() {
     S.el.view = { kind: 'course', id: v.id, d }; render(); window.scrollTo(0, 0);
     if (S.el.data) { const c = elCourse(v.id); if (c) c.my = d.my; }
     elResultBox(r);
-    if (r.complete) { S.elSum.todo = Math.max(0, (S.elSum.todo || 0) - (d.my && d.my.doneAt ? 1 : 0)); }
+    if (r.complete) { S.elSum.todo = Math.max(0, (S.elSum.todo || 0) - (d.my && d.my.doneAt ? 1 : 0)); refreshCounts(); }
   } catch (e) { toast(e.message, 'err'); } finally { loader(false); }
 }
 function elResultBox(r) {
@@ -6626,6 +6660,7 @@ async function elAction(a, d) {
   switch (a) {
     case 'elAddChoice': return elAddChoice(d.id);
     case 'elOpen': return elOpenCourse(d.id);
+    case 'elMyRefresh': return busy(async () => { await elFetchMine(); render(); });
     case 'elBack': {
       if (v && v.kind === 'edit' && v.dirty && !(await ask(ASK.cancel))) return;
       if (v && v.kind === 'quiz' && Object.keys(v.ans).length && !(await ask(ASK.cancel))) return;
@@ -6634,7 +6669,7 @@ async function elAction(a, d) {
     case 'elRefreshCourse': return elOpenCourse(v.id, true);
     case 'elEnroll': {
       if (!(await ask({ tone: 'primary', icon: 'how_to_reg', title: 'เข้าอบรมหลักสูตรนี้?', message: v.d.title, okText: 'เข้าอบรม' }))) return;
-      return busy(async () => { await api('elEnroll', S.token, d.id); S.el.view.d = await api('elGet', S.token, d.id); S.elSum.todo = (S.elSum.todo || 0) + 1; render(); }, 'ลงทะเบียนเข้าอบรมแล้ว');
+      return busy(async () => { await api('elEnroll', S.token, d.id); S.el.view.d = await api('elGet', S.token, d.id); S.elSum.todo = (S.elSum.todo || 0) + 1; S.elSum.mine = (S.elSum.mine || 0) + 1; refreshCounts(); render(); }, 'ลงทะเบียนเข้าอบรมแล้ว — ดูได้ที่เมนู "หลักสูตรของฉัน"');
     }
     case 'elLesson': return elOpenLesson(d.id);
     case 'elLessonDone': return busy(async () => { const r = await api('elLessonDone', S.token, v.id, d.id); S.el.view.d = await api('elGet', S.token, v.id); render(); if (r.my && r.my.states.lesson.st === 'done') toast('เรียนเนื้อหาครบทุกบทแล้ว'); });
@@ -6667,6 +6702,10 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset && t.dataset.ek && !t.dataset.rerender && t.type !== 'checkbox' && t.type !== 'radio') return elEdInput(t);
   if (t.dataset && t.dataset.elans && t.tagName === 'TEXTAREA') { const v = S.el.view; if (v && v.kind === 'quiz') v.ans[t.dataset.elans] = t.value.trim(); return; }
+  if (t.id === 'elMyQ') {
+    S.el.myQ = t.value; clearTimeout(S.el.qt);
+    S.el.qt = setTimeout(() => { if (S.page !== 'mycourses' || S.el.view) return; render(); const i = $('#elMyQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250);
+  }
   if (t.id === 'elRQ') {
     S.el.rq = t.value; clearTimeout(S.el.qt);
     S.el.qt = setTimeout(() => { if (!S.el.view || S.el.view.kind !== 'report') return; render(); const i = $('#elRQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250);
@@ -6685,6 +6724,7 @@ document.addEventListener('change', e => {
   }
   if (t.id === 'elCover') { const f = t.files[0]; if (!f) return; const er = pdfError(f, true); if (er) { t.value = ''; return toast(er, 'err'); } S.el.view.cover = f; S.el.view.dirty = true; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
   if (t.name === 'elRTab') { S.el.rTab = t.value; return render(); }
+  if (t.name === 'elMyTab') { S.el.myTab = t.value; return render(); }
   if (t.id === 'elRSt') { S.el.rSt = t.value; return render(); }
 });
 
@@ -8644,6 +8684,7 @@ function applyNavOrder() {
   NAV_MAIN.forEach(k => { const a = $('#nav a[data-page="' + k + '"]'); if (a) { a.dataset.key = k; els[k] = a; } });
   $$('a[data-key]', box).forEach(a => { els[a.dataset.key] = a; });
   navSorted().forEach(k => { if (els[k]) box.appendChild(els[k]); });
+  const my = $('#nav a[data-page="mycourses"]'); if (my && els.dashboard) els.dashboard.after(my);   // หลักสูตรของฉัน อยู่ใต้หน้าแรกเสมอ (build 2569-12-02.2)
 }
 function openNavOrder() {
   closeSidebar();
