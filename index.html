@@ -890,6 +890,8 @@ tr.tr-todo td{background:#fffbeb}.tr-todo-t{color:#b45309;font-weight:600}
 @media (max-width:560px){.pf-card-a{justify-content:stretch}.pf-card-a .btn{flex:1}}
 @media(max-width:560px){.mail-sum{grid-template-columns:1fr}.pip-sign-act{flex-wrap:wrap}}
 /* build 2569-12-02.1 — หลักสูตรออนไลน์ */
+.my-empty{display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:22px}.my-empty>.msr{font-size:30px;color:var(--muted)}.my-empty b{display:block;font-weight:600}.my-empty small{font-size:13px}
+.my-bk td{vertical-align:top}.my-bk td:first-child{min-width:240px}.el-sec .grow{flex:1}
 .el-sec{display:flex;align-items:center;gap:8px;font-size:16.5px;margin:4px 0 12px}.el-sec .msr{color:var(--teal)}.el-sec small{font-weight:400;font-size:13px}
 .el-pr-h{margin-top:26px}
 .el-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:22px}
@@ -1259,8 +1261,8 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.18.0',
-  BUILD: '2569-12-02.2'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.19.0',
+  BUILD: '2569-12-02.3'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
@@ -1810,7 +1812,7 @@ function canSee(page) {
   if (menuOf(page)) return true;
   const p = PAGES[page];
   if (!p) return false;
-  if (page === 'mycourses') return !!(S.elSum && S.elSum.mine);
+  if (page === 'mycourses') return !!S.user;   // build 2569-12-02.3: แสดงเสมอ
   if (p.staff) return !isAdmin() && isStaff();
   if (isAdmin()) return (!p.userOnly || !!S.me) && (!p.su || S.user.role === 'superadmin');
   if (page === 'pip' && !(S.pip && S.pip.count)) return false;
@@ -2725,8 +2727,9 @@ function refreshCounts() {
   const tn = ((S.trSum && S.trSum.todo) || 0), ct = $('#cntTr');
   if (ct) { ct.textContent = tn; ct.classList.toggle('hidden', !tn); ct.title = isAdmin() ? 'รายงานที่รอท่านลงนาม / รอรับเรื่อง' : 'รายงานที่รอท่านลงนาม'; }
   const me = S.elSum || {}, nm = $('#nav a[data-page=mycourses]'), cm = $('#cntMyEl');   // หลักสูตรของฉัน (build 2569-12-02.2)
-  if (nm) nm.classList.toggle('hidden', !S.user || !me.mine);
-  if (cm) { cm.textContent = me.todo || 0; cm.classList.toggle('hidden', !me.todo); cm.title = 'หลักสูตรที่ยังเรียนไม่จบ'; }
+  const nMy = (me.todo || 0) + (canSee('booking') ? ((S.bkSum || {}).mine || 0) + ((S.bkSum || {}).wait || 0) : 0);
+  if (nm) nm.classList.toggle('hidden', !S.user);
+  if (cm) { cm.textContent = nMy; cm.classList.toggle('hidden', !nMy); cm.title = 'หลักสูตรที่ยังเรียนไม่จบ + กิจกรรมที่จองไว้และยังไม่ถึงวัน'; }
   const bo = (S.bkSum && S.bkSum.open) || 0, cb = $('#cntBk');
   if (cb) { cb.textContent = bo; cb.classList.toggle('hidden', !bo); cb.title = 'รุ่นที่เปิดรับจองอยู่'; }
 }
@@ -2804,7 +2807,7 @@ function myTodoHtml() {
     if (bs.mine || bs.wait) t.push({ go: 'booking', icon: 'event_available', b: 'กิจกรรมที่ท่านจองไว้', s: (bs.mine ? 'จองสำเร็จ ' + bs.mine + ' รายการ' : '') + (bs.mine && bs.wait ? ' · ' : '') + (bs.wait ? 'สำรอง ' + bs.wait + ' รายการ' : ''), n: bs.mine + bs.wait });
     else t.push({ go: 'booking', icon: 'event_seat', b: navName('booking'), s: bs.open ? 'เปิดรับจอง ' + bs.open + ' รุ่น' : 'ดูกิจกรรม/โครงการที่เปิดรับจอง' }); }
   const es = S.elSum || {};   // หลักสูตรออนไลน์ที่ได้รับมอบหมาย/ลงทะเบียนแต่ยังไม่จบ (build 2569-12-02.1)
-  if (es.todo && es.mine) t.push({ go: 'mycourses', icon: 'school', warn: 1, b: 'หลักสูตรออนไลน์ที่ยังเรียนไม่จบ', s: es.assigned ? 'ได้รับมอบหมาย ' + es.assigned + ' หลักสูตร' : 'หลักสูตรที่ท่านลงทะเบียนไว้', n: es.todo });
+  if (es.todo) t.push({ go: 'mycourses', icon: 'school', warn: 1, b: 'หลักสูตรออนไลน์ที่ยังเรียนไม่จบ', s: es.assigned ? 'ได้รับมอบหมาย ' + es.assigned + ' หลักสูตร' : 'หลักสูตรที่ท่านลงทะเบียนไว้', n: es.todo });
   if (isStaff()) t.push({ go: 'staffscan', icon: 'qr_code_scanner', b: 'สแกนลงทะเบียนกิจกรรม', s: 'สำหรับเจ้าหน้าที่ลงทะเบียน' });
   t.push({ act: 'profile', icon: hrcLocked() ? 'verified' : 'badge', b: 'ข้อมูลส่วนตัว', s: hrcLocked() ? 'ข้อมูลจาก SOMDEJ HR Connect' : 'ตรวจและแก้ไขข้อมูลของท่าน' });
   return `<div class="card" id="myTodo"><div class="card-h"><h3><span class="msr">task_alt</span>งานของฉัน</h3></div><div class="card-b"><div class="todo-grid">${t.map(x =>
@@ -5974,23 +5977,55 @@ async function elFetchMine() {
   S.elSum = Object.assign({}, S.elSum, { mine: l.length, done: l.filter(c => c.my && c.my.complete).length, todo: l.filter(c => c.my && !c.my.complete && c.win !== 'ended').length });
   refreshCounts();
 }
-async function loadMyCourses() { S.el.view = null; S.el.myTab = S.el.myTab || 'todo'; await elFetchMine(); }
+/* build 2569-12-02.3: เมนู "หลักสูตรของฉัน" แสดงเสมอ — รวม หลักสูตรออนไลน์ (ได้รับมอบหมาย/สมัคร) + กิจกรรม/โครงการที่จองไว้ (จากเมนูจองกิจกรรม/โครงการ) */
+async function loadMyCourses() {
+  S.el.view = null; S.el.myTab = S.el.myTab || 'todo';
+  const jobs = [elFetchMine()];
+  if (canSee('booking')) jobs.push(loadBk().catch(e => { console.warn('[HRD] bkList', e); S.bk.data = null; }));
+  await Promise.all(jobs);
+}
+function myBkList() {
+  const d = S.bk.data;
+  if (!d || !canSee('booking')) return null;
+  const st = m => m.status === 'cancel' ? 'cancel' : !m.run ? 'gone' : bkRunPast(m.run) ? (m.status === 'booked' ? 'done' : 'gone') : 'todo';
+  return d.mine.map(m => Object.assign({}, m, { _st: st(m) }));
+}
 function renderMyCourses() {
   if (S.el.view && S.el.menu === EL_MY) return elViewHtml(EL_MY_MENU);
   const d = S.el.data;
   if (!d || d.menuId !== EL_MY) return `<div class="card">${emptyState('school', 'โหลดข้อมูลไม่สำเร็จ', 'กดรีเฟรชหน้าอีกครั้ง')}</div>`;
-  const all = d.list, todo = all.filter(c => !c.my.complete), done = all.filter(c => c.my.complete);
+  const q = S.el.myQ || '', bk = myBkList();
   const tab = S.el.myTab === 'done' ? 'done' : S.el.myTab === 'all' ? 'all' : 'todo';
-  const list = (tab === 'done' ? done : tab === 'all' ? all : todo).filter(c => match(S.el.myQ || '', c.title, c.organizer, c.menuName));
+  const elIn = t => d.list.filter(c => t === 'all' || (t === 'done' ? c.my.complete : !c.my.complete));
+  const bkIn = t => (bk || []).filter(m => t === 'all' || m._st === t);
+  const cnt = t => elIn(t).length + bkIn(t).length;
+  const els = elIn(tab).filter(c => match(q, c.title, c.organizer, c.menuName));
+  const bks = bkIn(tab).filter(m => match(q, m.title, m.run && m.run.name, m.run && m.run.place))
+    .sort((a, b) => (a.status === 'cancel') - (b.status === 'cancel') || String((a.run || {}).startDate || '9').localeCompare(String((b.run || {}).startDate || '9')) * (tab === 'todo' ? 1 : -1));
+  const empty = (icon, t, s) => `<div class="card my-empty"><span class="msr">${icon}</span><div><b>${t}</b><small class="muted">${s}</small></div></div>`;
+  const firstEl = S.menus.find(m => m.type !== 'link' && m.status === 'active' && m.elearn === 'Y');
   return `<div class="req-note"><span class="msr">school</span><div><b>หลักสูตรของฉัน</b>
-    หลักสูตรออนไลน์ที่ท่านได้รับมอบหมายหรือสมัครเข้าอบรมไว้ รวมทุกเมนูไว้ที่นี่ · กด <b>เข้าเรียน</b> เพื่อเรียนต่อจากที่ค้างไว้</div></div>
+    รวม <b>หลักสูตรออนไลน์</b> ที่ท่านได้รับมอบหมายหรือสมัครไว้${bk ? ' และ <b>กิจกรรม/โครงการที่จองไว้</b>' : ''} ไว้ที่เดียว · กด <b>เข้าเรียน</b> เพื่อเรียนต่อจากที่ค้างไว้</div></div>
   <div class="toolbar">
-    <div class="seg">${[['todo', 'กำลังเรียน', todo.length], ['done', 'จบแล้ว', done.length], ['all', 'ทั้งหมด', all.length]].map(t => `<label><input type="radio" name="elMyTab" value="${t[0]}" ${tab === t[0] ? 'checked' : ''}><span>${t[1]} <em class="count" style="position:static;margin-left:2px">${t[2]}</em></span></label>`).join('')}</div>
-    <div class="search"><span class="msr">search</span><input id="elMyQ" placeholder="ค้นหาชื่อหลักสูตร..." value="${esc(S.el.myQ || '')}"></div>
+    <div class="seg">${[['todo', 'กำลังดำเนินการ'], ['done', 'เสร็จสิ้น'], ['all', 'ทั้งหมด']].map(t => `<label><input type="radio" name="elMyTab" value="${t[0]}" ${tab === t[0] ? 'checked' : ''}><span>${t[1]} <em class="count" style="position:static;margin-left:2px">${cnt(t[0])}</em></span></label>`).join('')}</div>
+    <div class="search"><span class="msr">search</span><input id="elMyQ" placeholder="ค้นหาชื่อหลักสูตร กิจกรรม..." value="${esc(q)}"></div>
     <div class="grow"></div>
     <button class="btn btn-light" data-action="elMyRefresh"><span class="msr">refresh</span>รีเฟรช</button></div>
-  ${list.length ? `<div class="el-grid">${list.map(c => elCardHtml(c, { id: c.menuId, name: c.menuName, color: c.menuColor || 'teal' }, true)).join('')}</div>`
-    : `<div class="card">${emptyState(tab === 'done' ? 'workspace_premium' : 'task_alt', S.el.myQ ? 'ไม่พบหลักสูตร' : tab === 'done' ? 'ยังไม่มีหลักสูตรที่เรียนจบ' : tab === 'todo' ? 'ไม่มีหลักสูตรค้างเรียน' : 'ยังไม่มีหลักสูตร', S.el.myQ ? 'ลองเปลี่ยนคำค้นหา' : tab === 'todo' && done.length ? 'ท่านเรียนจบทุกหลักสูตรแล้ว ดูได้ที่แท็บ "จบแล้ว"' : 'หลักสูตรที่ได้รับมอบหมายหรือสมัครไว้จะแสดงที่นี่')}</div>`}`;
+  <h3 class="el-sec"><span class="msr">school</span>หลักสูตรออนไลน์ <small class="muted">${els.length} หลักสูตร</small></h3>
+  ${els.length ? `<div class="el-grid">${els.map(c => elCardHtml(c, { id: c.menuId, name: c.menuName, color: c.menuColor || 'teal' }, true)).join('')}</div>`
+    : empty('task_alt', q ? 'ไม่พบหลักสูตรตามคำค้นหา' : !d.list.length ? 'ยังไม่มีหลักสูตรออนไลน์' : tab === 'done' ? 'ยังไม่มีหลักสูตรที่เรียนจบ' : tab === 'todo' && d.list.length ? 'ไม่มีหลักสูตรค้างเรียน' : 'ยังไม่มีหลักสูตรออนไลน์',
+      q ? 'ลองเปลี่ยนคำค้นหา' : d.needLink ? 'บัญชีผู้ดูแลนี้ยังไม่ได้ผูกกับบัญชีบุคลากร' : 'หลักสูตรที่ได้รับมอบหมายหรือสมัครไว้จะแสดงที่นี่' + (firstEl ? ` · ดูหลักสูตรที่เปิดให้สมัครได้ที่ <a class="link" data-go="m:${esc(firstEl.id)}">${esc(firstEl.name)}</a>` : ''))}
+  ${bk ? `<h3 class="el-sec el-pr-h"><span class="msr">event_seat</span>กิจกรรม/โครงการที่จองไว้ <small class="muted">${bks.length} รายการ</small><span class="grow"></span><a class="btn btn-light btn-sm" data-go="booking"><span class="msr">event_seat</span>ไปหน้าจองกิจกรรม/โครงการ</a></h3>
+  ${bks.length ? `<div class="card"><div class="table-wrap"><table class="tbl my-bk">
+    <thead><tr><th>กิจกรรม / รุ่น</th><th>วันที่ / เวลา</th><th>สถานที่ / รูปแบบ</th><th>สถานะ</th><th></th></tr></thead>
+    <tbody>${bks.map(m => { const r = m.run; return `<tr${m.status === 'cancel' ? ' class="bk-off"' : ''} data-bid="${esc(m.id)}">
+      <td><b>${esc(m.title)}</b><br><small class="muted">${esc(r ? (r.name || 'จัดครั้งเดียว') : '(รุ่นถูกลบแล้ว)')} · จองเมื่อ ${esc(thStamp(m.createdAt))}</small></td>
+      <td style="white-space:nowrap">${esc(bkWhen(r))}</td>
+      <td>${esc(r ? r.place || '-' : '-')}${r ? '<br>' + bkModeBadge(r.mode) : ''}${r && r.meetUrl && m.status === 'booked' && m._st === 'todo' ? `<br><a class="link small" href="${esc(r.meetUrl)}" target="_blank" rel="noopener"><span class="msr" style="font-size:14px;vertical-align:-2px">videocam</span>ลิงก์ห้องประชุมออนไลน์</a>` : ''}</td>
+      <td>${m._st === 'done' ? '<span class="badge b-green">ผ่านไปแล้ว</span>' : bkBookBadge(m)}</td>
+      <td style="text-align:right">${m.canCancel ? `<button class="btn btn-light btn-sm" data-action="bkCancelMine" data-id="${esc(m.id)}"><span class="msr">event_busy</span>ยกเลิก</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div></div>`
+    : empty('event_available', q ? 'ไม่พบกิจกรรมตามคำค้นหา' : !bk.length ? 'ยังไม่มีการจองกิจกรรม/โครงการ' : tab === 'done' ? 'ยังไม่มีกิจกรรมที่ผ่านไปแล้ว' : tab === 'todo' ? 'ไม่มีกิจกรรมที่รอเข้าร่วม' : 'ยังไม่มีการจองกิจกรรม/โครงการ',
+      q ? 'ลองเปลี่ยนคำค้นหา' : 'จองกิจกรรมได้ที่เมนู <a class="link" data-go="booking">จองกิจกรรม/โครงการ</a>')}` : ''}`;
 }
 function elDT(s) { if (!s) return ''; const d = String(s).slice(0, 10), t = String(s).slice(11, 16); return thDateShort(d) + (t ? ' ' + t.replace(':', '.') + ' น.' : ''); }
 function elWinText(a, b) { return !a && !b ? '' : (a ? elDT(a) : 'ตั้งแต่วันนี้') + ' – ' + (b ? elDT(b) : 'ไม่กำหนดวันปิด'); }
@@ -6660,7 +6695,7 @@ async function elAction(a, d) {
   switch (a) {
     case 'elAddChoice': return elAddChoice(d.id);
     case 'elOpen': return elOpenCourse(d.id);
-    case 'elMyRefresh': return busy(async () => { await elFetchMine(); render(); });
+    case 'elMyRefresh': return busy(async () => { await loadMyCourses(); render(); });
     case 'elBack': {
       if (v && v.kind === 'edit' && v.dirty && !(await ask(ASK.cancel))) return;
       if (v && v.kind === 'quiz' && Object.keys(v.ans).length && !(await ask(ASK.cancel))) return;
