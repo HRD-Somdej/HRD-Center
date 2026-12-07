@@ -1270,8 +1270,8 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.20.0',
-  BUILD: '2569-12-07.1'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.21.0',
+  BUILD: '2569-12-07.2'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
@@ -5605,8 +5605,8 @@ function bkBookOpen(runId) {
       <div class="bk-person">${row('รหัสบุคลากร', me.employeeId)}${row('ชื่อ-นามสกุล', me.fullName)}${row('ตำแหน่ง', me.position)}${row('ระดับ', me.level)}${row('ฝ่าย / หน่วยงาน', [me.department, me.unit].filter(Boolean).join(' · '))}</div>
       <small class="hint">ชื่อ ตำแหน่ง และระดับ มาจาก SOMDEJ HR Connect หากไม่ถูกต้อง กรุณาแจ้งฝ่ายทรัพยากรบุคคล</small>
       <div class="form-grid" style="margin-top:12px">
-        ${fieldHtml({ k: 'academicPosition', label: 'ตำแหน่งทางวิชาการ', ph: 'ถ้าไม่มีให้เว้นว่าง' }, me.academicPosition)}
-        ${fieldHtml({ k: 'adminPosition', label: 'ตำแหน่งทางบริหาร', ph: 'ถ้าไม่มีให้เว้นว่าง' }, me.adminPosition)}
+        ${posField({ k: 'academicPosition', label: 'ตำแหน่งทางวิชาการ', ph: 'ถ้าไม่มีให้เว้นว่าง' }, me)}
+        ${posField({ k: 'adminPosition', label: 'ตำแหน่งทางบริหาร', ph: 'ถ้าไม่มีให้เว้นว่าง' }, me)}
         ${fieldHtml({ k: 'email', label: 'Email', type: 'email', col: 2, ph: 'name@example.org', hint: 'ไม่บังคับ แต่แนะนำให้กรอก เพื่อรับอีเมลยืนยันการจองและแจ้งเมื่อเลื่อนจากผู้สำรอง · ตำแหน่งและอีเมลที่แก้ไขจะบันทึกในข้อมูลส่วนตัวของท่านด้วย' }, me.email)}
       </div>
       <label class="bk-ack" id="bkAckBox"><input type="checkbox" id="bkAck" name="supAck" value="Y"><span><b>ข้าพเจ้าได้ขออนุญาตผู้บังคับบัญชาเรียบร้อยแล้ว</b><small>ต้องติ๊กก่อนยืนยันการจอง</small></span></label>
@@ -9419,7 +9419,7 @@ function renderUsers() {
       <td><div class="t-main"><div class="avatar sm">${esc(initial(u.fullName))}</div>
         <div><b>${esc(u.fullName)}</b><small>${esc(u.fullNameEn)} · @${esc(u.username)}</small>${u.email ? `<small class="muted"><span class="msr" style="font-size:13px;vertical-align:-2px">mail</span> ${esc(u.email)}</small>` : '<small class="muted" style="color:var(--amber,#b7791f)">ยังไม่มีอีเมล</small>'}</div></div></td>
       <td><span class="mono">${esc(u.employeeId)}</span>${(() => { const r = ROLE_LBL[u.roleKey] || ROLE_LBL.user; return u.roleKey && u.roleKey !== 'user' ? `<br><span class="badge ${r[1]} role-badge"><span class="msr" style="font-size:13px">shield_person</span>${r[0]}</span>` : ''; })()}</td>
-      <td>${esc(posLevel(u) || '-')}<br><small class="muted">${esc([u.department, u.adminPosition, u.academicPosition].filter(Boolean).join(' · '))}</small></td>
+      <td>${esc(posLevel(u) || '-')}<br><small class="muted">${esc([u.department, u.adminPosition, u.academicPosition].filter(Boolean).join(' · '))}</small>${hireLine(u)}</td>
       <td><span class="badge ${st.cls}">${st.label}</span></td>
       <td class="muted small">${u.lastLogin ? timeAgo(u.lastLogin) : 'ยังไม่เคยเข้าใช้'}${u.lastLoginVia ? '<br>ผ่าน ' + esc(u.lastLoginVia) : ''}<br>ลงทะเบียน ${fmtDate(u.createdAt)}</td>
       <td><div class="actions">
@@ -9716,6 +9716,24 @@ const HRC_NOTE = '<div class="notice" style="background:#eef6ff;color:#1e4b8f;bo
 function lockField(k, label, val, col) {
   return `<label class="field${col === 2 ? ' col-2' : ''}"><span>${esc(label)}<span class="hrc-src"><span class="msr">verified</span>HR Connect</span></span><input class="input hrc-lock" name="${k}" value="${esc(val || '')}" readonly tabindex="-1"></label>`;
 }
+/* build 2569-12-07.2 — ตำแหน่งบริหาร/วิชาการที่ HR Connect ส่งมา = ล็อก · ข้อมูลการบรรจุ (เจ้าตัวและผู้ดูแลเห็น) */
+function posField(f, u) {
+  return String(u.hrcOwn || '').split(',').includes(f.k) ? lockField(f.k, f.label.replace(' (ถ้ามี)', ''), u[f.k]) : fieldHtml(f, u[f.k] || '');
+}
+function tenure(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (!m) return '';
+  const n = new Date(); let k = (n.getFullYear() - m[1]) * 12 + n.getMonth() + 1 - m[2]; if (n.getDate() < +m[3]) k--;
+  if (k < 0) return '';
+  return k < 1 ? 'ไม่ถึง 1 เดือน' : [Math.floor(k / 12) ? Math.floor(k / 12) + ' ปี' : '', k % 12 ? k % 12 + ' เดือน' : ''].filter(Boolean).join(' ');
+}
+function hireFields(u) {
+  return (u.startDate ? lockField('hireDate', 'วันที่บรรจุ', fmtDate(u.startDate)) + lockField('hireAge', 'อายุงาน', tenure(u.startDate) || '-') : '')
+    + (u.empGroup ? lockField('hireGroup', 'ประเภทบุคลากร', u.empGroup, 2) : '');
+}
+function hireLine(u) {
+  const a = [u.empGroup, u.startDate ? 'บรรจุ ' + fmtDate(u.startDate) : '', tenure(u.startDate) ? 'อายุงาน ' + tenure(u.startDate) : ''].filter(Boolean);
+  return a.length ? `<br><small class="muted u-hire">${esc(a.join(' · '))}</small>` : '';
+}
 function openProfileHrc(u) {
   openModal({
     title: 'ข้อมูลส่วนตัว', icon: 'badge', confirmSave: ASK.save(true), confirmCancel: true, okText: 'บันทึกการแก้ไข',
@@ -9725,7 +9743,7 @@ function openProfileHrc(u) {
       ${lockField('position', 'ตำแหน่ง', u.position)}${lockField('level', 'ระดับ', u.level)}
       ${lockField('department', 'ฝ่าย', u.department)}${lockField('unit', 'หน่วยงาน', u.unit)}
       ${fieldHtml({ k: 'firstNameEn', label: 'ชื่อ (ภาษาอังกฤษ) — ไม่บังคับ', ph: 'e.g. Somchai' }, u.firstNameEn || '')}${fieldHtml({ k: 'lastNameEn', label: 'นามสกุล (ภาษาอังกฤษ) — ไม่บังคับ' }, u.lastNameEn || '')}
-      ${fieldHtml(F_ACAD, u.academicPosition || '')}${fieldHtml(F_ADMIN, u.adminPosition || '')}
+      ${posField(F_ACAD, u)}${posField(F_ADMIN, u)}${hireFields(u)}
       ${fieldHtml({ k: 'email', label: 'อีเมล (ใช้รับการแจ้งเตือน PIP)', type: 'email', req: true, col: 2 }, u.email || '')}</form>`,
     validate: () => {
       const d = collect($('#mForm')), en = /^[A-Za-z][A-Za-z .'-]*$/;
@@ -9756,7 +9774,7 @@ function openEmailRequired() {
     title: 'กรุณาเพิ่มอีเมลก่อนใช้งาน', icon: 'alternate_email', locked: true, okText: 'บันทึกและเริ่มใช้งาน',
     body: `<div class="notice" style="background:#eef6ff;color:#1e4b8f;border-color:#d4e5fb"><span class="msr">mail</span><div>ระบบใช้อีเมลสำหรับ<b>ส่งรหัสผ่านชั่วคราวกรณีลืมรหัสผ่าน</b> และแจ้งเตือนงานที่เกี่ยวข้องกับคุณ (เช่น แผน PIP รอลงนาม) · พร้อมตรวจสอบข้อมูลตำแหน่งของคุณ</div></div>
       <form id="mForm" class="form-grid" onsubmit="return false" autocomplete="off">
-      ${hrcLocked() ? lockField('position', 'ตำแหน่ง', u.position) + lockField('department', 'ฝ่าย', u.department) + fieldHtml(F_ACAD, u.academicPosition || '') + fieldHtml(F_ADMIN, u.adminPosition || '')
+      ${hrcLocked() ? lockField('position', 'ตำแหน่ง', u.position) + lockField('department', 'ฝ่าย', u.department) + posField(F_ACAD, u) + posField(F_ADMIN, u)
         : fieldHtml({ k: 'position', label: 'ตำแหน่ง', req: true }, u.position || '') + EXTRA_FIELDS.map(f => fieldHtml(f, u[f.k] || '')).join('')}
       ${fieldHtml({ k: 'email', label: 'อีเมล', type: 'email', req: true, col: 2, ph: 'เช่น name@gmail.com' }, '')}
       ${fieldHtml({ k: 'email2', label: 'ยืนยันอีเมลอีกครั้ง', type: 'email', req: true, col: 2 }, '')}</form>`,
