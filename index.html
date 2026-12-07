@@ -893,7 +893,7 @@ tr.tr-todo td{background:#fffbeb}.tr-todo-t{color:#b45309;font-weight:600}
 .sc-dept .card-h{flex-wrap:wrap;gap:8px;padding-bottom:12px}.sc-sel{width:auto;max-width:300px}.sc-dept{margin-bottom:16px}.sc-cols{display:grid;grid-template-columns:1fr 1fr}.sc-cols.one{grid-template-columns:1fr}.sc-col{min-width:0}.sc-col+.sc-col{border-left:1px solid var(--line-2)}
 .sc-col-h{display:flex;align-items:center;gap:8px;padding:12px 20px 8px}.sc-col-h .grow{flex:1}.sc-none{padding:4px 20px 18px}
 .sc-row{display:flex;align-items:center;gap:12px;padding:12px 20px;border-top:1px solid var(--line-2)}.sc-who{flex:1;min-width:0}.sc-who small{display:block}.sc-who a b{font-weight:600}.sc-row .actions{display:flex;flex-shrink:0}
-.sc-prog{max-width:240px;margin-top:4px}.sc-work{color:var(--text-2)}.sc-detail{display:block;white-space:pre-line}.sc-ck{color:#b6c1d1;font-size:24px}.sc-ck.on{color:var(--green)}.sc-st{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+.sc-cert a{display:block;white-space:nowrap}.sc-prog{max-width:240px;margin-top:4px}.sc-work{color:var(--text-2)}.sc-detail{display:block;white-space:pre-line}.sc-ck{color:#b6c1d1;font-size:24px}.sc-ck.on{color:var(--green)}.sc-st{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
 .sc-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:20px;margin-bottom:16px}.sc-head h2{font-size:20px}.sc-pos{display:grid;gap:6px;margin-top:10px;font-size:14.5px}.sc-pos small{display:inline}
 .sc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}.sc-stat{padding:16px 20px}.sc-stat small{display:block}.sc-stat b{font-size:26px;font-weight:600}
 @media (max-width:760px){.sc-bar .search{flex:1 0 100%}.sc-cols,.sc-stats{grid-template-columns:1fr}.sc-col+.sc-col{border-left:0;border-top:1px solid var(--line)}.sc-sel{width:100%;max-width:none}.sc-row{flex-wrap:wrap}.sc-row .sc-who{flex-basis:calc(100% - 140px)}.sc-st{align-items:flex-start}}
@@ -1270,8 +1270,8 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.21.0',
-  BUILD: '2569-12-07.2'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.22.0',
+  BUILD: '2569-12-07.3'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
@@ -2588,7 +2588,7 @@ let PREVIEW = null;
 const PREVIEW_MIN = 30;
 const PREVIEW_READ = ['getBootstrap', 'logout', 'getFile', 'getThumbs', 'getLogo', 'getLoginPosters', 'getPosterImage', 'getLoginConfig', 'getAnnImage',
   'chatStatus', 'getChatImage', 'listRequests', 'listPrintForms', 'listActivities', 'myAttendance', 'myQr', 'myPending', 'staffStatus',
-  'listPips', 'getPipPeriods', 'listTrainReports', 'getTrainReport', 'trPhoto', 'trPrintDoc', 'trLookupPerson', 'bkList'];
+  'listPips', 'getPipPeriods', 'listTrainReports', 'getTrainReport', 'trPhoto', 'trPrintDoc', 'trLookupPerson', 'bkList', 'elList', 'elMyList', 'elGet', 'elFile', 'succList', 'succFile'];
 const PREVIEW_MSG = 'โหมดดูตัวอย่างหน้าผู้ใช้งาน — ดูได้อย่างเดียว ไม่บันทึกข้อมูล (กด "กลับสู่หน้าผู้ดูแล" เพื่อทำงานต่อ)';
 function pvResetPages() {
   if (S.tr) Object.assign(S.tr, { mode: 'list', id: null, rep: null, data: null, photos: [] });
@@ -6800,6 +6800,7 @@ function scProg(lv, emp) {
   const n = req.filter(c => scHit(c, tr)).length;
   return { n, total: req.length, pct: req.length ? Math.round(n / req.length * 100) : null };
 }
+const scOrder = t => [t.orderNo && 'ที่ ' + t.orderNo, t.orderDate && 'ลงวันที่ ' + thDateShort(t.orderDate)].filter(Boolean).join(' ');
 function scProgHtml(p) {
   if (!p.total) return '<small class="muted">ยังไม่มีหลักสูตรบังคับ</small>';
   return `<div class="el-prog sc-prog"><div class="el-bar sm"><i style="width:${p.pct}%"></i></div><small>${p.n === p.total ? '<b class="el-ok">ผ่านครบ</b> ' : 'ผ่าน '}${p.n}/${p.total} หลักสูตรบังคับ</small></div>`;
@@ -6888,8 +6889,8 @@ function scPersonHtml(emp) {
     <div class="sc-pos">${pos.map(x => `<div>${scLvBadge(x.level)} ${esc(scDept(x.dept))}${x.workName ? ' · ' + esc(x.workName) : ''}${A && x.note ? `<small class="muted"> — ${esc(x.note)}</small>` : ''}</div>`).join('')}</div></div>${A ? addBtn('') : ''}</div>
   ${blocks}
   <div class="card"><div class="card-h"><h3><span class="msr">history_edu</span>หลักสูตรที่ผ่านการอบรมแล้ว</h3><span class="muted small">${tr.length} รายการ${tr.some(t => Number(t.hours)) ? ' · รวม ' + Math.round(tr.reduce((n, t) => n + (Number(t.hours) || 0), 0) * 100) / 100 + ' ชั่วโมง' : ''}</span></div>
-  ${tr.length ? `<div class="table-wrap"><table class="tbl sc-tr"><thead><tr><th>หลักสูตร</th><th>วันที่อบรม</th><th>ผู้จัด</th><th>ชั่วโมง</th><th>เกียรติบัตร</th>${A ? '<th></th>' : ''}</tr></thead><tbody>${tr.map(t => `<tr data-tid="${esc(t.id)}"><td><b>${esc(t.title)}</b>${own(t) ? '' : ' <span class="badge b-gray">หลักสูตรอื่น</span>'}${t.note ? `<small class="muted sc-detail">${esc(t.note)}</small>` : ''}</td>
-    <td style="white-space:nowrap">${esc(scWhen(t))}</td><td>${esc(t.organizer || '-')}</td><td>${esc(t.hours || '-')}</td><td>${isUrl(t.url) ? `<a class="link" href="${esc(t.url)}" target="_blank" rel="noopener">เปิดดู</a>` : '-'}</td>
+  ${tr.length ? `<div class="table-wrap"><table class="tbl sc-tr"><thead><tr><th>หลักสูตร</th><th>วันที่อบรม</th><th>ผู้จัด</th><th>ชั่วโมง</th><th>ใบประกาศ</th>${A ? '<th></th>' : ''}</tr></thead><tbody>${tr.map(t => `<tr data-tid="${esc(t.id)}"><td><b>${esc(t.title)}</b>${own(t) ? '' : ' <span class="badge b-gray">หลักสูตรอื่น</span>'}${scOrder(t) ? `<small class="muted sc-detail">คำสั่ง ${esc(scOrder(t))}</small>` : ''}${t.note ? `<small class="muted sc-detail">${esc(t.note)}</small>` : ''}</td>
+    <td style="white-space:nowrap">${esc(scWhen(t))}</td><td>${esc(t.organizer || '-')}</td><td>${esc(t.hours || '-')}</td><td class="sc-cert">${t.fileName ? `<a class="link" data-action="succFile" data-id="${esc(t.id)}" title="${esc(t.fileName)}">เปิดไฟล์ ${fileKind(t.fileName) === 'image' ? 'รูปภาพ' : 'PDF'}</a>` : ''}${isUrl(t.url) ? `<a class="link" href="${esc(t.url)}" target="_blank" rel="noopener">เปิดลิงก์</a>` : ''}${t.fileName || isUrl(t.url) ? '' : '-'}</td>
     ${A ? `<td><div class="actions">${scBtn('succTEdit', 'edit', 'แก้ไข', `data-id="${esc(t.id)}"`)}${scBtn('succTDel', 'delete', 'ลบ', `data-id="${esc(t.id)}"`)}</div></td>` : ''}</tr>`).join('')}</tbody></table></div>` : emptyState('history_edu', 'ยังไม่มีประวัติการอบรม', A ? 'กด "บันทึกการอบรม" เพื่อเพิ่มรายการ' : 'ผู้ดูแลระบบจะเป็นผู้บันทึกให้')}</div>`;
 }
 /* ---------- ฟอร์ม ---------- */
@@ -6948,7 +6949,9 @@ function scTrainForm(t, cid) {
     fieldHtml({ k: 'title', label: 'ชื่อหลักสูตรอื่น', col: 2 }, cid ? '' : v.title || '') +
     fieldHtml({ k: 'startDate', label: 'วันที่อบรม', type: 'date', req: true }, v.startDate || '') + fieldHtml({ k: 'endDate', label: 'ถึงวันที่', type: 'date', hint: 'เว้นว่าง = วันเดียว' }, v.endDate || '') +
     fieldHtml({ k: 'organizer', label: 'ผู้จัด' }, v.organizer || '') + fieldHtml({ k: 'hours', label: 'จำนวนชั่วโมง', ph: 'เช่น 6' }, v.hours || '') +
-    fieldHtml({ k: 'url', label: 'ลิงก์เกียรติบัตร', col: 2, ph: 'https://' }, v.url || '') + fieldHtml({ k: 'note', label: 'หมายเหตุ (เจ้าตัวเห็นด้วย)', type: 'textarea', col: 2 }, v.note || ''), {
+    fieldHtml({ k: 'orderNo', label: 'เลขที่คำสั่ง (ถ้ามี)', ph: 'เช่น 123/2569' }, v.orderNo || '') + fieldHtml({ k: 'orderDate', label: 'ลงวันที่ (ถ้ามี)', type: 'date' }, v.orderDate || '') +
+    fieldHtml({ k: 'cert', label: 'แนบใบประกาศ PDF หรือ JPG (ถ้ามี)', type: 'file', col: 2 }, { fileId: v.fileName, fileName: v.fileName, fileSize: v.fileSize }) +
+    fieldHtml({ k: 'url', label: 'หรือลิงก์ใบประกาศ', col: 2, ph: 'https://' }, v.url || '') + fieldHtml({ k: 'note', label: 'หมายเหตุ (เจ้าตัวเห็นด้วย)', type: 'textarea', col: 2 }, v.note || ''), {
     onOpen: () => {
       const s = $('#f_courseId'), box = $('#f_title').closest('.field'); let prev = c0;
       const sync = () => box.classList.toggle('hidden', !!s.value); sync();
@@ -6959,7 +6962,7 @@ function scTrainForm(t, cid) {
       if (!f.courseId && !f.title.trim()) { toast('กรุณาพิมพ์ชื่อหลักสูตร', 'err'); return false; }
       if (f.endDate && f.endDate < f.startDate) { toast('วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มอบรม', 'err'); return false; }
     },
-    onOk: async () => { await scApi('succTrainSave', Object.assign(collect($('#mForm')), { id: t ? t.id : '', employeeId: emp })); toast('บันทึกการอบรมแล้ว'); }
+    onOk: async () => { const f = $('#f_cert').files[0]; await scApi('succTrainSave', Object.assign(collect($('#mForm')), { id: t ? t.id : '', employeeId: emp, file: f ? { name: f.name, data: await fileToBase64(f) } : null })); toast('บันทึกการอบรมแล้ว'); }
   });
 }
 /* ---------- Excel ---------- */
@@ -6973,10 +6976,23 @@ function scXlsx() {
   saveBlobAs(xlsxBlob([
     sheet('สรุปทุกฝ่าย', 'สรุป Successor ทุกฝ่าย', ['ลำดับ', 'ฝ่าย', 'หัวหน้าฝ่าย (คน)', 'หัวหน้างาน (คน)', 'อบรมเฉลี่ย (%)'], scSumRows().map((r, i) => [i + 1, r.dept, r.head, r.sup, r.avg == null ? '-' : r.avg]), [8, 44, 18, 18, 16]),
     sheet('รายชื่อ', 'รายชื่อ Successor', ['ลำดับ', 'ฝ่าย', 'ระดับ', 'ชื่องาน', 'รหัสบุคลากร', 'ชื่อ-สกุล', 'ตำแหน่ง', 'หลักสูตรบังคับที่ผ่าน', 'หมายเหตุ'], order.map((p, i) => [i + 1, p.dept, SC_LV[p.level], p.workName, p.employeeId, p.fullName, p.position, no(scProg(p.level, p.employeeId)), p.note]), [8, 36, 14, 26, 14, 28, 30, 20, 30]),
-    sheet('ประวัติการอบรม', 'หลักสูตรที่ผ่านการอบรมแล้ว', ['ลำดับ', 'รหัสบุคลากร', 'ชื่อ-สกุล', 'หลักสูตร', 'วันที่อบรม', 'ผู้จัด', 'ชั่วโมง', 'ลิงก์เกียรติบัตร', 'หมายเหตุ'], trains.map((t, i) => [i + 1, t.employeeId, who(t.employeeId).fullName, t.title, scWhen(t), t.organizer, Number(t.hours) || '', t.url, t.note]), [8, 14, 28, 44, 24, 28, 10, 36, 30]),
+    sheet('ประวัติการอบรม', 'หลักสูตรที่ผ่านการอบรมแล้ว', ['ลำดับ', 'รหัสบุคลากร', 'ชื่อ-สกุล', 'หลักสูตร', 'วันที่อบรม', 'ผู้จัด', 'ชั่วโมง', 'เลขที่คำสั่ง', 'คำสั่งลงวันที่', 'ไฟล์ใบประกาศ', 'ลิงก์ใบประกาศ', 'หมายเหตุ'], trains.map((t, i) => [i + 1, t.employeeId, who(t.employeeId).fullName, t.title, scWhen(t), t.organizer, Number(t.hours) || '', t.orderNo, t.orderDate ? thDateShort(t.orderDate) : '', t.fileName ? 'มี' : '', t.url, t.note]), [8, 14, 28, 44, 24, 28, 10, 18, 16, 14, 36, 30]),
     sheet('หลักสูตร', 'หลักสูตรสำหรับ Successor', ['ลำดับ', 'ระดับ', 'หลักสูตร', 'ผู้จัด', 'ชั่วโมง', 'บังคับ', 'สถานะ'], d.courses.map((c, i) => [i + 1, SC_LV[c.level], c.title, c.organizer, Number(c.hours) || '', c.required === 'Y' ? 'บังคับ' : 'ไม่บังคับ', c.status === 'active' ? 'แสดง' : 'ซ่อน']), [8, 14, 48, 28, 10, 12, 10])
   ]), 'Successor_' + todayStr() + '.xlsx');
   toast('ดาวน์โหลด Excel แล้ว');
+}
+async function scFileView(t) {
+  const img = fileKind(t.fileName) === 'image', win = img ? null : window.open('', '_blank');
+  loader(true);
+  try {
+    const f = await api('succFile', S.token, t.id), bin = atob(f.data), u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([u8], { type: f.mime }));
+    if (img) return showImage(url, t.title, f.name, u8.length, () => URL.revokeObjectURL(url));
+    if (win && !win.closed) win.location.href = url;
+    else { const a = document.createElement('a'); a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }
+    setTimeout(() => URL.revokeObjectURL(url), 120000);
+  } catch (e) { if (win && !win.closed) win.close(); toast(e.message, 'err'); } finally { loader(false); }
 }
 async function succAction(a, x) {
   const d = S.sc.data; if (!d) return;
@@ -6995,8 +7011,9 @@ async function succAction(a, x) {
     case 'succCDown': return run('', 'succCourseMove', x.id, 1);
     case 'succCDel': if (C && await confirmBox('ลบหลักสูตร "' + C.title + '"?', 'ประวัติผู้ที่ผ่านการอบรมแล้วยังเก็บไว้')) return run('ลบหลักสูตรแล้ว', 'succCourseDelete', C.id); return;
     case 'succTAdd': return scTrainForm(null, x.cid);
+    case 'succFile': return T && scFileView(T);
     case 'succTEdit': return T && scTrainForm(T);
-    case 'succTDel': if (T && await confirmBox('ลบรายการอบรมนี้?', T.title + ' · ' + scWhen(T))) return run('ลบรายการอบรมแล้ว', 'succTrainDelete', T.id); return;
+    case 'succTDel': if (T && await confirmBox('ลบรายการอบรมนี้?', T.title + ' · ' + scWhen(T) + (T.fileName ? ' · ไฟล์ใบประกาศจะถูกลบด้วย' : ''))) return run('ลบรายการอบรมแล้ว', 'succTrainDelete', T.id); return;
     case 'succXlsx': return scXlsx();
   }
 }
