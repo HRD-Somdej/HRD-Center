@@ -889,6 +889,14 @@ tr.tr-todo td{background:#fffbeb}.tr-todo-t{color:#b45309;font-weight:600}
 
 @media (max-width:560px){.pf-card-a{justify-content:stretch}.pf-card-a .btn{flex:1}}
 @media(max-width:560px){.mail-sum{grid-template-columns:1fr}.pip-sign-act{flex-wrap:wrap}}
+/* build 2569-12-07.1 — Successor */
+.sc-dept .card-h{flex-wrap:wrap;gap:8px;padding-bottom:12px}.sc-sel{width:auto;max-width:300px}.sc-dept{margin-bottom:16px}.sc-cols{display:grid;grid-template-columns:1fr 1fr}.sc-cols.one{grid-template-columns:1fr}.sc-col{min-width:0}.sc-col+.sc-col{border-left:1px solid var(--line-2)}
+.sc-col-h{display:flex;align-items:center;gap:8px;padding:12px 20px 8px}.sc-col-h .grow{flex:1}.sc-none{padding:4px 20px 18px}
+.sc-row{display:flex;align-items:center;gap:12px;padding:12px 20px;border-top:1px solid var(--line-2)}.sc-who{flex:1;min-width:0}.sc-who small{display:block}.sc-who a b{font-weight:600}.sc-row .actions{display:flex;flex-shrink:0}
+.sc-prog{max-width:240px;margin-top:4px}.sc-work{color:var(--text-2)}.sc-detail{display:block;white-space:pre-line}.sc-ck{color:#b6c1d1;font-size:24px}.sc-ck.on{color:var(--green)}.sc-st{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+.sc-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:20px;margin-bottom:16px}.sc-head h2{font-size:20px}.sc-pos{display:grid;gap:6px;margin-top:10px;font-size:14.5px}.sc-pos small{display:inline}
+.sc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}.sc-stat{padding:16px 20px}.sc-stat small{display:block}.sc-stat b{font-size:26px;font-weight:600}
+@media (max-width:760px){.sc-bar .search{flex:1 0 100%}.sc-cols,.sc-stats{grid-template-columns:1fr}.sc-col+.sc-col{border-left:0;border-top:1px solid var(--line)}.sc-sel{width:100%;max-width:none}.sc-row{flex-wrap:wrap}.sc-row .sc-who{flex-basis:calc(100% - 140px)}.sc-st{align-items:flex-start}}
 /* build 2569-12-02.1 — หลักสูตรออนไลน์ */
 .my-empty{display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:22px}.my-empty>.msr{font-size:30px;color:var(--muted)}.my-empty b{display:block;font-weight:600}.my-empty small{font-size:13px}
 .my-bk td{vertical-align:top}.my-bk td:first-child{min-width:240px}.el-sec .grow{flex:1}
@@ -1141,6 +1149,7 @@ tr.tr-todo td{background:#fffbeb}.tr-todo-t{color:#b45309;font-weight:600}
       <a data-page="printforms"><span class="msr">print</span>พิมพ์แบบฟอร์ม</a>
       <a data-page="trreport"><span class="msr">assignment_turned_in</span>รายงานผลการพัฒนา<em class="count warn hidden" id="cntTr">0</em></a>
       <a data-page="booking"><span class="msr">event_seat</span>จองกิจกรรม/โครงการ<em class="count hidden" id="cntBk">0</em></a>
+      <a data-page="successor" class="hidden"><span class="msr">supervisor_account</span>Successor</a>
       <div id="customNav"></div>
       <a data-page="staffscan" class="hidden"><span class="msr">qr_code_scanner</span>สแกนลงทะเบียนกิจกรรม</a>
       <a class="nav-add admin-only" data-navadd="1"><span class="msr">add</span>เพิ่มเมนูหลัก</a>
@@ -1261,14 +1270,14 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.19.0',
-  BUILD: '2569-12-02.3'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.20.0',
+  BUILD: '2569-12-07.1'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
 const GOTO_ALIAS = { home: 'dashboard', dashboard: 'dashboard', pip: 'pip', myqr: 'checkin', qr: 'checkin', checkin: 'checkin', forms: 'forms', training: 'forms',
   documents: 'documents', docs: 'documents', announcements: 'announcements', news: 'announcements', systems: 'systems', scan: 'staffscan', chat: 'chat',
-  printforms: 'printforms', printform: 'printforms', print: 'printforms', trreport: 'trreport', report: 'trreport', booking: 'booking', book: 'booking', bk: 'booking', mycourses: 'mycourses', courses: 'mycourses', elearning: 'mycourses' };
+  printforms: 'printforms', printform: 'printforms', print: 'printforms', trreport: 'trreport', report: 'trreport', booking: 'booking', book: 'booking', bk: 'booking', mycourses: 'mycourses', courses: 'mycourses', elearning: 'mycourses', successor: 'successor' };
 
 const PAGES = {
   dashboard:     { title: 'หน้าแรก',             render: renderDashboard, mod: 'dashboard' },
@@ -1281,6 +1290,7 @@ const PAGES = {
   printforms:    { title: 'พิมพ์แบบฟอร์ม', render: renderPrintForms, load: loadPrintForms, mod: 'printforms' },
   trreport:      { title: 'รายงานผลการพัฒนา', render: renderTr, load: loadTr, mod: 'trreport' },
   booking:       { title: 'จองกิจกรรม/โครงการ', render: renderBk, load: loadBk, mod: 'booking' },
+  successor:     { title: 'Successor', render: renderSucc, load: loadSucc, mod: 'successor' },   // build 2569-12-07.1: ผู้ดูแล + ผู้ที่เป็น Successor
   mycourses:     { title: 'หลักสูตรของฉัน', render: renderMyCourses, load: loadMyCourses },   // build 2569-12-02.2: เห็นเมื่อได้รับมอบหมาย/สมัครหลักสูตรออนไลน์
   staffscan:     { title: 'สแกนลงทะเบียนกิจกรรม', render: renderStaffScan, load: loadStaffActs, staff: true },
   activities:    { title: 'โครงการ/กิจกรรม', render: renderActivities, load: loadActivities, admin: true },
@@ -1439,6 +1449,7 @@ const MOD_INFO = [
   ['pip', 'trending_up', 'แผนพัฒนาการปฏิบัติงาน (PIP)', 'เมนูจะแสดงเฉพาะบุคลากรที่มีแผน PIP เกี่ยวข้อง (ผู้เข้ารับการพัฒนา / ผู้บังคับบัญชา) เพื่อลงนามและดูแผน'],
   ['printforms', 'print', 'พิมพ์แบบฟอร์ม', 'กรอกและพิมพ์ใบรับรองการจ่ายเงิน (2144) · ใบรับรองค่าพาหนะ (2318) · แบบรายงานการเดินทาง (FM-HRM-026) · เห็นเฉพาะของตนเอง'],
   ['booking', 'event_seat', 'จองกิจกรรม/โครงการ', 'บุคลากรเลือกรุ่นและจองด้วยรหัสบุคลากร ยืนยันว่าขออนุญาตผู้บังคับบัญชาแล้ว · เต็มแล้วจองเป็นผู้สำรองได้'],
+  ['successor', 'supervisor_account', 'Successor', 'ผู้ที่ได้รับการวางตัวเป็น Successor เห็นหลักสูตรและประวัติการอบรมของตนเอง (คนอื่นไม่เห็นเมนูนี้)'],
   ['chat', 'forum', 'แชทกับผู้ดูแลระบบ', 'ปุ่มแชทมุมขวาล่าง ให้ผู้ใช้งานส่งข้อความสอบถามผู้ดูแลระบบ']
 ];
 const ENT_KEY = { Systems: 'systems', Documents: 'documents', Announcements: 'announcements', Menus: 'menus', MenuItems: 'menuItems', Posters: 'posters' };
@@ -1816,6 +1827,7 @@ function canSee(page) {
   if (p.staff) return !isAdmin() && isStaff();
   if (isAdmin()) return (!p.userOnly || !!S.me) && (!p.su || S.user.role === 'superadmin');
   if (page === 'pip' && !(S.pip && S.pip.count)) return false;
+  if (page === 'successor' && !(S.succSum && S.succSum.mine)) return false;
   if (page === 'trreport' && S.trSum && S.trSum.signOnly) return S.trSum.count > 0;   // ถูกจำกัดเมนู แต่มีรายงานรอ/เคยลงนาม (build 2569-11-25.3)
   return !p.admin && !p.su && (S.settings.modules || {})[p.mod] !== false;
 }
@@ -2396,6 +2408,7 @@ function applyBoot(d) {
   S.trSum = d.trSum || { todo: 0, draft: 0, count: 0 }; S.trCanWrite = !S.trSum.signOnly;
   S.bkSum = d.bkSum || { open: 0, mine: 0, wait: 0 }; S.bk.data = null; S.bk.roster = null;
   S.elSum = d.elSum || { menus: {}, todo: 0, todoMenu: '', assigned: 0 }; S.el.data = null; S.el.view = null;
+  S.succSum = d.succSum || { mine: 0 }; S.sc.data = null; S.sc.emp = '';
   applyNavLabels();
   bootSave(d);
 }
@@ -2579,6 +2592,7 @@ const PREVIEW_READ = ['getBootstrap', 'logout', 'getFile', 'getThumbs', 'getLogo
 const PREVIEW_MSG = 'โหมดดูตัวอย่างหน้าผู้ใช้งาน — ดูได้อย่างเดียว ไม่บันทึกข้อมูล (กด "กลับสู่หน้าผู้ดูแล" เพื่อทำงานต่อ)';
 function pvResetPages() {
   if (S.tr) Object.assign(S.tr, { mode: 'list', id: null, rep: null, data: null, photos: [] });
+  if (S.sc) Object.assign(S.sc, { emp: '', data: null });
   if (S.bk) Object.assign(S.bk, { tab: 'open', data: null, roster: null });
   if (S.pfm) Object.assign(S.pfm, { mode: 'list', id: null });
   if (S.req) Object.assign(S.req, { mode: 'list', id: null });
@@ -2724,6 +2738,7 @@ function refreshCounts() {
   const pt = ((S.pip && S.pip.todo) || 0) + (!isAdmin() && S.pip ? S.pip.draft || 0 : 0), cp = $('#cntPip');
   if (cp) { cp.textContent = pt; cp.classList.toggle('hidden', !pt); cp.title = isAdmin() ? 'แผนที่อยู่ระหว่างรอลงนาม' : 'แผนที่รอคุณลงนาม'; }
   const na = $('#nav a[data-page=pip]'); if (na && S.user) na.classList.toggle('hidden', !canSee('pip'));
+  const ns = $('#nav a[data-page=successor]'); if (ns && S.user) ns.classList.toggle('hidden', !canSee('successor'));
   const tn = ((S.trSum && S.trSum.todo) || 0), ct = $('#cntTr');
   if (ct) { ct.textContent = tn; ct.classList.toggle('hidden', !tn); ct.title = isAdmin() ? 'รายงานที่รอท่านลงนาม / รอรับเรื่อง' : 'รายงานที่รอท่านลงนาม'; }
   const me = S.elSum || {}, nm = $('#nav a[data-page=mycourses]'), cm = $('#cntMyEl');   // หลักสูตรของฉัน (build 2569-12-02.2)
@@ -2808,6 +2823,7 @@ function myTodoHtml() {
     else t.push({ go: 'booking', icon: 'event_seat', b: navName('booking'), s: bs.open ? 'เปิดรับจอง ' + bs.open + ' รุ่น' : 'ดูกิจกรรม/โครงการที่เปิดรับจอง' }); }
   const es = S.elSum || {};   // หลักสูตรออนไลน์ที่ได้รับมอบหมาย/ลงทะเบียนแต่ยังไม่จบ (build 2569-12-02.1)
   if (es.todo) t.push({ go: 'mycourses', icon: 'school', warn: 1, b: 'หลักสูตรออนไลน์ที่ยังเรียนไม่จบ', s: es.assigned ? 'ได้รับมอบหมาย ' + es.assigned + ' หลักสูตร' : 'หลักสูตรที่ท่านลงทะเบียนไว้', n: es.todo });
+  if (S.succSum.mine && !isAdmin() && canSee('successor')) t.push({ go: 'successor', icon: 'supervisor_account', b: navName('successor'), s: 'หลักสูตรและประวัติการอบรมของท่าน' });
   if (isStaff()) t.push({ go: 'staffscan', icon: 'qr_code_scanner', b: 'สแกนลงทะเบียนกิจกรรม', s: 'สำหรับเจ้าหน้าที่ลงทะเบียน' });
   t.push({ act: 'profile', icon: hrcLocked() ? 'verified' : 'badge', b: 'ข้อมูลส่วนตัว', s: hrcLocked() ? 'ข้อมูลจาก SOMDEJ HR Connect' : 'ตรวจและแก้ไขข้อมูลของท่าน' });
   return `<div class="card" id="myTodo"><div class="card-h"><h3><span class="msr">task_alt</span>งานของฉัน</h3></div><div class="card-b"><div class="todo-grid">${t.map(x =>
@@ -6763,6 +6779,240 @@ document.addEventListener('change', e => {
   if (t.id === 'elRSt') { S.el.rSt = t.value; return render(); }
 });
 
+/* ===================== Successor (build 2569-12-07.1) =====================
+ * ผู้ดูแล: รายชื่อ (35 ฝ่าย × หัวหน้างาน/หัวหน้าฝ่าย) · หลักสูตรแต่ละระดับ · สรุปทุกฝ่าย + Excel · บันทึกหลักสูตรที่ผ่านการอบรมรายคน
+ * ผู้ที่เป็น Successor: เห็นเฉพาะข้อมูลของตนเอง (อ่านอย่างเดียว) */
+const SC_LV = { sup: 'หัวหน้างาน', head: 'หัวหน้าฝ่าย' };
+const SC_LVS = ['head', 'sup'];
+const SC_LV_CLS = { sup: 'b-blue', head: 'b-purple' };
+S.sc = { tab: 'people', lv: 'sup', fLv: '', dept: '', q: '', emp: '', data: null };
+S.succSum = { mine: 0 };
+async function loadSucc() { S.sc.emp = ''; S.sc.data = null; S.sc.data = await api('succList', S.token); }
+const scDept = n => (/^ศูนย์/.test(n) ? '' : 'ฝ่าย') + n;
+const scKey = s => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+const scSame = (a, b) => !!a && Number(a) === Number(b);
+const scTrains = emp => S.sc.data.trains.filter(t => scSame(t.employeeId, emp));
+const scCourses = lv => S.sc.data.courses.filter(c => c.level === lv && c.status === 'active');
+const scHit = (c, trains) => trains.find(t => t.courseId === c.id || scKey(t.title) === scKey(c.title));
+/** ความคืบหน้า นับเฉพาะหลักสูตรบังคับที่แสดงอยู่ */
+function scProg(lv, emp) {
+  const req = scCourses(lv).filter(c => c.required === 'Y'), tr = scTrains(emp);
+  const n = req.filter(c => scHit(c, tr)).length;
+  return { n, total: req.length, pct: req.length ? Math.round(n / req.length * 100) : null };
+}
+function scProgHtml(p) {
+  if (!p.total) return '<small class="muted">ยังไม่มีหลักสูตรบังคับ</small>';
+  return `<div class="el-prog sc-prog"><div class="el-bar sm"><i style="width:${p.pct}%"></i></div><small>${p.n === p.total ? '<b class="el-ok">ผ่านครบ</b> ' : 'ผ่าน '}${p.n}/${p.total} หลักสูตรบังคับ</small></div>`;
+}
+const scLvBadge = lv => `<span class="badge ${SC_LV_CLS[lv]}">${SC_LV[lv]}</span>`;
+const scWhen = t => thDateShort(t.startDate) + (t.endDate && t.endDate !== t.startDate ? ' – ' + thDateShort(t.endDate) : '');
+const scBtn = (act, icon, title, data) => `<button class="icon-btn" data-action="${act}" ${data} title="${title}" aria-label="${title}"><span class="msr">${icon}</span></button>`;
+
+function renderSucc() {
+  const d = S.sc.data;
+  if (!d) return `<div class="card">${emptyState('supervisor_account', 'โหลดข้อมูลไม่สำเร็จ', 'กดรีเฟรชหน้าอีกครั้ง')}</div>`;
+  if (!d.admin) return scPersonHtml(d.people[0].employeeId);
+  if (S.sc.emp && d.people.some(p => scSame(p.employeeId, S.sc.emp))) return scPersonHtml(S.sc.emp);
+  S.sc.emp = '';
+  const tab = S.sc.tab;
+  return `<div class="toolbar"><div class="seg">${[['people', 'รายชื่อ Successor'], ['courses', 'หลักสูตร Successor'], ['sum', 'สรุปทุกฝ่าย']].map(t =>
+    `<label><input type="radio" name="scTab" value="${t[0]}" ${tab === t[0] ? 'checked' : ''}><span>${t[1]}</span></label>`).join('')}</div>
+    <div class="grow"></div><button class="btn btn-light" data-action="succXlsx"><span class="msr">download</span>ดาวน์โหลด Excel</button></div>
+  ${tab === 'courses' ? scCoursesHtml() : tab === 'sum' ? scSumHtml() : scPeopleHtml()}`;
+}
+/* ---------- รายชื่อ ---------- */
+function scPeopleHtml() {
+  const s = S.sc, d = s.data;
+  const list = d.people.filter(p => (!s.fLv || p.level === s.fLv) && (!s.dept || p.dept === s.dept) && match(s.q, p.fullName, p.employeeId, p.position, p.workName, p.dept));
+  const depts = s.dept ? [s.dept] : d.depts.filter(n => list.some(p => p.dept === n));
+  const lvs = s.fLv ? [s.fLv] : SC_LVS;
+  return `<div class="toolbar sc-bar">
+    <select class="input sc-sel" id="scDept" aria-label="เลือกฝ่าย"><option value="">ทุกฝ่าย (${d.depts.length} ฝ่าย)</option>${d.depts.map(n => { const k = d.people.filter(p => p.dept === n).length; return `<option value="${esc(n)}"${s.dept === n ? ' selected' : ''}>${esc(n)}${k ? ' (' + k + ')' : ''}</option>`; }).join('')}</select>
+    <select class="input sc-sel sm" id="scFLv" aria-label="เลือกระดับ"><option value="">ทุกระดับ</option>${SC_LVS.map(k => `<option value="${k}"${s.fLv === k ? ' selected' : ''}>${SC_LV[k]}</option>`).join('')}</select>
+    <div class="search"><span class="msr">search</span><input id="scQ" placeholder="ค้นหาชื่อ รหัสบุคลากร ตำแหน่ง..." value="${esc(s.q)}"></div>
+    <div class="grow"></div><button class="btn btn-primary" data-action="succAdd"><span class="msr">person_add</span>เพิ่ม Successor</button></div>
+  ${depts.length ? depts.map(n => `<div class="card sc-dept"><div class="card-h"><h3><span class="msr">apartment</span>${esc(n)}</h3><span class="muted small">${list.filter(p => p.dept === n).length} รายการ</span></div>
+    <div class="sc-cols${lvs.length === 1 ? ' one' : ''}">${lvs.map(lv => { const ps = list.filter(p => p.dept === n && p.level === lv); return `<section class="sc-col">
+      <div class="sc-col-h">${scLvBadge(lv)}<small class="muted">${ps.length} คน</small><span class="grow"></span><button class="btn btn-light btn-sm" data-action="succAdd" data-dept="${esc(n)}" data-lv="${lv}"><span class="msr">add</span>เพิ่ม</button></div>
+      ${ps.length ? ps.map(scRowHtml).join('') : '<p class="muted small sc-none">' + (s.q ? 'ไม่พบตามคำค้นหา' : 'ยังไม่มี Successor') + '</p>'}</section>`; }).join('')}</div></div>`).join('')
+    : `<div class="card">${s.q || s.fLv ? emptyState('person_search', 'ไม่พบรายชื่อ', 'ลองเปลี่ยนคำค้นหาหรือตัวกรอง') : emptyState('supervisor_account', 'ยังไม่มีรายชื่อ Successor', 'กด "เพิ่ม Successor" เพื่อเริ่มต้น')}</div>`}`;
+}
+function scRowHtml(p) {
+  return `<div class="sc-row" data-sid="${esc(p.id)}"><div class="sc-who"><a class="link" data-action="succOpen" data-emp="${esc(p.employeeId)}"><b>${esc(p.fullName)}</b></a>
+    <small class="muted">${esc(p.employeeId)}${p.position ? ' · ' + esc(p.position) : ''}</small>${p.workName ? `<small class="sc-work">${esc(p.workName)}</small>` : ''}${scProgHtml(scProg(p.level, p.employeeId))}</div>
+    <div class="actions">${scBtn('succOpen', 'history_edu', 'ดู/บันทึกการอบรม', `data-emp="${esc(p.employeeId)}"`)}${scBtn('succEdit', 'edit', 'แก้ไข', `data-id="${esc(p.id)}"`)}${scBtn('succDel', 'delete', 'ลบออกจากรายชื่อ', `data-id="${esc(p.id)}"`)}</div></div>`;
+}
+/* ---------- หลักสูตร ---------- */
+function scCoursesHtml() {
+  const lv = S.sc.lv, d = S.sc.data, list = d.courses.filter(c => c.level === lv);
+  const emps = Array.from(new Set(d.people.filter(p => p.level === lv).map(p => Number(p.employeeId))));
+  return `<div class="toolbar"><div class="seg">${['sup', 'head'].map(k => `<label><input type="radio" name="scLv" value="${k}" ${lv === k ? 'checked' : ''}><span>${SC_LV[k]}</span></label>`).join('')}</div>
+    <div class="grow"></div><button class="btn btn-primary" data-action="succCAdd"><span class="msr">add</span>เพิ่มหลักสูตร</button></div>
+  <div class="card"><div class="card-h"><h3><span class="msr">menu_book</span>หลักสูตรสำหรับ Successor ${SC_LV[lv]}</h3><span class="muted small">ใช้ชุดเดียวกันทุกฝ่าย</span></div>
+  ${list.length ? `<div class="table-wrap"><table class="tbl sc-ctbl"><thead><tr><th>ลำดับ</th><th>หลักสูตร</th><th>ผู้จัด</th><th>ชั่วโมง</th><th>ผ่านแล้ว</th><th></th></tr></thead><tbody>${list.map((c, i) => `<tr data-cid="${esc(c.id)}">
+    <td>${i + 1}</td><td><b>${esc(c.title)}</b> ${c.required === 'Y' ? '<span class="badge b-amber">บังคับ</span>' : '<span class="badge b-gray">ไม่บังคับ</span>'}${c.status !== 'active' ? ' <span class="badge b-gray">ซ่อน</span>' : ''}
+      ${c.detail ? `<small class="muted sc-detail">${esc(c.detail)}</small>` : ''}${isUrl(c.url) ? `<a class="link small" href="${esc(c.url)}" target="_blank" rel="noopener">เปิดลิงก์หลักสูตร</a>` : ''}</td>
+    <td>${esc(c.organizer || '-')}</td><td>${esc(c.hours || '-')}</td><td>${emps.filter(e => scHit(c, scTrains(e))).length}/${emps.length} คน</td>
+    <td><div class="actions">${i ? scBtn('succCUp', 'arrow_upward', 'เลื่อนขึ้น', `data-id="${esc(c.id)}"`) : ''}${i < list.length - 1 ? scBtn('succCDown', 'arrow_downward', 'เลื่อนลง', `data-id="${esc(c.id)}"`) : ''}${scBtn('succCEdit', 'edit', 'แก้ไข', `data-id="${esc(c.id)}"`)}${scBtn('succCDel', 'delete', 'ลบ', `data-id="${esc(c.id)}"`)}</div></td></tr>`).join('')}</tbody></table></div>`
+    : emptyState('menu_book', 'ยังไม่มีหลักสูตร', 'กด "เพิ่มหลักสูตร" เพื่อกำหนดหลักสูตรสำหรับ Successor ' + SC_LV[lv])}</div>`;
+}
+/* ---------- สรุปทุกฝ่าย ---------- */
+function scSumRows() {
+  const d = S.sc.data;
+  return d.depts.map(n => {
+    const ps = d.people.filter(p => p.dept === n), pr = ps.map(p => scProg(p.level, p.employeeId).pct).filter(x => x != null);
+    return { dept: n, sup: ps.filter(p => p.level === 'sup').length, head: ps.filter(p => p.level === 'head').length, avg: pr.length ? Math.round(pr.reduce((a, b) => a + b, 0) / pr.length) : null };
+  });
+}
+function scSumHtml() {
+  const rows = scSumRows(), P = S.sc.data.people, uniq = new Set(P.map(p => Number(p.employeeId))).size;
+  const has = k => rows.filter(r => r[k]).length;
+  const num = n => n ? n + ' คน' : '<span class="badge b-red">ยังไม่มี</span>';
+  return `<div class="sc-stats">${[['Successor ทั้งหมด', uniq + ' คน', P.length !== uniq ? P.length + ' ตำแหน่ง' : 'นับไม่ซ้ำคน'], ['ฝ่ายที่มี Successor หัวหน้าฝ่าย', has('head') + '/' + rows.length, 'ยังไม่มี ' + (rows.length - has('head')) + ' ฝ่าย'],
+    ['ฝ่ายที่มี Successor หัวหน้างาน', has('sup') + '/' + rows.length, 'ยังไม่มี ' + (rows.length - has('sup')) + ' ฝ่าย']].map(x => `<div class="card sc-stat"><small>${x[0]}</small><b>${x[1]}</b><small class="muted">${x[2]}</small></div>`).join('')}</div>
+  <div class="card"><div class="table-wrap"><table class="tbl sc-sum"><thead><tr><th>ลำดับ</th><th>ฝ่าย</th><th>หัวหน้าฝ่าย</th><th>หัวหน้างาน</th><th>อบรมเฉลี่ย</th><th></th></tr></thead><tbody>${rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.dept)}</td><td>${num(r.head)}</td><td>${num(r.sup)}</td><td>${r.avg == null ? '-' : r.avg + '%'}</td>
+    <td style="text-align:right"><button class="btn btn-light btn-sm" data-action="succDept" data-dept="${esc(r.dept)}">ดูรายชื่อ</button></td></tr>`).join('')}</tbody></table></div></div>
+  <p class="muted small" style="margin-top:10px">อบรมเฉลี่ย = ค่าเฉลี่ยร้อยละของหลักสูตรบังคับที่ Successor ในฝ่ายนั้นผ่านแล้ว</p>`;
+}
+/* ---------- รายคน (ผู้ดูแล และตัว Successor เอง) ---------- */
+function scPersonHtml(emp) {
+  const d = S.sc.data, A = d.admin, pos = d.people.filter(p => scSame(p.employeeId, emp)), p = pos[0], tr = scTrains(emp);
+  const lvs = SC_LVS.filter(k => pos.some(x => x.level === k)), own = t => lvs.some(k => scCourses(k).some(c => scHit(c, [t])));
+  const addBtn = cid => `<button class="btn ${cid ? 'btn-light btn-sm' : 'btn-primary'}" data-action="succTAdd"${cid ? ` data-cid="${esc(cid)}"` : ''}><span class="msr">${cid ? 'task_alt' : 'add'}</span>${cid ? 'บันทึกว่าผ่าน' : 'บันทึกการอบรม'}</button>`;
+  const blocks = lvs.map(lv => { const cs = scCourses(lv); return `<div class="card sc-dept"><div class="card-h"><h3><span class="msr">menu_book</span>หลักสูตรสำหรับ Successor ${SC_LV[lv]}</h3><div style="min-width:180px">${scProgHtml(scProg(lv, emp))}</div></div>
+    ${cs.length ? cs.map(c => { const h = scHit(c, tr); return `<div class="sc-row"><span class="msr sc-ck${h ? ' on' : ''}" title="${h ? 'ผ่านแล้ว' : 'ยังไม่ผ่าน'}">${h ? 'check_circle' : 'radio_button_unchecked'}</span><div class="sc-who"><b>${esc(c.title)}</b>
+      <small class="muted">${c.required === 'Y' ? 'บังคับ' : 'ไม่บังคับ'}${c.organizer ? ' · จัดโดย ' + esc(c.organizer) : ''}${c.hours ? ' · ' + esc(c.hours) + ' ชั่วโมง' : ''}</small>${c.detail ? `<small class="muted sc-detail">${esc(c.detail)}</small>` : ''}${isUrl(c.url) ? `<a class="link small" href="${esc(c.url)}" target="_blank" rel="noopener">เปิดลิงก์หลักสูตร</a>` : ''}</div>
+      <div class="sc-st">${h ? `<span class="badge b-green">ผ่านแล้ว</span><small class="muted">${esc(scWhen(h))}</small>` : A ? addBtn(c.id) : '<span class="badge b-gray">ยังไม่ผ่าน</span>'}</div></div>`; }).join('') : emptyState('menu_book', 'ยังไม่มีหลักสูตรในระดับนี้', '')}</div>`; }).join('');
+  return `${A ? '<button class="btn btn-light" data-action="succBack" style="margin-bottom:14px"><span class="msr">arrow_back</span>กลับไปรายชื่อ</button>' : ''}
+  <div class="card sc-head"><div class="sc-who"><h2>${esc(p.fullName)}</h2><small class="muted">รหัสบุคลากร ${esc(p.employeeId)}${p.position ? ' · ' + esc(p.position) : ''}</small>
+    <div class="sc-pos">${pos.map(x => `<div>${scLvBadge(x.level)} ${esc(scDept(x.dept))}${x.workName ? ' · ' + esc(x.workName) : ''}${A && x.note ? `<small class="muted"> — ${esc(x.note)}</small>` : ''}</div>`).join('')}</div></div>${A ? addBtn('') : ''}</div>
+  ${blocks}
+  <div class="card"><div class="card-h"><h3><span class="msr">history_edu</span>หลักสูตรที่ผ่านการอบรมแล้ว</h3><span class="muted small">${tr.length} รายการ${tr.some(t => Number(t.hours)) ? ' · รวม ' + Math.round(tr.reduce((n, t) => n + (Number(t.hours) || 0), 0) * 100) / 100 + ' ชั่วโมง' : ''}</span></div>
+  ${tr.length ? `<div class="table-wrap"><table class="tbl sc-tr"><thead><tr><th>หลักสูตร</th><th>วันที่อบรม</th><th>ผู้จัด</th><th>ชั่วโมง</th><th>เกียรติบัตร</th>${A ? '<th></th>' : ''}</tr></thead><tbody>${tr.map(t => `<tr data-tid="${esc(t.id)}"><td><b>${esc(t.title)}</b>${own(t) ? '' : ' <span class="badge b-gray">หลักสูตรอื่น</span>'}${t.note ? `<small class="muted sc-detail">${esc(t.note)}</small>` : ''}</td>
+    <td style="white-space:nowrap">${esc(scWhen(t))}</td><td>${esc(t.organizer || '-')}</td><td>${esc(t.hours || '-')}</td><td>${isUrl(t.url) ? `<a class="link" href="${esc(t.url)}" target="_blank" rel="noopener">เปิดดู</a>` : '-'}</td>
+    ${A ? `<td><div class="actions">${scBtn('succTEdit', 'edit', 'แก้ไข', `data-id="${esc(t.id)}"`)}${scBtn('succTDel', 'delete', 'ลบ', `data-id="${esc(t.id)}"`)}</div></td>` : ''}</tr>`).join('')}</tbody></table></div>` : emptyState('history_edu', 'ยังไม่มีประวัติการอบรม', A ? 'กด "บันทึกการอบรม" เพื่อเพิ่มรายการ' : 'ผู้ดูแลระบบจะเป็นผู้บันทึกให้')}</div>`;
+}
+/* ---------- ฟอร์ม ---------- */
+async function scApi(fn, ...a) { S.sc.data = await api(fn, S.token, ...a); if (S.page === 'successor') { const y = window.scrollY; render(); window.scrollTo(0, y); } }
+function scForm(title, icon, body, extra) {
+  openModal(Object.assign({ title, icon, confirmCancel: true, okText: 'บันทึก', body: `<form id="mForm" class="form-grid" onsubmit="return false" autocomplete="off">${body}</form>` }, extra));
+}
+function scPeopleForm(p, pre) {
+  pre = pre || {}; const v = p || { dept: pre.dept || S.sc.dept, level: pre.lv || S.sc.fLv || 'sup' };
+  scForm(p ? 'แก้ไข Successor' : 'เพิ่ม Successor', 'person_add',
+    fieldHtml({ k: 'dept', label: 'ฝ่าย', type: 'select', req: true, col: 2, options: [['', '— เลือกฝ่าย —']].concat(S.sc.data.depts.map(n => [n, n])) }, v.dept || '') +
+    fieldHtml({ k: 'level', label: 'เป็น Successor ระดับ', type: 'select', req: true, options: SC_LVS.map(k => [k, SC_LV[k]]) }, v.level) +
+    fieldHtml({ k: 'workName', label: 'ชื่องาน (ถ้ามี)', ph: 'เช่น งานพัฒนาบุคลากร' }, v.workName || '') +
+    fieldHtml({ k: 'employeeId', label: 'รหัสบุคลากร 7 หลัก', req: true, readonly: !!p, ph: 'ระบบดึงชื่อให้เมื่อพิมพ์ครบ' }, v.employeeId || '') +
+    fieldHtml({ k: 'fullName', label: 'ชื่อ-สกุล', req: true, readonly: !!p }, v.fullName || '') +
+    fieldHtml({ k: 'position', label: 'ตำแหน่งปัจจุบัน', col: 2, readonly: !!p }, v.position || '') + '<p class="small muted col-2" id="scLk" style="margin:0"></p>' +
+    fieldHtml({ k: 'note', label: 'หมายเหตุ (เห็นเฉพาะผู้ดูแล)', type: 'textarea', col: 2 }, v.note || ''), {
+    onOpen: () => {
+      const lv = $('#f_level'), wk = $('#f_workName').closest('.field'), em = $('#f_employeeId');
+      const sync = () => wk.classList.toggle('hidden', lv.value !== 'sup'); lv.addEventListener('change', sync); sync();
+      em.maxLength = 7; em.inputMode = 'numeric';
+      if (!p) em.addEventListener('input', async () => {
+        em.value = em.value.replace(/[^0-9]/g, ''); const val = em.value, nm = $('#f_fullName'), ps = $('#f_position'), lk = $('#scLk');
+        if (nm.readOnly) { nm.value = ps.value = ''; nm.readOnly = ps.readOnly = false; } lk.textContent = '';
+        if (val.length !== 7) return;
+        lk.textContent = 'กำลังค้นหา...';
+        try {
+          const r = await api('succLookup', S.token, val); if (!document.contains(em) || em.value !== val) return;
+          if (r.found) { nm.value = r.fullName; ps.value = r.position; nm.readOnly = ps.readOnly = true; lk.textContent = 'พบในทะเบียน HRD Center' + (r.department ? ' · ' + r.department : '') + (r.active ? '' : ' · บัญชีถูกปิดใช้งาน'); }
+          else lk.textContent = 'ไม่พบในทะเบียน (ยังไม่เคยเข้าระบบ HRD Center) — พิมพ์ชื่อ-สกุลและตำแหน่งเองได้';
+        } catch (e) { if (document.contains(lk)) lk.textContent = e.message; }
+      });
+    },
+    validate: () => { if (!/^[0-9]{7}$/.test($('#f_employeeId').value)) { toast('รหัสบุคลากรต้องเป็นตัวเลข 7 หลัก', 'err'); return false; } },
+    onOk: async () => { const f = collect($('#mForm')); await scApi('succSave', Object.assign(f, { id: p ? p.id : '' })); toast(p ? 'บันทึกการแก้ไขแล้ว' : 'เพิ่ม ' + f.fullName + ' แล้ว'); }
+  });
+}
+function scCourseForm(c) {
+  const lv = c ? c.level : S.sc.lv; c = c || {};
+  scForm((c.id ? 'แก้ไข' : 'เพิ่ม') + 'หลักสูตร Successor ' + SC_LV[lv], 'menu_book',
+    fieldHtml({ k: 'title', label: 'ชื่อหลักสูตร', req: true, col: 2 }, c.title || '') + fieldHtml({ k: 'detail', label: 'รายละเอียด', type: 'textarea', col: 2 }, c.detail || '') +
+    fieldHtml({ k: 'organizer', label: 'ผู้จัด' }, c.organizer || '') + fieldHtml({ k: 'hours', label: 'จำนวนชั่วโมง', ph: 'เช่น 6' }, c.hours || '') +
+    fieldHtml({ k: 'url', label: 'ลิงก์หลักสูตร', col: 2, ph: 'https://' }, c.url || '') +
+    fieldHtml({ k: 'required', label: 'หลักสูตรบังคับ', type: 'check', hint: 'นับในความคืบหน้า' }, c.id ? c.required : 'Y') +
+    fieldHtml({ k: 'show', label: 'แสดงหลักสูตรนี้', type: 'check', hint: 'ไม่ติ๊ก = ซ่อนและไม่นับ' }, c.id && c.status !== 'active' ? '' : 'Y'), {
+    onOk: async () => { const f = collect($('#mForm')); await scApi('succCourseSave', { id: c.id || '', level: lv, title: f.title, detail: f.detail, organizer: f.organizer, hours: f.hours, url: f.url, required: f.required === 'Y' ? 'Y' : 'N', status: f.show === 'Y' ? 'active' : 'hidden' }); toast('บันทึกหลักสูตรแล้ว'); }
+  });
+}
+function scTrainForm(t, cid) {
+  const emp = S.sc.emp, d = S.sc.data, lvs = SC_LVS.filter(k => d.people.some(p => scSame(p.employeeId, emp) && p.level === k));
+  const cs = d.courses.filter(c => (lvs.indexOf(c.level) > -1 && c.status === 'active') || (t && t.courseId === c.id)), find = id => cs.find(c => c.id === id);
+  cid = t ? (find(t.courseId) ? t.courseId : '') : cid || '';
+  const c0 = find(cid) || {}, v = t || { organizer: c0.organizer, hours: c0.hours };
+  scForm(t ? 'แก้ไขรายการอบรม' : 'บันทึกหลักสูตรที่ผ่านการอบรม', 'history_edu',
+    fieldHtml({ k: 'courseId', label: 'หลักสูตร', type: 'select', col: 2, options: cs.map(c => [c.id, '[' + SC_LV[c.level] + '] ' + c.title]).concat([['', 'หลักสูตรอื่น (พิมพ์ชื่อเอง)']]) }, cid) +
+    fieldHtml({ k: 'title', label: 'ชื่อหลักสูตรอื่น', col: 2 }, cid ? '' : v.title || '') +
+    fieldHtml({ k: 'startDate', label: 'วันที่อบรม', type: 'date', req: true }, v.startDate || '') + fieldHtml({ k: 'endDate', label: 'ถึงวันที่', type: 'date', hint: 'เว้นว่าง = วันเดียว' }, v.endDate || '') +
+    fieldHtml({ k: 'organizer', label: 'ผู้จัด' }, v.organizer || '') + fieldHtml({ k: 'hours', label: 'จำนวนชั่วโมง', ph: 'เช่น 6' }, v.hours || '') +
+    fieldHtml({ k: 'url', label: 'ลิงก์เกียรติบัตร', col: 2, ph: 'https://' }, v.url || '') + fieldHtml({ k: 'note', label: 'หมายเหตุ (เจ้าตัวเห็นด้วย)', type: 'textarea', col: 2 }, v.note || ''), {
+    onOpen: () => {
+      const s = $('#f_courseId'), box = $('#f_title').closest('.field'); let prev = c0;
+      const sync = () => box.classList.toggle('hidden', !!s.value); sync();
+      s.addEventListener('change', () => { const c = find(s.value) || {}; ['organizer', 'hours'].forEach(k => { const i = $('#f_' + k); if (!i.value || i.value === (prev[k] || '')) i.value = c[k] || ''; }); prev = c; sync(); });
+    },
+    validate: () => {
+      const f = collect($('#mForm'));
+      if (!f.courseId && !f.title.trim()) { toast('กรุณาพิมพ์ชื่อหลักสูตร', 'err'); return false; }
+      if (f.endDate && f.endDate < f.startDate) { toast('วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มอบรม', 'err'); return false; }
+    },
+    onOk: async () => { await scApi('succTrainSave', Object.assign(collect($('#mForm')), { id: t ? t.id : '', employeeId: emp })); toast('บันทึกการอบรมแล้ว'); }
+  });
+}
+/* ---------- Excel ---------- */
+function scXlsx() {
+  const d = S.sc.data, stamp = 'ข้อมูล ณ ' + new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' }), org = APP_INFO.DEPT + ' ' + APP_INFO.ORG;
+  const sheet = (name, title, head, rows, widths) => { const all = [[title], [org + ' · ' + stamp], [], head].concat(rows), st = { 0: 1, 3: 2 }; for (let i = 4; i < all.length; i++) st[i] = 3; return { name, rows: all, styles: st, widths, freeze: 4 }; };
+  const no = p => p.total ? p.n + '/' + p.total : '-';
+  const who = emp => d.people.find(p => scSame(p.employeeId, emp));
+  const order = d.people.slice().sort((a, b) => d.depts.indexOf(a.dept) - d.depts.indexOf(b.dept) || SC_LVS.indexOf(a.level) - SC_LVS.indexOf(b.level) || a.fullName.localeCompare(b.fullName, 'th'));
+  const trains = d.trains.filter(t => who(t.employeeId));
+  saveBlobAs(xlsxBlob([
+    sheet('สรุปทุกฝ่าย', 'สรุป Successor ทุกฝ่าย', ['ลำดับ', 'ฝ่าย', 'หัวหน้าฝ่าย (คน)', 'หัวหน้างาน (คน)', 'อบรมเฉลี่ย (%)'], scSumRows().map((r, i) => [i + 1, r.dept, r.head, r.sup, r.avg == null ? '-' : r.avg]), [8, 44, 18, 18, 16]),
+    sheet('รายชื่อ', 'รายชื่อ Successor', ['ลำดับ', 'ฝ่าย', 'ระดับ', 'ชื่องาน', 'รหัสบุคลากร', 'ชื่อ-สกุล', 'ตำแหน่ง', 'หลักสูตรบังคับที่ผ่าน', 'หมายเหตุ'], order.map((p, i) => [i + 1, p.dept, SC_LV[p.level], p.workName, p.employeeId, p.fullName, p.position, no(scProg(p.level, p.employeeId)), p.note]), [8, 36, 14, 26, 14, 28, 30, 20, 30]),
+    sheet('ประวัติการอบรม', 'หลักสูตรที่ผ่านการอบรมแล้ว', ['ลำดับ', 'รหัสบุคลากร', 'ชื่อ-สกุล', 'หลักสูตร', 'วันที่อบรม', 'ผู้จัด', 'ชั่วโมง', 'ลิงก์เกียรติบัตร', 'หมายเหตุ'], trains.map((t, i) => [i + 1, t.employeeId, who(t.employeeId).fullName, t.title, scWhen(t), t.organizer, Number(t.hours) || '', t.url, t.note]), [8, 14, 28, 44, 24, 28, 10, 36, 30]),
+    sheet('หลักสูตร', 'หลักสูตรสำหรับ Successor', ['ลำดับ', 'ระดับ', 'หลักสูตร', 'ผู้จัด', 'ชั่วโมง', 'บังคับ', 'สถานะ'], d.courses.map((c, i) => [i + 1, SC_LV[c.level], c.title, c.organizer, Number(c.hours) || '', c.required === 'Y' ? 'บังคับ' : 'ไม่บังคับ', c.status === 'active' ? 'แสดง' : 'ซ่อน']), [8, 14, 48, 28, 10, 12, 10])
+  ]), 'Successor_' + todayStr() + '.xlsx');
+  toast('ดาวน์โหลด Excel แล้ว');
+}
+async function succAction(a, x) {
+  const d = S.sc.data; if (!d) return;
+  const P = d.people.find(p => p.id === x.id), C = d.courses.find(c => c.id === x.id), T = d.trains.find(t => t.id === x.id);
+  const run = async (msg, ...args) => { loader(true); try { await scApi(...args); if (msg) toast(msg); } catch (e) { toast(e.message, 'err'); } finally { loader(false); } };
+  switch (a) {
+    case 'succAdd': return scPeopleForm(null, x);
+    case 'succEdit': return P && scPeopleForm(P);
+    case 'succDel': if (P && await confirmBox('ลบ ' + P.fullName + ' ออกจากรายชื่อ?', SC_LV[P.level] + ' ' + scDept(P.dept) + ' · ประวัติการอบรมยังเก็บไว้', 'ลบออกจากรายชื่อ')) return run('ลบออกจากรายชื่อแล้ว', 'succDelete', P.id); return;
+    case 'succOpen': S.sc.emp = x.emp; render(); return window.scrollTo(0, 0);
+    case 'succBack': S.sc.emp = ''; return render();
+    case 'succDept': Object.assign(S.sc, { tab: 'people', dept: x.dept, fLv: '', q: '' }); render(); return window.scrollTo(0, 0);
+    case 'succCAdd': return scCourseForm(null);
+    case 'succCEdit': return C && scCourseForm(C);
+    case 'succCUp': return run('', 'succCourseMove', x.id, -1);
+    case 'succCDown': return run('', 'succCourseMove', x.id, 1);
+    case 'succCDel': if (C && await confirmBox('ลบหลักสูตร "' + C.title + '"?', 'ประวัติผู้ที่ผ่านการอบรมแล้วยังเก็บไว้')) return run('ลบหลักสูตรแล้ว', 'succCourseDelete', C.id); return;
+    case 'succTAdd': return scTrainForm(null, x.cid);
+    case 'succTEdit': return T && scTrainForm(T);
+    case 'succTDel': if (T && await confirmBox('ลบรายการอบรมนี้?', T.title + ' · ' + scWhen(T))) return run('ลบรายการอบรมแล้ว', 'succTrainDelete', T.id); return;
+    case 'succXlsx': return scXlsx();
+  }
+}
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.name === 'scTab') { S.sc.tab = t.value; render(); }
+  else if (t.name === 'scLv') { S.sc.lv = t.value; render(); }
+  else if (t.id === 'scDept') { S.sc.dept = t.value; render(); }
+  else if (t.id === 'scFLv') { S.sc.fLv = t.value; render(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'scQ') return;
+  S.sc.q = e.target.value; clearTimeout(S.sc.qt);
+  S.sc.qt = setTimeout(() => { if (S.page !== 'successor' || !$('#scQ')) return; render(); const i = $('#scQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250);
+});
+
 const PIP_ST = { draft: ['กำหนดเป้าหมาย', 'b-gray', 'edit_note'], signing: ['รอลงนาม', 'b-amber', 'draw'], review: ['รอ ผบ.ที่สูงขึ้นไปลงนาม', 'b-amber', 'forward_to_inbox'], active: ['ลงนามครบ · รอรอบประเมิน', 'b-blue', 'lock_clock'], evalOpen: ['เปิดประเมินผล', 'b-purple', 'grading'], evalReview: ['รอ ผบ.ที่สูงขึ้นไปอนุมัติผล', 'b-amber', 'approval'], evaluated: ['อนุมัติผลแล้ว', 'b-green', 'task_alt'] };
 function pipCanPrint(r) { return !r || (r.status !== 'evalOpen' && r.status !== 'evalReview'); }
 const PIP_EVAL_T = 'ผลลัพธ์การปฏิบัติงานและประเมินผล';
@@ -8636,14 +8886,14 @@ function renderNav() {
   applyNavOrder();
   $$('#nav a[data-page]').forEach(a => a.classList.toggle('active', a.dataset.page === S.page));
 }
-const NAV_MAIN = ['dashboard', 'systems', 'documents', 'announcements', 'forms', 'checkin', 'pip', 'printforms', 'trreport', 'booking'];
-const NAV_LABEL = { dashboard: 'หน้าแรก', systems: 'ระบบย่อย', documents: 'คลังข้อมูล', announcements: 'ประกาศ / ข่าวสาร', forms: 'ขออนุมัติไปอบรม/ประชุม', checkin: 'QR Code ของฉัน', pip: 'แผนพัฒนาการปฏิบัติงาน (PIP)', printforms: 'พิมพ์แบบฟอร์ม', trreport: 'รายงานผลการพัฒนา', booking: 'จองกิจกรรม/โครงการ' };
+const NAV_MAIN = ['dashboard', 'systems', 'documents', 'announcements', 'forms', 'checkin', 'pip', 'printforms', 'trreport', 'booking', 'successor'];
+const NAV_LABEL = { dashboard: 'หน้าแรก', systems: 'ระบบย่อย', documents: 'คลังข้อมูล', announcements: 'ประกาศ / ข่าวสาร', forms: 'ขออนุมัติไปอบรม/ประชุม', checkin: 'QR Code ของฉัน', pip: 'แผนพัฒนาการปฏิบัติงาน (PIP)', printforms: 'พิมพ์แบบฟอร์ม', trreport: 'รายงานผลการพัฒนา', booking: 'จองกิจกรรม/โครงการ', successor: 'Successor' };
 /* ---------- เมนูหลักที่ระบบสร้างขึ้น: ผู้ดูแลตั้งชื่อ / การเข้าถึงเองได้ (build 2569-11-18.2) ---------- */
 const NAV_DEF = Object.assign({}, NAV_LABEL);   // ชื่อเดิมของระบบ
 const PAGE_TITLE0 = {}; Object.keys(PAGES).forEach(k => { PAGE_TITLE0[k] = PAGES[k].title; });
-const NAV_ICON = { dashboard: 'space_dashboard', systems: 'apps', documents: 'folder_open', announcements: 'campaign', forms: 'assignment', checkin: 'qr_code_2', pip: 'trending_up', printforms: 'print', trreport: 'assignment_turned_in', booking: 'event_seat' };
+const NAV_ICON = { dashboard: 'space_dashboard', systems: 'apps', documents: 'folder_open', announcements: 'campaign', forms: 'assignment', checkin: 'qr_code_2', pip: 'trending_up', printforms: 'print', trreport: 'assignment_turned_in', booking: 'event_seat', successor: 'supervisor_account' };
 const NAV_DESC = { dashboard: 'หน้าสรุปหลังเข้าสู่ระบบ', systems: 'การ์ดลิงก์เข้าระบบงาน', documents: 'เอกสาร/ไฟล์ตามหมวดหมู่', announcements: 'ข่าวสารถึงบุคลากร',
-  forms: 'แบบฟอร์ม FM-HRD-008', checkin: 'QR สำหรับลงทะเบียนกิจกรรม (ผู้ใช้งาน)', pip: 'แผนพัฒนาการปฏิบัติงาน · ลงนามอิเล็กทรอนิกส์', printforms: 'ใบรับรองการจ่ายเงิน · ใบรับรองค่าพาหนะ · รายงานการเดินทาง' , trreport: 'รายงานผลการเข้าร่วมดูงาน/อบรม/ประชุม · ลงนามตามสายงาน', booking: 'จองกิจกรรม/โครงการ · รุ่น · ผู้สำรอง' };
+  forms: 'แบบฟอร์ม FM-HRD-008', checkin: 'QR สำหรับลงทะเบียนกิจกรรม (ผู้ใช้งาน)', pip: 'แผนพัฒนาการปฏิบัติงาน · ลงนามอิเล็กทรอนิกส์', printforms: 'ใบรับรองการจ่ายเงิน · ใบรับรองค่าพาหนะ · รายงานการเดินทาง' , trreport: 'รายงานผลการเข้าร่วมดูงาน/อบรม/ประชุม · ลงนามตามสายงาน', booking: 'จองกิจกรรม/โครงการ · รุ่น · ผู้สำรอง', successor: 'ผู้สืบทอดตำแหน่งหัวหน้างาน/หัวหน้าฝ่าย (ผู้ดูแล และเจ้าตัวเท่านั้น)' };
 function navCfgOf(k) { return (S.navCfg || {})[k] || {}; }
 function navName(k) { return navCfgOf(k).label || NAV_DEF[k] || k; }
 function applyNavLabels() {
@@ -8663,7 +8913,7 @@ function navAccessTag(k) {
   const c = navCfgOf(k);
   if (c.audience === 'admin') return '<span class="tag lock-tag"><span class="msr">lock</span>เฉพาะผู้ดูแลระบบ</span>';
   if (c.audience === 'list') return `<span class="tag lock-tag"><span class="msr">group</span>เฉพาะ ${String(c.allowIds || '').split(',').filter(Boolean).length} คน</span>`;
-  return '<span class="tag">บุคลากรทุกคน</span>';
+  return k === 'successor' ? '<span class="tag lock-tag"><span class="msr">lock</span>ผู้ดูแล และผู้ที่เป็น Successor</span>' : '<span class="tag">บุคลากรทุกคน</span>';
 }
 function builtinMenusHtml() {
   const mods = S.settings.modules || {};
@@ -8686,6 +8936,7 @@ function openNavEdit(k) {
       ${dash ? '<p class="small muted col-2" style="margin:0">หน้าแรกเปิดให้บุคลากรทุกคนเสมอ (เปลี่ยนชื่อได้อย่างเดียว)</p>'
         : fieldHtml(AUDIENCE_LIST_FIELD, c.audience || 'all') + fieldHtml(ALLOW_FIELD, String(c.allowIds || '').split(',').filter(Boolean).join(', ')) +
           fieldHtml({ k: 'show', label: 'แสดงเมนูนี้', type: 'check', col: 2, hint: 'ไม่ติ๊ก = ซ่อนจากผู้ใช้งานทุกคน (ผู้ดูแลยังเห็น)' }, on ? 'Y' : '')}
+      ${k === 'successor' ? '<div class="notice col-2" style="margin:0"><span class="msr">info</span><div>เลือก "บุคลากรทุกคน" ก็ยังเห็นได้เฉพาะ<b>ผู้ดูแลและผู้ที่มีชื่อเป็น Successor</b></div></div>' : ''}
       ${k === 'pip' ? '<div class="notice col-2" style="margin:0"><span class="msr">info</span><div>ถ้าจำกัดผู้เข้าถึง ผู้ที่ไม่อยู่ในรายชื่อจะ<b>เปิดแผน PIP / ลงนาม / ประเมินผล ไม่ได้</b> แม้เป็นผู้เข้ารับการพัฒนาหรือผู้บังคับบัญชาในแผน</div></div>' : ''}
     </form>`,
     onOpen: () => { if ($('#allowBox')) setupAllow(); },
@@ -9720,6 +9971,7 @@ function bindEvents() {
     if (d.action && d.action.indexOf('tr') === 0) return trAction(d.action, d, el);
     if (d.action && d.action.indexOf('bk') === 0) return bkAction(d.action, d);
     if (d.action && d.action.indexOf('el') === 0) return elAction(d.action, d);
+    if (d.action && d.action.indexOf('succ') === 0) return succAction(d.action, d);
     switch (d.action) {
       case 'pvStart': closeDropdown(); return pvStart();
       case 'pvExit': closeDropdown(); return pvExit(false);
