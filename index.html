@@ -896,7 +896,7 @@ tr.tr-todo td{background:#fffbeb}.tr-todo-t{color:#b45309;font-weight:600}
 .sc-cert a{display:block;white-space:nowrap}.sc-prog{max-width:240px;margin-top:4px}.sc-work{color:var(--text-2)}.sc-detail{display:block;white-space:pre-line}.sc-ck{color:#b6c1d1;font-size:24px}.sc-ck.on{color:var(--green)}.sc-st{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
 .sc-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:20px;margin-bottom:16px}.sc-head h2{font-size:20px}.sc-pos{display:grid;gap:6px;margin-top:10px;font-size:14.5px}.sc-pos small{display:inline}
 .ex-seg{flex-wrap:wrap}.ex-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:16px}.ex-stat .badge{align-self:flex-start}.ex-stat b{display:block;margin-top:6px}.ex-warn{display:block;color:var(--amber)}
-.ex-note{display:flex;gap:4px;align-items:flex-start;margin-top:4px}.ex-note .msr{font-size:16px;line-height:1.3}.ex-tr td,.ex-sum td,.ex-ptbl td{vertical-align:top}.ex-tr td:nth-child(2){min-width:180px}.ex-ptbl td:nth-child(2),.ex-sum td:nth-child(2){min-width:160px}.ex-sum td:nth-child(4),.ex-sum td:nth-child(7),.ex-ptbl td:nth-child(5){min-width:150px}.ex-tr td:nth-child(4){min-width:90px}.ex-tr td:nth-child(3){white-space:normal!important;min-width:110px}.ex-tr th,.ex-sum th{white-space:nowrap}.ex-tr td,.ex-sum td{padding-left:10px;padding-right:10px}.ex-sum td:nth-child(3) .badge{margin:0 0 4px}
+.ex-note{display:flex;gap:4px;align-items:flex-start;margin-top:4px}.ex-note .msr{font-size:16px;line-height:1.3}.ex-tr td,.ex-sum td,.ex-ptbl td{vertical-align:top}.ex-fy{border-top:1px solid var(--line)}.ex-fy-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;padding:12px 20px 4px}.ex-fy-h b{font-size:15.5px}.ex-mtbl td,.ex-mtbl th{padding:6px 10px;font-size:13.5px}.ex-mtbl .ex-skip td{color:var(--text-2);opacity:.75}.ex-many .table-wrap{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px}.ex-tr{table-layout:fixed;width:100%;min-width:900px}.ex-tr th:nth-child(1){width:48px}.ex-tr th:nth-child(3){width:118px}.ex-tr th:nth-child(4){width:104px}.ex-tr th:nth-child(5){width:88px}.ex-tr th:nth-child(6){width:116px}.ex-tr th:nth-child(7){width:124px}.ex-tr th:nth-child(8){width:92px}.ex-tr th:nth-child(9){width:84px}.ex-tr td{overflow-wrap:break-word}.ex-tr .badge{white-space:normal;line-height:1.35}.ex-ptbl td:nth-child(2),.ex-sum td:nth-child(2){min-width:160px}.ex-sum td:nth-child(4),.ex-sum td:nth-child(7),.ex-ptbl td:nth-child(5){min-width:150px}.ex-tr th,.ex-sum th{white-space:nowrap}.ex-tr td,.ex-sum td{padding-left:10px;padding-right:10px}.ex-sum td:nth-child(3) .badge{margin:0 0 4px}
 .sc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}.sc-stat{padding:16px 20px}.sc-stat small{display:block}.sc-stat b{font-size:26px;font-weight:600}
 @media (max-width:760px){.sc-bar .search{flex:1 0 100%}.sc-cols,.sc-stats{grid-template-columns:1fr}.sc-col+.sc-col{border-left:0;border-top:1px solid var(--line)}.sc-sel{width:100%;max-width:none}.sc-row{flex-wrap:wrap}.sc-row .sc-who{flex-basis:calc(100% - 140px)}.sc-st{align-items:flex-start}}
 /* build 2569-12-02.1 — หลักสูตรออนไลน์ */
@@ -1273,8 +1273,8 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.23.0',
-  BUILD: '2569-12-10.1'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.24.0',
+  BUILD: '2569-12-10.2'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
@@ -7040,23 +7040,25 @@ document.addEventListener('input', e => {
   S.sc.qt = setTimeout(() => { if (S.page !== 'successor' || !$('#scQ')) return; render(); const i = $('#scQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250);
 });
 
-/* ===================== ประวัติการพัฒนาผู้บริหาร (build 2569-12-10.1) =====================
+/* ===================== ประวัติการพัฒนาผู้บริหาร (build 2569-12-10.1 · ปรับ 10.2: เพิ่มหลายคน · สถานะ · แยกปีงบประมาณ · ไม่เก็บชั่วโมง · วันที่ไม่บังคับ) =====================
  * ผู้ดูแล: แท็บ ผู้บริหาร · หัวหน้าฝ่าย · ผู้บริหารทางการพยาบาล · หัวหน้างาน (รายชื่อ + หลักสูตรการฝึกอบรมรายคน) · สรุปรวม + Excel
  * ผู้ที่มีชื่อ: เห็นเฉพาะประวัติของตนเอง (อ่านอย่างเดียว) · แยกจาก Successor */
 const EX_GRP = { exec: 'ผู้บริหาร', head: 'หัวหน้าฝ่าย', nurse: 'ผู้บริหารทางการพยาบาล', sup: 'หัวหน้างาน' };
 const EX_GRPS = ['exec', 'head', 'nurse', 'sup'];
 const EX_WORK = ['nurse', 'sup'], EX_NODEPT = ['exec'];
 const EX_CLS = { exec: 'b-red', head: 'b-purple', nurse: 'b-green', sup: 'b-blue' };
+const EX_ST = { done: ['สำเร็จการฝึกอบรม', 'b-green'], ongoing: ['อยู่ระหว่างการฝึกอบรม', 'b-amber'] };
+const exSt = t => `<span class="badge ${EX_ST[t.status === 'ongoing' ? 'ongoing' : 'done'][1]}">${EX_ST[t.status === 'ongoing' ? 'ongoing' : 'done'][0]}</span>`;
+const exStN = tr => { const g = tr.filter(t => t.status === 'ongoing').length; return { done: tr.length - g, ongoing: g }; };
 const EX_ICON = { exec: 'workspace_premium', head: 'apartment', nurse: 'medical_services', sup: 'badge' };
 S.ex = { tab: 'exec', dept: '', q: '', emp: '', data: null, sGrp: '', sDept: '', sFy: '', sQ: '' };
 S.execSum = { mine: 0 };
 async function loadExec() { S.ex.emp = ''; S.ex.data = null; S.ex.data = await api('execList', S.token); }
 const exDept = d => d ? scDept(d) : 'ระดับโรงพยาบาล';
 const exTrains = emp => S.ex.data.trains.filter(t => scSame(t.employeeId, emp));
-const exWhen = t => thDateShort(t.startDate) + (t.endDate && t.endDate !== t.startDate ? ' – ' + thDateShort(t.endDate) : '');
+const exWhen = t => !t.startDate ? 'ไม่ระบุวันที่' : thDateShort(t.startDate) + (t.endDate && t.endDate !== t.startDate ? ' – ' + thDateShort(t.endDate) : '');
 /** ปีงบประมาณ (พ.ศ.) ต.ค.–ก.ย. */
 const exFy = iso => { const m = /^(\d{4})-(\d{2})/.exec(iso || ''); return m ? Number(m[1]) + (Number(m[2]) >= 10 ? 1 : 0) + 543 : 0; };
-const exHrs = tr => Math.round(tr.reduce((n, t) => n + (Number(t.hours) || 0), 0) * 100) / 100;
 const exBadge = g => `<span class="badge ${EX_CLS[g]}">${EX_GRP[g]}</span>`;
 const exCert = t => !!(t.fileName || isUrl(t.url));
 const exWhere = p => [exDept(p.dept), p.workName].filter(Boolean).join(' · ');
@@ -7081,12 +7083,12 @@ function exGroupHtml(g) {
   return `<div class="toolbar sc-bar">
     <select class="input sc-sel" id="exDept" aria-label="เลือกฝ่าย"><option value="">ทุกฝ่าย</option>${used.map(n => `<option value="${esc(n)}"${s.dept === n ? ' selected' : ''}>${esc(n)} (${all.filter(p => p.dept === n).length})</option>`).join('')}</select>
     <div class="search"><span class="msr">search</span><input id="exQ" placeholder="ค้นหาชื่อ รหัสบุคลากร ตำแหน่ง..." value="${esc(s.q)}"></div>
-    <div class="grow"></div><button class="btn btn-primary" data-action="exeAdd"><span class="msr">person_add</span>เพิ่มรายชื่อ${EX_GRP[g]}</button></div>
+    <div class="grow"></div><button class="btn btn-light" data-action="exeAddMany"><span class="msr">group_add</span>เพิ่มหลายคน</button><button class="btn btn-primary" data-action="exeAdd"><span class="msr">person_add</span>เพิ่มรายชื่อ${EX_GRP[g]}</button></div>
   <div class="card"><div class="card-h"><h3><span class="msr">${EX_ICON[g]}</span>${EX_GRP[g]}</h3><span class="muted small">${list.length} คน</span></div>
   ${list.length ? `<div class="table-wrap"><table class="tbl ex-ptbl"><thead><tr><th>ลำดับ</th><th>ชื่อ-สกุล</th><th>ฝ่าย / งาน</th><th>หลักสูตร</th><th>หลักสูตรล่าสุด</th><th></th></tr></thead><tbody>${list.map((p, i) => {
     const tr = exTrains(p.employeeId), last = tr[0];
     return `<tr data-pid="${esc(p.id)}"><td>${i + 1}</td><td><a class="link" data-action="exeOpen" data-emp="${esc(p.employeeId)}"><b>${esc(p.fullName)}</b></a><small class="muted sc-detail">${esc(p.employeeId)}${p.position ? ' · ' + esc(p.position) : ''}</small></td>
-      <td>${esc(exWhere(p))}</td><td style="white-space:nowrap">${tr.length ? tr.length + ' หลักสูตร' + (exHrs(tr) ? `<small class="muted sc-detail">${exHrs(tr)} ชั่วโมง</small>` : '') : '<span class="badge b-gray">ยังไม่มี</span>'}</td>
+      <td>${esc(exWhere(p))}</td><td style="white-space:nowrap">${tr.length ? tr.length + ' หลักสูตร' + (exStN(tr).ongoing ? `<small class="muted sc-detail">ระหว่างอบรม ${exStN(tr).ongoing}</small>` : '') : '<span class="badge b-gray">ยังไม่มี</span>'}</td>
       <td>${last ? esc(last.title) + `<small class="muted sc-detail">${esc(exWhen(last))}</small>` : '-'}</td>
       <td><div class="actions">${scBtn('exeOpen', 'history_edu', 'ดู/บันทึกหลักสูตร', `data-emp="${esc(p.employeeId)}"`)}${scBtn('exeEdit', 'edit', 'แก้ไข', `data-id="${esc(p.id)}"`)}${scBtn('exeDel', 'delete', 'ลบออกจากรายชื่อ', `data-id="${esc(p.id)}"`)}</div></td></tr>`; }).join('')}</tbody></table></div>`
     : s.q || s.dept ? emptyState('person_search', 'ไม่พบรายชื่อ', 'ลองเปลี่ยนคำค้นหาหรือตัวกรอง') : emptyState(EX_ICON[g], 'ยังไม่มีรายชื่อ' + EX_GRP[g], 'กด "เพิ่มรายชื่อ' + EX_GRP[g] + '" เพื่อเริ่มต้น')}</div>`;
@@ -7094,18 +7096,22 @@ function exGroupHtml(g) {
 /* ---------- รายคน ---------- */
 function exPersonHtml(emp) {
   const d = S.ex.data, A = d.admin, pos = EX_GRPS.map(g => d.people.find(p => p.grp === g && scSame(p.employeeId, emp))).filter(Boolean), p = pos[0], tr = exTrains(emp);
-  const hrs = exHrs(tr);
+  const n = exStN(tr), fys = Array.from(new Set(tr.map(t => exFy(t.startDate)))).sort((a, b) => (b || -1) - (a || -1));   // ปีล่าสุดก่อน · ไม่ระบุวันที่ไว้ท้าย
+  const head = `<tr><th>ลำดับ</th><th>หลักสูตร</th><th>วันที่</th><th>สถานที่</th><th>เลขที่คำสั่ง</th><th>เลขที่สัญญา</th><th>สถานะ</th><th>เกียรติบัตร</th>${A ? '<th></th>' : ''}</tr>`;
+  const row = (t, i) => `<tr data-tid="${esc(t.id)}">
+    <td>${i + 1}</td><td><b>${esc(t.title)}</b>${t.note ? `<small class="muted sc-detail ex-note"><span class="msr">sticky_note_2</span>${esc(t.note)}</small>` : ''}</td>
+    <td>${esc(exWhen(t))}</td><td>${esc(t.place || '-')}</td><td>${esc(t.orderNo || '-')}</td><td>${esc(t.contractNo || '-')}</td><td>${exSt(t)}</td>
+    <td class="sc-cert">${t.fileName ? `<a class="link" data-action="exeFile" data-id="${esc(t.id)}" title="${esc(t.fileName)}">เปิดไฟล์ ${fileKind(t.fileName) === 'image' ? 'รูปภาพ' : 'PDF'}</a>` : ''}${isUrl(t.url) ? `<a class="link" href="${esc(t.url)}" target="_blank" rel="noopener">เปิดลิงก์</a>` : ''}${exCert(t) ? '' : '-'}</td>
+    ${A ? `<td><div class="actions">${scBtn('exeTEdit', 'edit', 'แก้ไข', `data-id="${esc(t.id)}"`)}${scBtn('exeTDel', 'delete', 'ลบ', `data-id="${esc(t.id)}"`)}</div></td>` : ''}</tr>`;
+  const block = y => { const ts = tr.filter(t => exFy(t.startDate) === y), m = exStN(ts); return `<div class="ex-fy" data-fy="${y || 'none'}"><div class="ex-fy-h"><b>${y ? 'ปีงบประมาณ ' + y : 'ไม่ระบุวันที่'}</b>
+    <small class="muted">${ts.length} หลักสูตร · สำเร็จ ${m.done}${m.ongoing ? ' · อยู่ระหว่างการฝึกอบรม ' + m.ongoing : ''}</small></div>
+    <div class="table-wrap"><table class="tbl ex-tr"><thead>${head}</thead><tbody>${ts.map(row).join('')}</tbody></table></div></div>`; };
   return `${A ? '<button class="btn btn-light" data-action="exeBack" style="margin-bottom:14px"><span class="msr">arrow_back</span>กลับไปรายชื่อ</button>' : ''}
   <div class="card sc-head"><div class="sc-who"><h2>${esc(p.fullName)}</h2><small class="muted">รหัสบุคลากร ${esc(p.employeeId)}${p.position ? ' · ' + esc(p.position) : ''}</small>
     <div class="sc-pos">${pos.map(x => `<div>${exBadge(x.grp)} ${esc(exWhere(x))}${A && x.note ? `<small class="muted"> — ${esc(x.note)}</small>` : ''}</div>`).join('')}</div></div>
     ${A ? '<button class="btn btn-primary" data-action="exeTAdd"><span class="msr">add</span>เพิ่มหลักสูตรการฝึกอบรม</button>' : ''}</div>
-  <div class="card"><div class="card-h"><h3><span class="msr">history_edu</span>หลักสูตรการฝึกอบรม</h3><span class="muted small">${tr.length} หลักสูตร${hrs ? ' · รวม ' + hrs + ' ชั่วโมง' : ''}</span></div>
-  ${tr.length ? `<div class="table-wrap"><table class="tbl ex-tr"><thead><tr><th>ลำดับ</th><th>หลักสูตร</th><th>วันที่</th><th>สถานที่</th><th>เลขที่คำสั่ง</th><th>เลขที่สัญญา</th><th>ชั่วโมง</th><th>เกียรติบัตร</th>${A ? '<th></th>' : ''}</tr></thead><tbody>${tr.map((t, i) => `<tr data-tid="${esc(t.id)}">
-    <td>${i + 1}</td><td><b>${esc(t.title)}</b>${t.note ? `<small class="muted sc-detail ex-note"><span class="msr">sticky_note_2</span>${esc(t.note)}</small>` : ''}</td>
-    <td>${esc(exWhen(t))}</td><td>${esc(t.place || '-')}</td><td>${esc(t.orderNo || '-')}</td><td>${esc(t.contractNo || '-')}</td><td>${esc(t.hours || '-')}</td>
-    <td class="sc-cert">${t.fileName ? `<a class="link" data-action="exeFile" data-id="${esc(t.id)}" title="${esc(t.fileName)}">เปิดไฟล์ ${fileKind(t.fileName) === 'image' ? 'รูปภาพ' : 'PDF'}</a>` : ''}${isUrl(t.url) ? `<a class="link" href="${esc(t.url)}" target="_blank" rel="noopener">เปิดลิงก์</a>` : ''}${exCert(t) ? '' : '-'}</td>
-    ${A ? `<td><div class="actions">${scBtn('exeTEdit', 'edit', 'แก้ไข', `data-id="${esc(t.id)}"`)}${scBtn('exeTDel', 'delete', 'ลบ', `data-id="${esc(t.id)}"`)}</div></td>` : ''}</tr>`).join('')}</tbody></table></div>`
-    : emptyState('history_edu', 'ยังไม่มีหลักสูตรการฝึกอบรม', A ? 'กด "เพิ่มหลักสูตรการฝึกอบรม" เพื่อบันทึก' : 'ผู้ดูแลระบบจะเป็นผู้บันทึกให้')}</div>`;
+  <div class="card"><div class="card-h"><h3><span class="msr">history_edu</span>หลักสูตรการฝึกอบรม แยกตามปีงบประมาณ</h3><span class="muted small">${tr.length} หลักสูตร${tr.length ? ' · สำเร็จ ' + n.done + (n.ongoing ? ' · อยู่ระหว่างการฝึกอบรม ' + n.ongoing : '') : ''}</span></div>
+  ${tr.length ? fys.map(block).join('') : emptyState('history_edu', 'ยังไม่มีหลักสูตรการฝึกอบรม', A ? 'กด "เพิ่มหลักสูตรการฝึกอบรม" เพื่อบันทึก' : 'ผู้ดูแลระบบจะเป็นผู้บันทึกให้')}</div>`;
 }
 /* ---------- สรุปรวม ---------- */
 /** รายคนไม่ซ้ำ (คนเดียวหลายกลุ่ม = 1 แถว) ตามตัวกรอง · หลักสูตรกรองตามปีงบประมาณ */
@@ -7117,15 +7123,15 @@ function exSumRows() {
   return Object.values(by).map(r => {
     r.pos.sort((a, b) => EX_GRPS.indexOf(a.grp) - EX_GRPS.indexOf(b.grp));
     r.tr = exTrains(r.emp).filter(t => !s.sFy || exFy(t.startDate) === Number(s.sFy));
-    r.hrs = exHrs(r.tr); r.cert = r.tr.filter(exCert).length; return r;
+    r.st = exStN(r.tr); r.cert = r.tr.filter(exCert).length; return r;
   }).filter(r => match(s.sQ, r.fullName, r.emp, r.position, r.pos.map(p => p.dept + ' ' + p.workName).join(' ')))
     .sort((a, b) => EX_GRPS.indexOf(a.pos[0].grp) - EX_GRPS.indexOf(b.pos[0].grp) || d.depts.indexOf(a.pos[0].dept) - d.depts.indexOf(b.pos[0].dept) || a.fullName.localeCompare(b.fullName, 'th'));
 }
 function exSumHtml() {
   const s = S.ex, d = s.data, rows = exSumRows();
   const fys = Array.from(new Set(d.trains.map(t => exFy(t.startDate)).filter(Boolean))).sort((a, b) => b - a);
-  const card = (g, label, rs) => { const n = rs.reduce((x, r) => x + r.tr.length, 0); return `<div class="card sc-stat ex-stat">${g ? exBadge(g) : `<small>${label}</small>`}<b>${rs.length} คน</b>
-    <small class="muted">${n} หลักสูตร · ${Math.round(rs.reduce((x, r) => x + r.hrs, 0) * 100) / 100} ชั่วโมง</small><small class="${rs.filter(r => !r.tr.length).length ? 'ex-warn' : 'muted'}">ยังไม่มีประวัติ ${rs.filter(r => !r.tr.length).length} คน</small></div>`; };
+  const card = (g, label, rs) => { const n = rs.reduce((x, r) => x + r.tr.length, 0), og = rs.reduce((x, r) => x + r.st.ongoing, 0); return `<div class="card sc-stat ex-stat">${g ? exBadge(g) : `<small>${label}</small>`}<b>${rs.length} คน</b>
+    <small class="muted">${n} หลักสูตร · สำเร็จ ${n - og}${og ? ' · ระหว่างอบรม ' + og : ''}</small><small class="${rs.filter(r => !r.tr.length).length ? 'ex-warn' : 'muted'}">ยังไม่มีประวัติ ${rs.filter(r => !r.tr.length).length} คน</small></div>`; };
   const grps = s.sGrp ? [s.sGrp] : EX_GRPS;
   return `<div class="toolbar sc-bar ex-fbar">
     <select class="input sc-sel sm" id="exSGrp" aria-label="เลือกกลุ่ม"><option value="">ทุกกลุ่ม</option>${EX_GRPS.map(g => `<option value="${g}"${s.sGrp === g ? ' selected' : ''}>${EX_GRP[g]}</option>`).join('')}</select>
@@ -7134,13 +7140,13 @@ function exSumHtml() {
     <div class="search"><span class="msr">search</span><input id="exSQ" placeholder="ค้นหาชื่อ รหัสบุคลากร..." value="${esc(s.sQ)}"></div>
     <div class="grow"></div><button class="btn btn-light" data-action="exeXlsx"><span class="msr">download</span>ดาวน์โหลด Excel</button></div>
   <div class="ex-stats">${grps.map(g => card(g, '', rows.filter(r => r.pos.some(p => p.grp === g)))).join('')}${grps.length > 1 ? card('', 'รวมทุกกลุ่ม (นับไม่ซ้ำคน)', rows) : ''}</div>
-  <div class="card">${rows.length ? `<div class="table-wrap"><table class="tbl ex-sum"><thead><tr><th>ลำดับ</th><th>ชื่อ-สกุล</th><th>กลุ่ม</th><th>ฝ่าย / งาน</th><th>หลักสูตร</th><th>ชั่วโมง</th><th>หลักสูตรล่าสุด</th><th>เกียรติบัตร</th></tr></thead><tbody>${rows.map((r, i) => `<tr>
+  <div class="card">${rows.length ? `<div class="table-wrap"><table class="tbl ex-sum"><thead><tr><th>ลำดับ</th><th>ชื่อ-สกุล</th><th>กลุ่ม</th><th>ฝ่าย / งาน</th><th>หลักสูตร</th><th>สถานะ</th><th>หลักสูตรล่าสุด</th><th>เกียรติบัตร</th></tr></thead><tbody>${rows.map((r, i) => `<tr>
     <td>${i + 1}</td><td><a class="link" data-action="exeOpen" data-emp="${esc(r.emp)}"><b>${esc(r.fullName)}</b></a><small class="muted sc-detail">${esc(r.emp)}${r.position ? ' · ' + esc(r.position) : ''}</small></td>
     <td>${r.pos.map(p => exBadge(p.grp)).join(' ')}</td><td>${r.pos.map(p => exWhere(p)).filter((x, k, a) => a.indexOf(x) === k && !a.some(y => y.indexOf(x + ' · ') === 0)).map(esc).join('<br>')}</td>
-    <td>${r.tr.length || '<span class="badge b-gray">ยังไม่มี</span>'}</td><td>${r.hrs || '-'}</td><td>${r.tr[0] ? esc(r.tr[0].title) + `<small class="muted sc-detail">${esc(exWhen(r.tr[0]))}</small>` : '-'}</td>
+    <td>${r.tr.length || '<span class="badge b-gray">ยังไม่มี</span>'}</td><td>${r.tr.length ? `<small class="sc-detail">สำเร็จ ${r.st.done}</small>${r.st.ongoing ? `<small class="sc-detail ex-warn">ระหว่างอบรม ${r.st.ongoing}</small>` : ''}` : '-'}</td><td>${r.tr[0] ? esc(r.tr[0].title) + `<small class="muted sc-detail">${esc(exWhen(r.tr[0]))}</small>` : '-'}</td>
     <td>${r.tr.length ? (r.cert === r.tr.length ? '<span class="badge b-green">ครบ</span>' : `<span class="badge b-amber">${r.cert}/${r.tr.length}</span>`) : '-'}</td></tr>`).join('')}</tbody></table></div>`
     : d.people.length ? emptyState('person_search', 'ไม่พบรายชื่อ', 'ลองเปลี่ยนตัวกรอง') : emptyState('workspace_premium', 'ยังไม่มีรายชื่อ', 'เพิ่มรายชื่อได้ที่แท็บของแต่ละกลุ่ม')}</div>
-  <p class="muted small" style="margin-top:10px">ปีงบประมาณนับจากวันที่เริ่มอบรม (1 ต.ค. – 30 ก.ย.) · เกียรติบัตร = จำนวนหลักสูตรที่แนบไฟล์หรือลิงก์แล้ว</p>`;
+  <p class="muted small" style="margin-top:10px">ปีงบประมาณนับจากวันที่เริ่มอบรม (1 ต.ค. – 30 ก.ย.) · เลือกปีงบประมาณแล้วจะไม่นับหลักสูตรที่ไม่ระบุวันที่ · เกียรติบัตร = จำนวนหลักสูตรที่แนบไฟล์หรือลิงก์แล้ว</p>`;
 }
 /* ---------- ฟอร์ม ---------- */
 async function exApi(fn, ...a) { S.ex.data = await api(fn, S.token, ...a); if (S.page === 'execdev') { const y = window.scrollY; render(); window.scrollTo(0, y); } }
@@ -7150,7 +7156,7 @@ function exPeopleForm(p) {
   scForm((p ? 'แก้ไขรายชื่อ' : 'เพิ่มรายชื่อ') + EX_GRP[g], 'person_add',
     fieldHtml({ k: 'grp', type: 'hidden' }, g) +
     `<div class="field col-2"><span class="field-label">กลุ่ม</span><div>${exBadge(g)}</div></div>` +
-    fieldHtml({ k: 'dept', label: 'ฝ่าย', type: 'select', req: EX_NODEPT.indexOf(g) < 0, col: EX_WORK.indexOf(g) > -1 ? 1 : 2, options: dOpts }, v.dept || '') +
+    fieldHtml({ k: 'dept', label: 'ฝ่าย', type: 'select', req: EX_NODEPT.indexOf(g) < 0, hint: p ? '' : 'เลือกให้อัตโนมัติจากทะเบียนเมื่อพิมพ์รหัส', col: EX_WORK.indexOf(g) > -1 ? 1 : 2, options: dOpts }, v.dept || '') +
     (EX_WORK.indexOf(g) > -1 ? fieldHtml({ k: 'workName', label: 'ชื่องาน / หน่วยงาน (ถ้ามี)', ph: 'เช่น งานหอผู้ป่วยสมมติ' }, v.workName || '') : '') +
     fieldHtml({ k: 'employeeId', label: 'รหัสบุคลากร 7 หลัก', req: true, readonly: !!p, ph: 'ระบบดึงชื่อให้เมื่อพิมพ์ครบ' }, v.employeeId || '') +
     fieldHtml({ k: 'fullName', label: 'ชื่อ-สกุล', req: true, readonly: !!p }, v.fullName || '') +
@@ -7158,6 +7164,7 @@ function exPeopleForm(p) {
     fieldHtml({ k: 'note', label: 'หมายเหตุ (เห็นเฉพาะผู้ดูแล)', type: 'textarea', col: 2 }, v.note || ''), {
     onOpen: () => {
       const em = $('#f_employeeId'); em.maxLength = 7; em.inputMode = 'numeric';
+      const dp = $('#f_dept'); if (dp) dp.addEventListener('change', e => { if (e.isTrusted) dp.dataset.touched = '1'; });
       if (!p) em.addEventListener('input', async () => {
         em.value = em.value.replace(/[^0-9]/g, ''); const val = em.value, nm = $('#f_fullName'), ps = $('#f_position'), lk = $('#exLk');
         if (nm.readOnly) { nm.value = ps.value = ''; nm.readOnly = ps.readOnly = false; } lk.textContent = '';
@@ -7168,7 +7175,8 @@ function exPeopleForm(p) {
         try {
           const r = await api('execLookup', S.token, val); if (!document.contains(em) || em.value !== val) return;
           const other = S.ex.data.people.filter(x => scSame(x.employeeId, val)).map(x => EX_GRP[x.grp]);
-          if (r.found) { nm.value = r.fullName; ps.value = r.position; nm.readOnly = ps.readOnly = true; lk.textContent = 'พบในทะเบียน HRD Center' + (r.department ? ' · ' + r.department : '') + (r.active ? '' : ' · บัญชีถูกปิดใช้งาน'); }
+          if (r.found) { nm.value = r.fullName; ps.value = r.position; nm.readOnly = ps.readOnly = true; lk.textContent = 'พบในทะเบียน HRD Center' + (r.department ? ' · ' + r.department : '') + (r.active ? '' : ' · บัญชีถูกปิดใช้งาน');
+            const dp = $('#f_dept'); if (r.dept && dp && !dp.dataset.touched) dp.value = r.dept; else if (r.department && !r.dept) lk.textContent += ' — ไม่ตรงกับรายการฝ่าย กรุณาเลือกฝ่าย'; }
           else lk.textContent = 'ไม่พบในทะเบียน (ยังไม่เคยเข้าระบบ HRD Center) — พิมพ์ชื่อ-สกุลและตำแหน่งเองได้';
           if (other.length) lk.textContent += ' · อยู่ในกลุ่ม' + other.join(', ') + 'ด้วย (ใช้ประวัติอบรมชุดเดียวกัน)';
         } catch (e) { if (document.contains(lk)) lk.textContent = e.message; }
@@ -7181,22 +7189,63 @@ function exPeopleForm(p) {
     onOk: async () => { const f = collect($('#mForm')); await exApi('execSave', Object.assign(f, { id: p ? p.id : '', grp: g })); toast(p ? 'บันทึกการแก้ไขแล้ว' : 'เพิ่ม ' + f.fullName + ' แล้ว'); }
   });
 }
+/** เพิ่มหลายคน: วางรหัสบุคลากร → ตรวจรายชื่อ → เพิ่ม (เฉพาะคนที่มีในทะเบียน) */
+function exManyForm() {
+  const g = S.ex.tab, nodept = EX_NODEPT.indexOf(g) > -1; let rows = [], seq = 0;
+  scForm('เพิ่มรายชื่อ' + EX_GRP[g] + 'หลายคน', 'group_add',
+    `<div class="field col-2"><span class="field-label">กลุ่ม</span><div>${exBadge(g)}</div></div>` +
+    fieldHtml({ k: 'codes', label: 'รหัสบุคลากร 7 หลัก (หลายคน)', type: 'textarea', req: true, col: 2, ph: 'วางหรือพิมพ์รหัส คั่นด้วยเว้นวรรค จุลภาค หรือขึ้นบรรทัดใหม่ (ไม่เกิน 50 คน)' }, '') +
+    '<div class="col-2 ex-many" id="exMany"></div>' +
+    fieldHtml({ k: 'dept', label: 'ฝ่าย (ใช้กับคนที่ทะเบียนไม่มีฝ่าย)', type: 'select', col: EX_WORK.indexOf(g) > -1 ? 1 : 2, options: [['', nodept ? '— ระดับโรงพยาบาล (ไม่ระบุฝ่าย) —' : '— ใช้ฝ่ายจากทะเบียน —']].concat(S.ex.data.depts.map(n => [n, n])), hint: 'ระบบใช้ฝ่ายจากทะเบียนก่อน' }, '') +
+    (EX_WORK.indexOf(g) > -1 ? fieldHtml({ k: 'workName', label: 'ชื่องาน / หน่วยงาน (ใช้กับทุกคน · ถ้ามี)' }, '') : ''), {
+    okText: 'เพิ่มรายชื่อ',
+    onOpen: () => {
+      const ta = $('#f_codes'), box = $('#exMany');
+      const show = () => {
+        const ok = rows.filter(r => r.found && !r.dup), dept = $('#f_dept').value;
+        box.innerHTML = !rows.length ? '' : `<div class="table-wrap"><table class="tbl ex-mtbl"><thead><tr><th>รหัส</th><th>ชื่อ-สกุล</th><th>ตำแหน่ง</th><th>ฝ่าย</th><th></th></tr></thead><tbody>${rows.map(r => `<tr${r.found && !r.dup ? '' : ' class="ex-skip"'}>
+          <td>${esc(r.employeeId)}</td><td>${esc(r.fullName || '-')}</td><td>${esc(r.position || '-')}</td><td>${esc(r.dept ? scDept(r.dept) : r.department || (dept ? scDept(dept) : nodept ? 'ระดับโรงพยาบาล' : '-'))}</td>
+          <td>${r.bad ? '<span class="badge b-red">ไม่ใช่ 7 หลัก</span>' : !r.found ? '<span class="badge b-red">ไม่พบในทะเบียน</span>' : r.dup ? '<span class="badge b-gray">อยู่ในกลุ่มแล้ว</span>' : '<span class="badge b-green">เพิ่มได้</span>'}</td></tr>`).join('')}</tbody></table></div>
+          <p class="small muted" style="margin:6px 0 0">เพิ่มได้ ${ok.length} คน${rows.length - ok.length ? ' · ข้าม ' + (rows.length - ok.length) + ' คน (คนที่ไม่พบในทะเบียน ให้เพิ่มทีละคนแล้วพิมพ์ชื่อเอง)' : ''}</p>`;
+      };
+      const look = async () => {
+        const my = ++seq, codes = ta.value.split(/[\s,;]+/).map(c => c.replace(/[^0-9]/g, '')).filter(Boolean);
+        if (!codes.length) { rows = []; return show(); }
+        box.innerHTML = '<p class="small muted" style="margin:0">กำลังตรวจรายชื่อ...</p>';
+        try { const r = await api('execLookupMany', S.token, codes); if (my !== seq || !document.contains(box)) return;
+          rows = r.map(x => Object.assign(x, { dup: S.ex.data.people.some(p => p.grp === g && scSame(p.employeeId, x.employeeId)) })); show(); }
+        catch (e) { if (my === seq && document.contains(box)) box.innerHTML = `<p class="small" style="margin:0;color:var(--red)">${esc(e.message)}</p>`; }
+      };
+      let tm; ta.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(look, 400); });
+      $('#f_dept').addEventListener('change', show);
+    },
+    validate: () => { if (!$('#f_codes').value.replace(/[^0-9]/g, '')) { toast('กรุณาระบุรหัสบุคลากร', 'err'); return false; } },
+    onOk: async () => {
+      const f = collect($('#mForm')), r = await api('execSaveMany', S.token, { grp: g, dept: f.dept, workName: f.workName || '', codes: f.codes });
+      S.ex.data = r; if (S.page === 'execdev') render();
+      const b = r.bulk || { added: [], skipped: [] };
+      toast('เพิ่มแล้ว ' + b.added.length + ' คน' + (b.skipped.length ? ' · ข้าม ' + b.skipped.length + ' คน' : ''), b.added.length ? '' : 'err');
+      if (b.skipped.length) setTimeout(() => openModal({ title: 'รายชื่อที่ไม่ได้เพิ่ม', icon: 'info', noOk: true, cancelText: 'ปิด',
+        body: `<div class="table-wrap"><table class="tbl"><thead><tr><th>รหัสบุคลากร</th><th>เหตุผล</th></tr></thead><tbody>${b.skipped.map(x => `<tr><td>${esc(x.employeeId)}</td><td>${esc(x.reason)}</td></tr>`).join('')}</tbody></table></div>` }), 300);
+    }
+  });
+}
 function exTrainForm(t) {
   const emp = S.ex.emp, v = t || {};
   const titles = Array.from(new Set(S.ex.data.trains.map(x => x.title))).sort((a, b) => a.localeCompare(b, 'th'));
   scForm(t ? 'แก้ไขหลักสูตรการฝึกอบรม' : 'เพิ่มหลักสูตรการฝึกอบรม', 'history_edu',
     fieldHtml({ k: 'title', label: 'ชื่อหลักสูตร', type: 'datalist', req: true, col: 2, options: titles, hint: 'พิมพ์เองได้ · ระบบเสนอชื่อที่เคยบันทึกไว้' }, v.title || '') +
-    fieldHtml({ k: 'startDate', label: 'วันที่เริ่ม', type: 'date', req: true }, v.startDate || '') + fieldHtml({ k: 'endDate', label: 'ถึงวันที่', type: 'date', hint: 'เว้นว่าง = วันเดียว' }, v.endDate || '') +
+    fieldHtml({ k: 'status', label: 'สถานะ', type: 'select', req: true, col: 2, options: [['done', 'สำเร็จการฝึกอบรม'], ['ongoing', 'อยู่ระหว่างการฝึกอบรม']] }, v.status || 'done') +
+    fieldHtml({ k: 'startDate', label: 'วันที่เริ่ม (ถ้ามี)', type: 'date', hint: 'เว้นว่างได้ · ใช้แยกปีงบประมาณ' }, v.startDate || '') + fieldHtml({ k: 'endDate', label: 'ถึงวันที่', type: 'date', hint: 'เว้นว่าง = วันเดียว' }, v.endDate || '') +
     fieldHtml({ k: 'place', label: 'สถานที่', col: 2, ph: 'เช่น ห้องประชุมสมมติ อาคาร 1' }, v.place || '') +
     fieldHtml({ k: 'orderNo', label: 'เลขที่คำสั่ง', ph: 'เช่น 123/2569' }, v.orderNo || '') + fieldHtml({ k: 'contractNo', label: 'เลขที่สัญญา', ph: 'เช่น สญ.001/2569' }, v.contractNo || '') +
-    fieldHtml({ k: 'hours', label: 'จำนวนชั่วโมง (ถ้ามี)', ph: 'เช่น 6' }, v.hours || '') + '<div class="field"></div>' +
     fieldHtml({ k: 'cert', label: 'เกียรติบัตร: แนบไฟล์ PDF หรือรูปภาพ (ไม่เกิน 10 MB)', type: 'file', col: 2 }, { fileId: v.fileName, fileName: v.fileName, fileSize: v.fileSize }) +
     fieldHtml({ k: 'url', label: 'หรือลิงก์เกียรติบัตร', col: 2, ph: 'https://' }, v.url || '') +
     fieldHtml({ k: 'note', label: 'หมายเหตุของหลักสูตรนี้', type: 'textarea', col: 2, hint: 'เจ้าตัวเห็นด้วย' }, v.note || ''), {
     validate: () => {
       const f = collect($('#mForm'));
       if (!f.title.trim()) { toast('กรุณาระบุชื่อหลักสูตร', 'err'); return false; }
-      if (!f.startDate) { toast('กรุณาระบุวันที่เริ่ม', 'err'); return false; }
+      if (f.endDate && !f.startDate) { toast('กรุณาระบุวันที่เริ่ม หรือเว้นว่างทั้ง 2 ช่อง', 'err'); return false; }
       if (f.endDate && f.endDate < f.startDate) { toast('วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม', 'err'); return false; }
     },
     onOk: async () => { const f = $('#f_cert').files[0]; await exApi('execTrainSave', Object.assign(collect($('#mForm')), { id: t ? t.id : '', employeeId: emp, file: f ? { name: f.name, data: await fileToBase64(f) } : null })); toast('บันทึกหลักสูตรแล้ว'); }
@@ -7209,12 +7258,12 @@ function exXlsx() {
   const sheet = (name, title, head, body, widths) => { const all = [[title], [org + ' · ' + stamp + ' · ' + filt], [], head].concat(body), st = { 0: 1, 3: 2 }; for (let i = 4; i < all.length; i++) st[i] = 3; return { name, rows: all, styles: st, widths, freeze: 4 }; };
   const people = [], trains = [];
   rows.forEach(r => {
-    r.pos.forEach(p => people.push([people.length + 1, EX_GRP[p.grp], exDept(p.dept), p.workName, r.emp, r.fullName, r.position, r.tr.length, r.hrs || '', s.sGrp || r.pos.length < 2 ? '' : 'อยู่ ' + r.pos.length + ' กลุ่ม']));
-    r.tr.forEach(t => trains.push([trains.length + 1, r.emp, r.fullName, r.pos.map(p => EX_GRP[p.grp]).join(', '), t.title, thDateShort(t.startDate), t.endDate ? thDateShort(t.endDate) : '', exFy(t.startDate) || '', t.place, t.orderNo, t.contractNo, Number(t.hours) || '', t.fileName ? 'มีไฟล์' : '', t.url, t.note]));
+    r.pos.forEach(p => people.push([people.length + 1, EX_GRP[p.grp], exDept(p.dept), p.workName, r.emp, r.fullName, r.position, r.tr.length, r.st.done, r.st.ongoing, s.sGrp || r.pos.length < 2 ? '' : 'อยู่ ' + r.pos.length + ' กลุ่ม']));
+    r.tr.forEach(t => trains.push([trains.length + 1, r.emp, r.fullName, r.pos.map(p => EX_GRP[p.grp]).join(', '), t.title, EX_ST[t.status === 'ongoing' ? 'ongoing' : 'done'][0], t.startDate ? thDateShort(t.startDate) : 'ไม่ระบุ', t.endDate ? thDateShort(t.endDate) : '', exFy(t.startDate) || '', t.place, t.orderNo, t.contractNo, t.fileName ? 'มีไฟล์' : '', t.url, t.note]));
   });
   saveBlobAs(xlsxBlob([
-    sheet('รายชื่อ', 'ประวัติการพัฒนาผู้บริหาร — รายชื่อ', ['ลำดับ', 'กลุ่ม', 'ฝ่าย', 'ชื่องาน/หน่วยงาน', 'รหัสบุคลากร', 'ชื่อ-สกุล', 'ตำแหน่ง', 'จำนวนหลักสูตร', 'ชั่วโมงรวม', 'หมายเหตุ'], people, [8, 22, 34, 26, 14, 28, 30, 14, 12, 16]),
-    sheet('ประวัติอบรม', 'ประวัติการพัฒนาผู้บริหาร — หลักสูตรการฝึกอบรม', ['ลำดับ', 'รหัสบุคลากร', 'ชื่อ-สกุล', 'กลุ่ม', 'หลักสูตร', 'วันที่เริ่ม', 'ถึงวันที่', 'ปีงบประมาณ', 'สถานที่', 'เลขที่คำสั่ง', 'เลขที่สัญญา', 'ชั่วโมง', 'ไฟล์เกียรติบัตร', 'ลิงก์เกียรติบัตร', 'หมายเหตุ'], trains, [8, 14, 28, 22, 44, 14, 14, 12, 30, 18, 18, 10, 14, 36, 36])
+    sheet('รายชื่อ', 'ประวัติการพัฒนาผู้บริหาร — รายชื่อ', ['ลำดับ', 'กลุ่ม', 'ฝ่าย', 'ชื่องาน/หน่วยงาน', 'รหัสบุคลากร', 'ชื่อ-สกุล', 'ตำแหน่ง', 'จำนวนหลักสูตร', 'สำเร็จ', 'ระหว่างอบรม', 'หมายเหตุ'], people, [8, 22, 34, 26, 14, 28, 30, 14, 10, 12, 16]),
+    sheet('ประวัติอบรม', 'ประวัติการพัฒนาผู้บริหาร — หลักสูตรการฝึกอบรม', ['ลำดับ', 'รหัสบุคลากร', 'ชื่อ-สกุล', 'กลุ่ม', 'หลักสูตร', 'สถานะ', 'วันที่เริ่ม', 'ถึงวันที่', 'ปีงบประมาณ', 'สถานที่', 'เลขที่คำสั่ง', 'เลขที่สัญญา', 'ไฟล์เกียรติบัตร', 'ลิงก์เกียรติบัตร', 'หมายเหตุ'], trains, [8, 14, 28, 22, 44, 22, 14, 14, 12, 30, 18, 18, 14, 36, 36])
   ]), 'ประวัติการพัฒนาผู้บริหาร_' + todayStr() + '.xlsx');
   toast('ดาวน์โหลด Excel แล้ว');
 }
@@ -7237,6 +7286,7 @@ async function execAction(a, x) {
   const run = async (msg, ...args) => { loader(true); try { await exApi(...args); if (msg) toast(msg); } catch (e) { toast(e.message, 'err'); } finally { loader(false); } };
   switch (a) {
     case 'exeAdd': return exPeopleForm(null);
+    case 'exeAddMany': return exManyForm();
     case 'exeEdit': return P && exPeopleForm(P);
     case 'exeDel': if (P && await confirmBox('ลบ ' + P.fullName + ' ออกจากรายชื่อ' + EX_GRP[P.grp] + '?', exWhere(P) + ' · ประวัติหลักสูตรการฝึกอบรมยังเก็บไว้ ถ้าเพิ่มกลับมาจะเห็นเหมือนเดิม', 'ลบออกจากรายชื่อ')) return run('ลบออกจากรายชื่อแล้ว', 'execDelete', P.id); return;
     case 'exeOpen': S.ex.emp = x.emp; render(); return window.scrollTo(0, 0);
