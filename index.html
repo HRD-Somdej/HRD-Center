@@ -1273,8 +1273,8 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.25.0',
-  BUILD: '2569-12-10.3'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.26.0',
+  BUILD: '2569-12-10.4'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
@@ -1750,7 +1750,7 @@ async function refreshChatAdmin() {
   if (CH.cur) paintMsgs($('#chatMsgsA'), CH.curMsgs, 'admin');
 }
 function chatListHtml() {
-  const list = CH.threads.filter(t => match(CH.q, t.user.fullName, t.user.username, t.user.employeeId, t.user.department));
+  const list = CH.threads.filter(t => match(CH.q, t.user.fullName, t.user.username, t.user.employeeId, t.user.department, workDeptOf(t.user)));
   if (!list.length) return `<div class="empty" style="padding:40px 16px"><div class="e-ic"><span class="msr">forum</span></div><h4>${CH.threads.length ? 'ไม่พบผู้ใช้งาน' : 'ยังไม่มีข้อความ'}</h4><p class="small">${CH.threads.length ? 'ลองเปลี่ยนคำค้นหา' : 'เมื่อผู้ใช้งานส่งข้อความมาจะแสดงที่นี่ · หรือเริ่มแชทจากหน้า "ผู้ใช้งาน"'}</p></div>`;
   return list.map(t => `<div class="ct${t.userId === CH.cur ? ' active' : ''}${t.unread ? ' unread' : ''}" data-thread="${esc(t.userId)}">
     <div class="avatar sm">${esc(initial(t.user.fullName))}</div>
@@ -1763,7 +1763,7 @@ function chatMainHtml() {
   return `<div class="cm-head">
       <button class="icon-btn chat-back" data-action="chatBack" title="กลับ"><span class="msr">arrow_back</span></button>
       <div class="avatar sm">${esc(initial(u.fullName))}</div>
-      <div class="grow"><b>${esc(u.fullName)}</b><br><small>${esc([u.employeeId, u.position, u.department].filter(Boolean).join(' · ') || '@' + (u.username || ''))}</small></div>
+      <div class="grow"><b>${esc(u.fullName)}</b><br><small>${esc([u.employeeId, u.position, deptTxt(u.department, u)].filter(Boolean).join(' · ') || '@' + (u.username || ''))}</small></div>
     </div>
     <div class="cp-msgs" id="chatMsgsA"></div>
     <div class="cp-att-prev hidden" id="chatAttA"></div>
@@ -2228,7 +2228,7 @@ async function paintAllow() {
   const by = {}; users.forEach(u => { by[String(u.employeeId)] = u; });
   const unknown = r.ids.filter(i => !by[i]);
   box.innerHTML = `<div class="allow-sum"><b>${r.ids.length}</b> คน${unknown.length ? ` · <span style="color:var(--amber,#b7791f)">ไม่พบในระบบ ${unknown.length}</span>` : ''}${r.bad.length ? ` · <span style="color:var(--red)">รูปแบบผิด ${r.bad.length}: ${esc(r.bad.slice(0, 3).join(', '))}</span>` : ''}</div>
-    <div class="allow-chips">${r.ids.slice(0, 200).map(i => { const u = by[i]; return `<span class="allow-chip${u ? '' : ' warn'}" title="${u ? esc(u.position + ' · ' + u.department) : 'ยังไม่พบรหัสนี้ในระบบ (บุคลากรยังไม่ลงทะเบียน)'}"><span class="mono">${i}</span> ${u ? esc(u.fullName) : 'ไม่พบในระบบ'}<button type="button" data-allow-del="${i}" aria-label="ลบ">×</button></span>`; }).join('')}${r.ids.length > 200 ? `<span class="muted small">และอีก ${r.ids.length - 200} คน</span>` : ''}</div>`;
+    <div class="allow-chips">${r.ids.slice(0, 200).map(i => { const u = by[i]; return `<span class="allow-chip${u ? '' : ' warn'}" title="${u ? esc(u.position + ' · ' + deptTxt(u.department, u)) : 'ยังไม่พบรหัสนี้ในระบบ (บุคลากรยังไม่ลงทะเบียน)'}"><span class="mono">${i}</span> ${u ? esc(u.fullName) : 'ไม่พบในระบบ'}<button type="button" data-allow-del="${i}" aria-label="ลบ">×</button></span>`; }).join('')}${r.ids.length > 200 ? `<span class="muted small">และอีก ${r.ids.length - 200} คน</span>` : ''}</div>`;
 }
 function setupAllow() {
   const sel = $('#f_audience'), box = $('#allowBox'), t = $('#f_allowIds');
@@ -2243,13 +2243,19 @@ function setupAllow() {
     if (b.dataset.allow === 'clear') { t.value = ''; paintAllow(); return; }
     const users = (await allowUsers()).filter(u => u.status === 'active');
     if (b.dataset.allow === 'dept') {
-      const depts = Array.from(new Set(users.map(u => u.department).filter(Boolean))).sort((a, c) => a.localeCompare(c, 'th'));
-      return pickBox('เพิ่มบุคลากรทั้งฝ่าย', depts.map(d => ({ key: d, label: d, sub: users.filter(u => u.department === d).length + ' คน' })), keys => {
-        const add = users.filter(u => keys.indexOf(u.department) > -1).map(u => String(u.employeeId));
+      // build 2569-12-10.4: นับรวมผู้ที่ปฏิบัติงานในฝ่ายนั้น (สังกัดฝ่ายอื่น)
+      const byWork = (u, d) => { const w = workDeptOf(u); return !!w && deptKey(w) === deptKey(d); };
+      const inDept = (u, d) => u.department === d || byWork(u, d);
+      const own = Array.from(new Set(users.map(u => u.department).filter(Boolean)));
+      const extra = Array.from(new Set(users.map(u => workDeptOf(u)).filter(w => w && !own.some(d => deptKey(d) === deptKey(w)))));
+      const depts = own.concat(extra).sort((a, c) => a.localeCompare(c, 'th'));
+      return pickBox('เพิ่มบุคลากรทั้งฝ่าย', depts.map(d => { const n = users.filter(u => u.department === d).length, w = users.filter(u => u.department !== d && byWork(u, d)).length;
+        return { key: d, label: d, sub: (n + w) + ' คน' + (w ? ' (ปฏิบัติงาน ' + w + ' คน)' : '') }; }), keys => {
+        const add = users.filter(u => keys.some(d => inDept(u, d))).map(u => String(u.employeeId));
         setAllowIds(Array.from(new Set(parseAllow(t.value).ids.concat(add))));
       });
     }
-    pickBox('ค้นหาและเพิ่มรายชื่อ', users.map(u => ({ key: String(u.employeeId), label: u.fullName, sub: u.employeeId + ' · ' + (u.position || '') + ' · ' + (u.department || '') })), keys => {
+    pickBox('ค้นหาและเพิ่มรายชื่อ', users.map(u => ({ key: String(u.employeeId), label: u.fullName, sub: u.employeeId + ' · ' + (u.position || '') + ' · ' + deptTxt(u.department, u) })), keys => {
       setAllowIds(Array.from(new Set(parseAllow(t.value).ids.concat(keys))));
     }, parseAllow(t.value).ids);
   });
@@ -2409,6 +2415,7 @@ function applyBoot(d) {
   if (d.sysCategories && d.sysCategories.length) S.sysCats = d.sysCategories;
   S.pip = d.pip || { count: 0, todo: 0 };
   S.me = d.me || null;
+  S.workDepts = d.workDepts || {}; S.deptList = d.deptList || [];
   S.navCfg = d.navCfg || {};
   S.pfCfg = d.pfCfg || null;
   S.trSum = d.trSum || { todo: 0, draft: 0, count: 0 }; S.trCanWrite = !S.trSum.signOnly;
@@ -2895,7 +2902,7 @@ function renderDashboard() {
   <div class="hero"><div class="hero-in">
     <div><small><span class="msr" style="font-size:18px">waving_hand</span>${greeting()}</small>
       <h2>${esc(u.fullName || u.username)}</h2>
-      <p>${A ? `ยินดีต้อนรับสู่ ${esc(APP_INFO.NAME)} — ${esc(APP_INFO.TITLE)}` : esc([u.position, u.department].filter(Boolean).join(' · ') || 'ยินดีต้อนรับสู่ ' + APP_INFO.NAME)}</p></div>
+      <p>${A ? `ยินดีต้อนรับสู่ ${esc(APP_INFO.NAME)} — ${esc(APP_INFO.TITLE)}` : esc([u.position, deptTxt(u.department, u)].filter(Boolean).join(' · ') || 'ยินดีต้อนรับสู่ ' + APP_INFO.NAME)}</p></div>
     ${A ? `<div class="hero-actions">
       <button class="btn btn-glass" data-add="Systems"><span class="msr">add_box</span>เพิ่มระบบย่อย</button>
       <button class="btn btn-glass" data-add="Documents"><span class="msr">upload_file</span>เพิ่มเอกสาร</button>
@@ -3435,6 +3442,48 @@ const F_LEVEL = { k: 'level', label: 'ระดับ (ตัวเลข ถ้
 const EXTRA_FIELDS = [F_ACAD, F_ADMIN, F_LEVEL];
 function joinPosLevel(p, l) { p = String(p || ''); l = String(l || '').trim(); if (!l) return p; return /^[0-9]+$/.test(l) ? (p ? p + ' ระดับ ' + l : 'ระดับ ' + l) : (p.indexOf(l) < 0 ? p + l : p); }
 function posLevel(u) { return joinPosLevel(u.position, u.level); }
+/* ---------- ฝ่ายที่ปฏิบัติงาน (build 2569-12-10.4) ----------
+ * สังกัดฝ่ายหนึ่ง ปฏิบัติงานอีกฝ่าย → แสดง "ฝ่ายสังกัด · ปฏิบัติงานที่ฝ่าย…" · ฝ่ายเดียวกัน/ไม่มีข้อมูล = แสดงฝ่ายสังกัดตามเดิม
+ * ที่มา: ช่อง workDepartment ของรายการ (ถ้ามี) → S.workDepts (ผู้ดูแล/เจ้าหน้าที่ลงทะเบียน) → ข้อมูลของตนเอง
+ * แบบฟอร์มพิมพ์/PDF สถิติ PIP แยกฝ่าย ใช้ฝ่ายสังกัดเหมือนเดิม */
+const empK = v => String(Number(String(v == null ? '' : v).replace(/\D/g, '')) || '');
+function deptKey(v) {
+  const s = String(v || '').replace(/\s+/g, ' ').trim(); if (!s) return '';
+  const p = s.split(/\s+[-–—]\s+|\s*[-–—]\s+|\s+[-–—]\s*/);
+  return p[p.length - 1].replace(/^รพ\.?\s*สมเด็จ[^-–—]*[-–—]\s*/, '').replace(/\s+/g, '').replace(/^ฝ่าย/, '');
+}
+function workDeptOf(p, dep) {
+  if (!p) return '';
+  let w = p.workDepartment;   // มีช่องนี้ (แม้ค่าว่าง) = ใช้ค่านั้น · ไม่มี = ค้นจากรหัสบุคลากร
+  if (w == null) {
+    const e = empK(p.employeeId);
+    w = (e && (S.workDepts || {})[e]) || '';
+    if (!w && e) { const mine = [S.me, S.user].find(x => x && x.workDepartment && empK(x.employeeId) === e); if (mine) w = mine.workDepartment; }
+  }
+  w = String(w || '').trim();
+  const d = dep === undefined ? p.department : dep;
+  return w && deptKey(w) !== deptKey(d) ? w : '';
+}
+/** ข้อความฝ่าย: "ฝ่ายสังกัด · ปฏิบัติงานที่ฝ่าย…" */
+function deptTxt(dep, p) {
+  const w = workDeptOf(p, dep);
+  return [dep || '', w ? 'ปฏิบัติงานที่' + w : ''].filter(Boolean).join(' · ');
+}
+/** ช่อง "ฝ่ายที่ปฏิบัติงาน" ในฟอร์มผู้ดูแล — HR Connect ส่งมา = ล็อก · ไม่ส่ง = เลือกจากรายการ 35 ฝ่าย (ว่าง = ปฏิบัติงานที่ฝ่ายสังกัด) */
+function workDeptField(u) {
+  if (String(u.hrcOwn || '').split(',').includes('workDepartment')) return lockField('_workDept', 'ฝ่ายที่ปฏิบัติงาน', u.workDepartment, 2);
+  const cur = String(u.workDepartment || '');
+  const list = (S.deptList || []).slice(); if (cur && !list.some(n => deptKey(n) === deptKey(cur))) list.push(cur);
+  return fieldHtml({ k: 'workDepartment', label: 'ฝ่ายที่ปฏิบัติงาน (กรณีปฏิบัติงานต่างจากฝ่ายสังกัด)', type: 'select', col: 2,
+    hint: 'เลือกเฉพาะคนที่สังกัดฝ่ายหนึ่งแต่ปฏิบัติงานอีกฝ่าย · ถ้า HR Connect ส่งข้อมูลนี้มา ระบบจะใช้ค่าจาก HR Connect แทน',
+    options: [['', '— ปฏิบัติงานที่ฝ่ายสังกัด —']].concat(list.map(n => [n, n])) }, list.find(n => deptKey(n) === deptKey(cur)) || '');
+}
+/** แสดงฝ่ายที่ปฏิบัติงานในหน้าข้อมูลส่วนตัว (อ่านอย่างเดียว) */
+function workDeptView(u) {
+  const w = workDeptOf(u); if (!w) return '';
+  if (String(u.hrcOwn || '').split(',').includes('workDepartment')) return lockField('_workDept', 'ฝ่ายที่ปฏิบัติงาน', w, 2);
+  return `<label class="field col-2"><span>ฝ่ายที่ปฏิบัติงาน <small class="muted">(ผู้ดูแลระบบเป็นผู้กำหนด)</small></span><input class="input" name="_workDept" value="${esc(w)}" readonly tabindex="-1"></label>`;
+}
 function levelOk(v) { return !String(v || '').trim() || /^[0-9]{1,2}$/.test(String(v).trim()); }
 const REQ_TYPES = [['study', 'ศึกษาดูงาน'], ['training', 'ฝึกอบรม'], ['seminar', 'สัมมนา'], ['conference', 'ประชุมวิชาการ'], ['speaker', 'เป็นวิทยากร']];
 const REQ_PREFIX = ['นาย', 'นาง', 'นางสาว', 'นายแพทย์', 'แพทย์หญิง', 'ทันตแพทย์', 'ทันตแพทย์หญิง'];
@@ -4779,7 +4828,7 @@ function trListHtml() {
   const tabs = [['', 'ทั้งหมด' + (A ? ' (ทุกคน)' : ''), L.length], ['todo', 'รอฉันดำเนินการ', L.filter(r => r.todo).length], ['mine', 'รายงานของฉัน', L.filter(r => r.owner).length]];
   const fys = Array.from(new Set(L.map(r => r.fy).filter(Boolean))).sort().reverse();
   const list = L.filter(r => (f.tab !== 'todo' || r.todo) && (f.tab !== 'mine' || r.owner) && (!f.st || r.status === f.st) && (!f.fy || r.fy === f.fy) &&
-    match(f.q, r.title, r.fullName, r.department, r.place, r.hrNo, TR_KIND_ALL[r.kind]));
+    match(f.q, r.title, r.fullName, r.department, workDeptOf(r), r.place, r.hrNo, TR_KIND_ALL[r.kind]));
   const cfg = S.trCfg;
   return `
   <div class="req-note"><span class="msr">info</span><div><b>${esc(TR_T1)} ${esc(TR_T2)}</b>
@@ -4805,7 +4854,7 @@ function trListHtml() {
       <td><div class="t-main"><div class="doc-ic" style="${cvar('teal')}"><span class="msr">${r.kind === 'visit' ? 'travel_explore' : r.kind === 'meeting' ? 'groups' : r.kind === 'seminar' ? 'co_present' : 'school'}</span></div>
         <div><a class="doc-link" data-action="trView" data-id="${esc(r.id)}">${esc(r.title)}</a><small>${esc(TR_KIND_ALL[r.kind] || '-')}${r.place ? ' · ' + esc(r.place) : ''}${r.nPhotos ? ' · <span class="msr" style="font-size:14px;vertical-align:-2px">photo_library</span>' + r.nPhotos : ''}${r.hrNo ? ' · เลขที่รับ ' + esc(r.hrNo) : ''}</small></div></div></td>
       <td style="white-space:nowrap">${esc(trRange(r.startDate, r.endDate))}</td>
-      <td>${esc(r.fullName)}<br><small class="muted">${esc(r.department || '')}</small></td>
+      <td>${esc(r.fullName)}<br><small class="muted">${esc(deptTxt(r.department, r))}</small></td>
       <td>${trBadge(r.status)}${r.cur ? `<br><small class="muted">ขั้นปัจจุบัน: ${esc(r.cur.name)}</small>` : ''}${r.todo ? '<br><small class="tr-todo-t"><span class="msr" style="font-size:14px;vertical-align:-2px">notification_important</span>รอท่านดำเนินการ</small>' : ''}</td>
       <td><div class="actions"><button class="btn ${r.todo ? 'btn-primary' : 'btn-light'} btn-sm" data-action="trView" data-id="${esc(r.id)}">${r.todo ? '<span class="msr">draw</span>เปิดเพื่อลงนาม' : 'เปิด'}</button></div></td></tr>`).join('')}</tbody></table></div>`
     : emptyState('assignment_turned_in', L.length ? 'ไม่พบรายงาน' : 'ยังไม่มีรายงาน', L.length ? 'ลองเปลี่ยนตัวกรองหรือคำค้นหา' : 'กด "เขียนรายงานใหม่" หลังกลับจากการเข้าร่วมดูงาน ฝึกอบรม สัมมนา หรือประชุม')}</div>`;
@@ -5222,7 +5271,7 @@ function trViewHtml() {
     <div class="tr-view">
       <div>
         ${pfSec('badge', 'ข้อมูลผู้รายงาน', row('ชื่อ-สกุล', esc(d.fullName)) + row('ตำแหน่ง', esc([d.position, d.level ? 'ระดับ ' + d.level : ''].filter(Boolean).join(' ')) || '-') +
-          row('งาน / ฝ่าย', esc([d.unit, d.department].filter(Boolean).join(' · ')) || '-') + (d.companions ? row('ผู้ร่วมเดินทาง', esc(d.companions)) : ''))}
+          row('งาน / ฝ่าย', esc([d.unit, deptTxt(d.department, d)].filter(Boolean).join(' · ')) || '-') + (d.companions ? row('ผู้ร่วมเดินทาง', esc(d.companions)) : ''))}
         ${pfSec('event_note', 'ข้อมูลการเข้าร่วม', row('ตามคำสั่ง รพ.', d.orderNo ? 'ที่ ' + esc(d.orderNo) + (d.orderDate ? ' ลงวันที่ ' + esc(thDateLong(d.orderDate)) : '') : '-') +
           row('ประเภท', esc(TR_KIND_ALL[d.kind] || '-')) + row('เรื่อง / หลักสูตร', esc(d.title)) + row('จัดโดย', esc(d.organizer)) + row('สถานที่', esc([d.place, d.province].filter(Boolean).join(' จังหวัด'))) +
           row('ระหว่างวันที่', esc(trRangesShort(d)) + (d.days ? ' รวม ' + esc(d.days) + ' วัน' : '')) +
@@ -5612,7 +5661,7 @@ function bkBookOpen(runId) {
       ${r.full ? `<div class="pf-warn" id="bkFullNote"><span class="msr">hourglass_top</span><span>รุ่นนี้มีผู้จองเต็ม ${r.capacity} ที่นั่งแล้ว ท่านจะอยู่ใน<b>รายชื่อสำรองลำดับที่ ${r.wait + 1}</b> เมื่อมีที่นั่งว่าง ระบบจะเลื่อนให้อัตโนมัติและแจ้งทางอีเมล</span></div>` : ''}
       ${c.qualify ? `<div class="bk-qual"><b><span class="msr">verified_user</span>คุณสมบัติผู้เข้าร่วม</b><div>${esc(c.qualify)}</div></div>` : ''}
       <h4 class="bk-h">ข้อมูลผู้จอง</h4>
-      <div class="bk-person">${row('รหัสบุคลากร', me.employeeId)}${row('ชื่อ-นามสกุล', me.fullName)}${row('ตำแหน่ง', me.position)}${row('ระดับ', me.level)}${row('ฝ่าย / หน่วยงาน', [me.department, me.unit].filter(Boolean).join(' · '))}</div>
+      <div class="bk-person">${row('รหัสบุคลากร', me.employeeId)}${row('ชื่อ-นามสกุล', me.fullName)}${row('ตำแหน่ง', me.position)}${row('ระดับ', me.level)}${row('ฝ่าย / หน่วยงาน', [deptTxt(me.department, me), me.unit].filter(Boolean).join(' · '))}</div>
       <small class="hint">ชื่อ ตำแหน่ง และระดับ มาจาก SOMDEJ HR Connect หากไม่ถูกต้อง กรุณาแจ้งฝ่ายทรัพยากรบุคคล</small>
       <div class="form-grid" style="margin-top:12px">
         ${posField({ k: 'academicPosition', label: 'ตำแหน่งทางวิชาการ', ph: 'ถ้าไม่มีให้เว้นว่าง' }, me)}
@@ -5825,7 +5874,7 @@ async function bkRunToggle(id) {
 function bkRosterRows() {
   const R = S.bk.roster, f = S.bk;
   return R.rows.filter(x => (!f.rRun || x.runId === f.rRun) && (f.rSt === 'all' || (f.rSt === 'active' ? x.status !== 'cancel' : x.status === f.rSt))
-    && match(f.rQ, x.fullName, x.employeeId, x.department, x.position, x.email));
+    && match(f.rQ, x.fullName, x.employeeId, x.department, workDeptOf(x), x.position, x.email));
 }
 function bkRunName(id) { const R = S.bk.roster || {}, r = (R.runs || []).find(x => x.id === id); return r ? bkRunLabel(r, R.course) : '-'; }
 function bkRosterHtml() {
@@ -5854,7 +5903,7 @@ function bkRosterHtml() {
       <td class="muted">${i + 1}</td>
       <td><b>${esc(x.fullName)}</b><br><small class="mono muted">${esc(x.employeeId)}</small></td>
       <td>${esc(joinPosLevel(x.position, x.level) || '-')}${x.academicPosition || x.adminPosition ? `<br><small class="muted">${esc([x.academicPosition, x.adminPosition].filter(Boolean).join(' · '))}</small>` : ''}</td>
-      <td>${esc(x.department || '-')}</td>
+      <td>${esc(deptTxt(x.department, x) || '-')}</td>
       <td class="small">${esc(x.email || '-')}</td>
       <td style="white-space:nowrap">${esc(bkRunName(x.runId))}</td>
       <td>${bkBookBadge(x)}<br><small class="muted">จอง ${esc(thStamp(x.createdAt))}</small>${x.supAck === 'Y' ? '<br><small class="bk-ok">ขออนุญาตผู้บังคับบัญชาแล้ว</small>' : ''}${x.status === 'cancel' ? `<br><small class="muted">${x.cancelBy === 'self' ? 'ยกเลิกเอง' : 'ยกเลิกโดย ' + esc(x.cancelBy)}${x.cancelNote ? ' · ' + esc(x.cancelNote) : ''}</small>` : ''}</td>
@@ -5878,17 +5927,17 @@ function bkStaffCancel(id) {
 function bkRosterXlsx() {
   const R = S.bk.roster, rows = bkRosterRows();
   if (!rows.length) return toast('ไม่มีรายชื่อตามตัวกรองที่เลือก', 'err');
-  const head = ['ลำดับ', 'รุ่น', 'สถานะ', 'ลำดับสำรอง', 'รหัสบุคลากร', 'ชื่อ-นามสกุล', 'ตำแหน่ง', 'ระดับ', 'ตำแหน่งทางวิชาการ', 'ตำแหน่งทางบริหาร', 'ฝ่าย', 'หน่วยงาน', 'Email',
+  const head = ['ลำดับ', 'รุ่น', 'สถานะ', 'ลำดับสำรอง', 'รหัสบุคลากร', 'ชื่อ-นามสกุล', 'ตำแหน่ง', 'ระดับ', 'ตำแหน่งทางวิชาการ', 'ตำแหน่งทางบริหาร', 'ฝ่าย', 'ฝ่ายที่ปฏิบัติงาน', 'หน่วยงาน', 'Email',
     'ขออนุญาตผู้บังคับบัญชาแล้ว (เวลาที่ยืนยัน)', 'จองเมื่อ', 'เลื่อนจากสำรองเมื่อ', 'ยกเลิกเมื่อ', 'ยกเลิกโดย', 'เหตุผลการยกเลิก'];
   const out = [[R.course.title], ['จัดโดย ' + R.course.organizer + ' · ข้อมูล ณ ' + new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })], [], head];
   const st = { 0: 1, 3: 2 };
   rows.forEach((x, i) => { out.push([i + 1, bkRunName(x.runId), (BK_BST[x.status] || [x.status])[0], x.waitNo || '', x.employeeId, x.fullName, x.position || '', x.level || '', x.academicPosition || '', x.adminPosition || '',
-    x.department || '', x.unit || '', x.email || '', x.supAck === 'Y' ? thStamp(x.supAckAt) : '', thStamp(x.createdAt), x.promotedAt ? thStamp(x.promotedAt) : '',
+    x.department || '', workDeptOf(x), x.unit || '', x.email || '', x.supAck === 'Y' ? thStamp(x.supAckAt) : '', thStamp(x.createdAt), x.promotedAt ? thStamp(x.promotedAt) : '',
     x.cancelAt ? thStamp(x.cancelAt) : '', x.cancelBy === 'self' ? 'ผู้จอง' : x.cancelBy || '', x.cancelNote || '']); st[out.length - 1] = 3; });
   const s2 = [['รุ่น', 'วันที่ / เวลา', 'สถานที่', 'รูปแบบ', 'จำนวนที่รับ', 'จองสำเร็จ', 'สำรอง']];
   R.runs.forEach(r => s2.push([bkRunLabel(r, R.course), bkWhen(r), r.place || '', BK_MODE_LONG[r.mode] || r.mode, r.capacity || 'ไม่จำกัด', r.booked, r.wait]));
   const st2 = { 0: 2 }; for (let i = 1; i < s2.length; i++) st2[i] = 3;
-  const blob = xlsxBlob([{ name: 'รายชื่อผู้จอง', rows: out, styles: st, widths: [7, 14, 11, 9, 12, 26, 22, 7, 16, 20, 22, 20, 26, 20, 16, 16, 16, 12, 26], merges: ['A1:K1', 'A2:K2'], freeze: 4 },
+  const blob = xlsxBlob([{ name: 'รายชื่อผู้จอง', rows: out, styles: st, widths: [7, 14, 11, 9, 12, 26, 22, 7, 16, 20, 22, 22, 20, 26, 20, 16, 16, 16, 12, 26], merges: ['A1:K1', 'A2:K2'], freeze: 4 },
     { name: 'สรุปรายรุ่น', rows: s2, styles: st2, widths: [16, 30, 30, 22, 12, 10, 8] }]);
   const fn = 'รายชื่อผู้จอง_' + safeName(R.course.title) + '.xlsx';
   saveBlobAs(blob, fn); toast('ดาวน์โหลด ' + fn + ' แล้ว (' + rows.length + ' คน)');
@@ -6540,7 +6589,7 @@ function elRowState(x) {
 function elRows() {
   const R = S.el.view.r, f = S.el;
   return R.rows.filter(x => (f.rSt === 'all' || (f.rSt === 'cancel' ? x.status !== 'active' : x.status === 'active' && (f.rSt === 'active' || (f.rSt === 'done' ? !!x.doneAt : f.rSt === 'notdone' ? !x.doneAt : f.rSt === 'nostart' ? !x.startedAt : true))))
-    && match(f.rq, x.employeeId, x.fullName, x.department, x.unit, x.position));
+    && match(f.rq, x.employeeId, x.fullName, x.department, workDeptOf(x), x.unit, x.position));
 }
 function elReportHtml(m, back) {
   const R = S.el.view.r, c = R.course, s = R.sum, f = S.el;
@@ -6583,7 +6632,7 @@ function elReportHtml(m, back) {
     <tbody>${rows.slice(0, 500).map((x, i) => { const st = elRowState(x); return `<tr>
       <td class="muted">${i + 1}</td><td class="mono">${esc(x.employeeId)}</td>
       <td><b style="font-weight:500">${esc(x.fullName || '(ยังไม่เคยเข้าระบบ)')}</b><small class="muted" style="display:block">${esc(x.position || '')}</small></td>
-      <td><small>${esc([x.department, x.unit].filter(Boolean).join(' · '))}</small></td>
+      <td><small>${esc([deptTxt(x.department, x), x.unit].filter(Boolean).join(' · '))}</small></td>
       <td>${x.src === 'assign' ? '<span class="tag">มอบหมาย</span>' : '<span class="tag">สมัครเอง</span>'}</td>
       ${on('pre') ? `<td>${x.prePct == null ? '<span class="muted">-</span>' : `${x.preScore}/${x.preMax} <small class="muted">(${elPctTxt(x.prePct)})</small>`}</td>` : ''}
       ${on('lesson') ? `<td>${x.lessonsDone}/${x.lessonsTotal}</td>` : ''}
@@ -6605,7 +6654,7 @@ function elEvalAggHtml(R) {
 function elXlsx() {
   const R = S.el.view.r, c = R.course, s = R.sum, on = k => c.parts[k] && c.parts[k].on;
   const stamp = new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
-  const head = ['ลำดับ', 'รหัสบุคลากร', 'ชื่อ-นามสกุล', 'ตำแหน่ง', 'หน่วยงาน', 'หน่วยงานย่อย', 'ที่มา', 'สถานะ'];
+  const head = ['ลำดับ', 'รหัสบุคลากร', 'ชื่อ-นามสกุล', 'ตำแหน่ง', 'หน่วยงาน', 'ฝ่ายที่ปฏิบัติงาน', 'หน่วยงานย่อย', 'ที่มา', 'สถานะ'];
   if (on('pre')) head.push('Pretest (คะแนน)', 'Pretest (เต็ม)', 'Pretest (%)');
   if (on('lesson')) head.push('บทเรียนที่เรียนแล้ว', 'จำนวนบททั้งหมด');
   if (on('post')) head.push('Posttest คะแนนดีที่สุด', 'Posttest (เต็ม)', 'Posttest (%)', 'จำนวนครั้งที่ทำ', 'ผ่านเกณฑ์');
@@ -6614,7 +6663,7 @@ function elXlsx() {
   const out = [[c.title], ['สรุปผลหลักสูตรออนไลน์ · ข้อมูล ณ ' + stamp], [], head];
   const st = { 0: 1, 3: 2 };
   R.rows.forEach((x, i) => {
-    const r = [i + 1, x.employeeId, x.fullName || '(ยังไม่เคยเข้าระบบ)', x.position || '', x.department || '', x.unit || '', x.src === 'assign' ? 'มอบหมาย' : 'สมัครเอง', elRowState(x)[0]];
+    const r = [i + 1, x.employeeId, x.fullName || '(ยังไม่เคยเข้าระบบ)', x.position || '', x.department || '', workDeptOf(x), x.unit || '', x.src === 'assign' ? 'มอบหมาย' : 'สมัครเอง', elRowState(x)[0]];
     if (on('pre')) r.push(x.preScore == null ? '' : x.preScore, x.preMax == null ? '' : x.preMax, x.prePct == null ? '' : x.prePct);
     if (on('lesson')) r.push(x.lessonsDone, x.lessonsTotal);
     if (on('post')) r.push(x.postBest == null ? '' : x.postBest, x.postMax == null ? '' : x.postMax, x.postPct == null ? '' : x.postPct, x.postTries || '', x.postPassAt ? 'ผ่าน' : x.postTries ? 'ไม่ผ่าน' : '');
@@ -6634,7 +6683,7 @@ function elXlsx() {
   if (on('pre') && on('post')) s2.push(['คะแนนเพิ่มขึ้นเฉลี่ย (คนที่ทำทั้งสองครั้ง)', s.gain == null ? '' : s.gain, s.pairN]);
   const st2 = { 0: 2 }; for (let i = 1; i < s2.length; i++) st2[i] = s2[i][0] === 'คะแนนเฉลี่ย' ? 2 : 3;
   const sheets = [{ name: 'สรุป', rows: s2, styles: st2, widths: [44, 14, 12] },
-    { name: 'รายชื่อผู้เข้าอบรม', rows: out, styles: st, widths: [7, 12, 26, 24, 24, 20, 11, 13].concat(head.slice(8).map(() => 14)), merges: ['A1:H1', 'A2:H2'], freeze: 4 }];
+    { name: 'รายชื่อผู้เข้าอบรม', rows: out, styles: st, widths: [7, 12, 26, 24, 24, 22, 20, 11, 13].concat(head.slice(9).map(() => 14)), merges: ['A1:I1', 'A2:I2'], freeze: 4 }];
   if (on('eval') && R.evalN) {
     const s3 = [['ข้อ', 'คำถาม', 'ค่าเฉลี่ย (เต็ม 5)', 'ผู้ตอบ', '5', '4', '3', '2', '1']];
     R.evalAgg.forEach((e, i) => { if (e.type === 'rate') s3.push([i + 1, e.q, e.avg == null ? '' : e.avg, e.n, e.dist[4], e.dist[3], e.dist[2], e.dist[1], e.dist[0]]); });
@@ -6708,7 +6757,7 @@ async function elAssignCheck() {
       ${r.bad.length ? `<p class="small el-no">รูปแบบไม่ถูกต้อง (ต้องเป็นตัวเลข 7 หลัก): ${esc(r.bad.slice(0, 15).join(', '))}${r.bad.length > 15 ? ' …' : ''}</p>` : ''}
       ${r.unknown.length ? `<div class="pf-warn" style="margin:8px 0"><span class="msr">person_search</span><span>ไม่พบในทะเบียน HRD Center (ยังไม่เคยเข้าระบบ): ${esc(r.unknown.slice(0, 15).map(x => x.emp).join(', '))}${r.unknown.length > 15 ? ' …' : ''}
         <label class="check small" style="display:flex;margin-top:6px"><input type="checkbox" id="elAsInc"> บันทึกรหัสเหล่านี้ด้วย (เห็นหลักสูตรเมื่อเข้าระบบด้วย HR Connect ครั้งแรก · ตรวจรหัสให้ถูกก่อน)</label></span></div>` : ''}
-      ${r.found.length ? `<div class="table-wrap el-as-tbl"><table class="tbl"><thead><tr><th>รหัส</th><th>ชื่อ-สกุล</th><th>หน่วยงาน</th><th>อีเมล</th><th></th></tr></thead><tbody>${r.found.slice(0, 200).map(x => `<tr><td class="mono">${esc(x.emp)}</td><td>${esc(x.name)}</td><td><small>${esc(x.department)}</small></td>
+      ${r.found.length ? `<div class="table-wrap el-as-tbl"><table class="tbl"><thead><tr><th>รหัส</th><th>ชื่อ-สกุล</th><th>หน่วยงาน</th><th>อีเมล</th><th></th></tr></thead><tbody>${r.found.slice(0, 200).map(x => `<tr><td class="mono">${esc(x.emp)}</td><td>${esc(x.name)}</td><td><small>${esc(deptTxt(x.department, { employeeId: x.emp }))}</small></td>
         <td>${x.email ? '<span class="msr el-ok" title="มีอีเมล">mail</span>' : '<small class="muted">ไม่มี</small>'}</td><td>${!x.active ? '<span class="badge b-red">ปิดการใช้งาน</span>' : x.was === 'already' ? '<span class="badge b-gray">มีอยู่แล้ว</span>' : x.was === 'cancelled' ? '<span class="badge b-amber">เคยยกเลิก</span>' : '<span class="badge b-blue">ใหม่</span>'}</td></tr>`).join('')}</tbody></table>
         ${r.found.length > 200 ? `<p class="muted small" style="padding:8px">แสดง 200 คนแรกจาก ${r.found.length} คน</p>` : ''}</div>` : ''}`;
   } catch (e) { toast(e.message, 'err'); } finally { setBtnLoading(b, false); }
@@ -6929,7 +6978,7 @@ function scPeopleForm(p, pre) {
         lk.textContent = 'กำลังค้นหา...';
         try {
           const r = await api('succLookup', S.token, val); if (!document.contains(em) || em.value !== val) return;
-          if (r.found) { nm.value = r.fullName; ps.value = r.position; nm.readOnly = ps.readOnly = true; lk.textContent = 'พบในทะเบียน HRD Center' + (r.department ? ' · ' + r.department : '') + (r.active ? '' : ' · บัญชีถูกปิดใช้งาน'); }
+          if (r.found) { nm.value = r.fullName; ps.value = r.position; nm.readOnly = ps.readOnly = true; lk.textContent = 'พบในทะเบียน HRD Center' + (r.department ? ' · ' + deptTxt(r.department, r) : '') + (r.active ? '' : ' · บัญชีถูกปิดใช้งาน'); }
           else lk.textContent = 'ไม่พบในทะเบียน (ยังไม่เคยเข้าระบบ HRD Center) — พิมพ์ชื่อ-สกุลและตำแหน่งเองได้';
         } catch (e) { if (document.contains(lk)) lk.textContent = e.message; }
       });
@@ -7175,7 +7224,7 @@ function exPeopleForm(p) {
         try {
           const r = await api('execLookup', S.token, val); if (!document.contains(em) || em.value !== val) return;
           const other = S.ex.data.people.filter(x => scSame(x.employeeId, val)).map(x => EX_GRP[x.grp]);
-          if (r.found) { nm.value = r.fullName; ps.value = r.position; nm.readOnly = ps.readOnly = true; lk.textContent = 'พบในทะเบียน HRD Center' + (r.department ? ' · ' + r.department : '') + (r.active ? '' : ' · บัญชีถูกปิดใช้งาน');
+          if (r.found) { nm.value = r.fullName; ps.value = r.position; nm.readOnly = ps.readOnly = true; lk.textContent = 'พบในทะเบียน HRD Center' + (r.department ? ' · ' + deptTxt(r.department, r) : '') + (r.active ? '' : ' · บัญชีถูกปิดใช้งาน');
             const dp = $('#f_dept'); if (r.dept && dp && !dp.dataset.touched) dp.value = r.dept; else if (r.department && !r.dept) lk.textContent += ' — ไม่ตรงกับรายการฝ่าย กรุณาเลือกฝ่าย'; }
           else lk.textContent = 'ไม่พบในทะเบียน (ยังไม่เคยเข้าระบบ HRD Center) — พิมพ์ชื่อ-สกุลและตำแหน่งเองได้';
           if (other.length) lk.textContent += ' · อยู่ในกลุ่ม' + other.join(', ') + 'ด้วย (ใช้ประวัติอบรมชุดเดียวกัน)';
@@ -7204,7 +7253,7 @@ function exManyForm() {
       const show = () => {
         const ok = rows.filter(r => r.found && !r.dup), dept = $('#f_dept').value;
         box.innerHTML = !rows.length ? '' : `<div class="table-wrap"><table class="tbl ex-mtbl"><thead><tr><th>รหัส</th><th>ชื่อ-สกุล</th><th>ตำแหน่ง</th><th>ฝ่าย</th><th></th></tr></thead><tbody>${rows.map(r => `<tr${r.found && !r.dup ? '' : ' class="ex-skip"'}>
-          <td>${esc(r.employeeId)}</td><td>${esc(r.fullName || '-')}</td><td>${esc(r.position || '-')}</td><td>${esc(r.dept ? scDept(r.dept) : r.department || (dept ? scDept(dept) : nodept ? 'ระดับโรงพยาบาล' : '-'))}</td>
+          <td>${esc(r.employeeId)}</td><td>${esc(r.fullName || '-')}</td><td>${esc(r.position || '-')}</td><td>${esc(r.dept ? scDept(r.dept) + (workDeptOf(r) ? ' · ปฏิบัติงานที่' + workDeptOf(r) : '') : deptTxt(r.department, r) || (dept ? scDept(dept) : nodept ? 'ระดับโรงพยาบาล' : '-'))}</td>
           <td>${r.bad ? '<span class="badge b-red">ไม่ใช่ 7 หลัก</span>' : !r.found ? '<span class="badge b-red">ไม่พบในทะเบียน</span>' : r.dup ? '<span class="badge b-gray">อยู่ในกลุ่มแล้ว</span>' : '<span class="badge b-green">เพิ่มได้</span>'}</td></tr>`).join('')}</tbody></table></div>
           <p class="small muted" style="margin:6px 0 0">เพิ่มได้ ${ok.length} คน${rows.length - ok.length ? ' · ข้าม ' + (rows.length - ok.length) + ' คน (คนที่ไม่พบในทะเบียน ให้เพิ่มทีละคนแล้วพิมพ์ชื่อเอง)' : ''}</p>`;
       };
@@ -7476,7 +7525,7 @@ function renderPipList() {
   const fys = Array.from(new Set(S.pips.map(pipFY).filter(Boolean).concat([fiscalYearBE()]))).sort((a, b) => b - a);
   if (S.pf.fy === '') S.pf.fy = S.pips.some(r => pipFY(r) === fiscalYearBE()) || !S.pips.length ? String(fiscalYearBE()) : 'all';
   const inFy = S.pips.filter(r => S.pf.fy === 'all' || String(pipFY(r)) === S.pf.fy);
-  const base = inFy.filter(r => match(S.pv.q, r.fullName, r.employeeId, r.department, r.unit, r.sup1Name, r.sup2Name));
+  const base = inFy.filter(r => match(S.pv.q, r.fullName, r.employeeId, r.department, workDeptOf(r), r.unit, r.sup1Name, r.sup2Name));
   const cnt = k => base.filter(r => k === 'all' || r.status === k).length;
   const list = base;
   const chips = [['all', 'ทั้งหมด']].concat(A ? [] : [['todo', 'รอฉันลงนาม']]).concat(Object.keys(PIP_ST).map(k => [k, PIP_ST[k][0]]));
@@ -7487,7 +7536,7 @@ function renderPipList() {
     <tbody>${rows.map(r => `<tr${todo(r) ? ' class="pip-todo"' : ''}>
       <td style="min-width:260px"><div class="t-main"><div class="doc-ic" style="${cvar('indigo')}"><span class="msr">trending_up</span></div>
         <div><a class="doc-link" data-action="pipView" data-id="${esc(r.id)}">${esc(r.fullName)}</a>
-        <div class="muted small">รหัส ${esc(r.employeeId)} · ${esc([r.position, r.department].filter(Boolean).join(' · '))}</div>
+        <div class="muted small">รหัส ${esc(r.employeeId)} · ${esc([r.position, deptTxt(r.department, r)].filter(Boolean).join(' · '))}</div>
         ${!A && r.myRoles && r.myRoles.length ? `<div class="type-chips" style="margin-top:4px">${r.myRoles.map(k => `<span class="tag">ฉัน: ${PIP_ROLE[k]}</span>`).join('')}</div>` : ''}</div></div></td>
       <td class="small" style="min-width:140px">${esc(thRange(r['r' + (r.round === '2' ? '2' : '1') + 'Start'], r['r' + (r.round === '2' ? '2' : '1') + 'End']) || '-')}</td>
       <td class="small" style="min-width:150px">${esc(r.sup1Name)}<br>${pipPersonSt(r, 'sup1')}</td>
@@ -7501,7 +7550,7 @@ function renderPipList() {
       </div></td></tr>`).join('')}</tbody></table></div>`;
   const trackHtml = rows => `<div class="trk-list">${rows.map(r => `<div class="trk-row${todo(r) ? ' pip-todo' : ''}">
       <div class="trk-who"><span class="mono">${esc(r.employeeId)}</span><a class="doc-link" data-action="pipView" data-id="${esc(r.id)}">${esc(r.fullName)}</a>
-        <small class="muted">${esc(r.department || '')}</small></div>
+        <small class="muted">${esc(deptTxt(r.department, r))}</small></div>
       ${pipTrackLine(r)}</div>`).join('')}</div>`;
   const evTrackHtml = rows => `<div class="trk-list">${rows.map(r => `<div class="trk-row${todo(r) ? ' pip-todo' : ''}">
       <div class="trk-who"><span class="mono">${esc(r.employeeId)}</span><a class="doc-link" data-action="pipView" data-id="${esc(r.id)}">${esc(r.fullName)}</a>
@@ -7620,13 +7669,13 @@ function pipExport() {
   s1.push([]); s1.push(['แยกตามฝ่าย']); st1[s1.length - 1] = 4; s1.push(['ฝ่าย'].concat(H1.slice(1))); st1[s1.length - 1] = 2;
   Array.from(new Set(rows.map(r => r.department || '(ไม่ระบุฝ่าย)'))).sort((a, b) => a.localeCompare(b, 'th'))
     .forEach(dp => { s1.push(statRow(dp, rows.filter(r => (r.department || '(ไม่ระบุฝ่าย)') === dp))); st1[s1.length - 1] = 3; });
-  const head = ['ลำดับ', 'ปีงบประมาณ', 'รอบที่', 'รหัสบุคลากร', 'ชื่อ-สกุล', 'ตำแหน่ง', 'ฝ่าย', 'หน่วยงาน', 'ระยะเวลาแผน', 'ผู้บังคับบัญชาโดยตรง', 'ผู้บังคับบัญชาที่สูงขึ้นไป', 'สถานะ', 'จำนวนเป้าหมาย'];
+  const head = ['ลำดับ', 'ปีงบประมาณ', 'รอบที่', 'รหัสบุคลากร', 'ชื่อ-สกุล', 'ตำแหน่ง', 'ฝ่าย', 'ฝ่ายที่ปฏิบัติงาน', 'หน่วยงาน', 'ระยะเวลาแผน', 'ผู้บังคับบัญชาโดยตรง', 'ผู้บังคับบัญชาที่สูงขึ้นไป', 'สถานะ', 'จำนวนเป้าหมาย'];
   [1, 2, 3].forEach(i => head.push('เป้าหมายที่ ' + i, 'การดำเนินการ (เป้าหมายที่ ' + i + ')', 'ผลลัพธ์การปฏิบัติงาน (เป้าหมายที่ ' + i + ')', 'ผลประเมิน (เป้าหมายที่ ' + i + ')'));
   head.push('สรุปผลการประเมิน', 'เหตุผล', 'ลงนามครบ (ขั้นกำหนดแผน)', 'เปิดประเมินผล', 'ผบ.โดยตรงส่งผล', 'อนุมัติผล');
   const s2 = [head];
   rows.forEach((r, i) => {
     const k = r.round === '2' ? '2' : '1', es = r.evalSigns || {}, sg = r.signs || {};
-    const line = [i + 1, pipFY(r) || '', Number(k), r.employeeId, r.fullName, r.position || '', r.department || '', r.unit || PIP_UNIT_DEFAULT,
+    const line = [i + 1, pipFY(r) || '', Number(k), r.employeeId, r.fullName, r.position || '', r.department || '', workDeptOf(r), r.unit || PIP_UNIT_DEFAULT,
       thRange(r['r' + k + 'Start'], r['r' + k + 'End']) || '', r.sup1Name || '', r.sup2Name || '', stName(r), r.kpiHidden ? '' : (r.kpis || []).length];
     [0, 1, 2].forEach(j => { const kp = r.kpiHidden ? null : (r.kpis || [])[j];
       line.push(kp ? kp.goal || '' : '', kp ? (kp.actions || []).filter(Boolean).map((a, n) => (n + 1) + '. ' + a).join('\n') : '', kp ? kp.result || '' : '', kp ? (kp.eval === 'pass' ? 'ผ่าน' : kp.eval === 'fail' ? 'ไม่ผ่าน' : '') : ''); });
@@ -7634,7 +7683,7 @@ function pipExport() {
     s2.push(line);
   });
   const st2 = { 0: 2 }; for (let i = 1; i < s2.length; i++) st2[i] = 3;
-  const w2 = [6, 10, 7, 12, 24, 22, 22, 22, 22, 22, 22, 18, 10].concat([].concat(...[1, 2, 3].map(() => [34, 40, 34, 10]))).concat([16, 30, 14, 14, 14, 14]);
+  const w2 = [6, 10, 7, 12, 24, 22, 22, 22, 22, 22, 22, 22, 18, 10].concat([].concat(...[1, 2, 3].map(() => [34, 40, 34, 10]))).concat([16, 30, 14, 14, 14, 14]);
   const blob = xlsxBlob([
     { name: 'สรุปภาพรวม', rows: s1, styles: st1, widths: [34, 11, 14, 11, 18, 14, 12, 14, 9, 9, 11], merges: ['A1:K1', 'A2:K2'] },
     { name: 'รายละเอียดรายบุคคล', rows: s2, styles: st2, widths: w2, freeze: 1 }
@@ -7708,7 +7757,7 @@ function renderPipEditor() {
   const cur = S.pv.id ? pipCur() : null;
   const isNew = !S.pv.id;
   const rk = String(d.round || '1') === '2' ? '2' : '1';
-  const people = A ? `<datalist id="pipPeople">${(S.users || []).filter(u => u.status === 'active').map(u => `<option value="${esc(u.employeeId)}">${esc(u.fullName)} · ${esc(u.department || '')}</option>`).join('')}</datalist>` : '';
+  const people = A ? `<datalist id="pipPeople">${(S.users || []).filter(u => u.status === 'active').map(u => `<option value="${esc(u.employeeId)}">${esc(u.fullName)} · ${esc(deptTxt(u.department, u))}</option>`).join('')}</datalist>` : '';
   const personRow = (k, label, posKey) => `${pipIn(k, 'รหัสบุคลากร ' + label, { req: true, list: 'pipPeople', mode: 'numeric', max: 7, hint: `<div class="pip-who" id="who_${k}">${pipWho(k)}</div>` })}${pipIn(posKey, 'ตำแหน่ง (' + label + ')', { ph: 'ดึงจากข้อมูลผู้ใช้งาน แก้ไขได้' })}`;
   const header = A ? `
   <div class="card req-sec"><div class="card-h"><h3><span class="msr">group</span>ผู้เกี่ยวข้อง</h3><span class="muted small">พิมพ์รหัส 7 หลัก ระบบดึงชื่อ ตำแหน่ง ฝ่ายให้</span></div><div class="card-b"><div class="req-grid">
@@ -8110,7 +8159,7 @@ function renderPipView() {
     <div class="pip-info">
       <div><small>รหัสบุคลากร</small><b>${esc(r.employeeId)}</b></div>
       <div><small>ตำแหน่ง</small><b>${esc(r.position || '-')}</b></div>
-      <div><small>ฝ่าย</small><b>${esc(r.department || '-')}</b></div>
+      <div><small>ฝ่าย</small><b>${esc(r.department || '-')}</b>${workDeptOf(r) ? `<small>ปฏิบัติงานที่${esc(workDeptOf(r))}</small>` : ''}</div>
       <div><small>หน่วยงาน</small><b>${esc(r.unit || PIP_UNIT_DEFAULT)}</b></div>
       <div><small>แผน PIP</small><b>รอบที่ ${k}</b></div>
       <div><small>ระยะเวลา</small><b>${esc(thRange(r['r' + k + 'Start'], r['r' + k + 'End']) || '-')}</b></div>
@@ -8599,7 +8648,7 @@ function renderActList() {
 }
 function renderAttendance() {
   const a = S.att.activity, rows = S.att.rows;
-  const list = rows.map((r, i) => Object.assign({ no: i + 1 }, r)).filter(r => match(S.f.attQ, r.fullName, r.employeeId, r.department, r.position, r.username));
+  const list = rows.map((r, i) => Object.assign({ no: i + 1 }, r)).filter(r => match(S.f.attQ, r.fullName, r.employeeId, r.department, workDeptOf(r), r.position, r.username));
   return `
   <div class="card page-head" style="${cvar(actSt(a).c)}">
     <div class="ph-ic"><span class="msr">event_available</span></div>
@@ -8622,7 +8671,7 @@ function renderAttendance() {
       <td class="muted">${r.no}</td>
       <td><div class="t-main"><div class="avatar sm">${esc(initial(r.fullName))}</div><div><b>${esc(r.fullName)}</b><small>@${esc(r.username)}</small></div></div></td>
       <td><span class="mono">${esc(r.employeeId)}</span></td>
-      <td>${esc(r.position || '-')}<br><small class="muted">${esc(r.department || '')}</small></td>
+      <td>${esc(r.position || '-')}<br><small class="muted">${esc(deptTxt(r.department, r))}</small></td>
       <td class="small" style="white-space:nowrap">${fmtDate(r.checkedAt, true)}<br><small class="muted"><span class="msr" style="font-size:13px;vertical-align:-2px">${r.method === 'staff' ? 'badge' : r.method === 'code' ? 'pin' : 'qr_code_scanner'}</span> ${r.method === 'staff' ? 'สแกนโดย ' + esc(r.scannedBy || 'เจ้าหน้าที่') : r.method === 'code' ? 'รหัสกิจกรรม' : 'สแกน QR'} · ยืนยันรหัสผ่านแล้ว</small></td>
       <td><div class="actions"><button class="icon-btn danger" data-action="attDel" data-id="${esc(r.id)}" title="ลบรายชื่อนี้"><span class="msr">person_remove</span></button></div></td>
     </tr>`).join('')}</tbody></table></div>`
@@ -9014,7 +9063,7 @@ function stItemHtml(it) {
     : ['declined', 'cancel', 'expired', 'error'].indexOf(it.state) > -1 && u.id ? `<button class="btn btn-light btn-sm" data-action="stSend" data-k="${it.k}"><span class="msr">refresh</span>ส่งคำขออีกครั้ง</button>` : '';
   return `<div class="st-item st-${it.state}">
     <div class="avatar">${esc(initial(u.fullName || '?'))}</div>
-    <div class="grow"><b>${esc(u.fullName || '-')}</b><small>${esc(u.employeeId || '')} · ${esc(u.position || '')} · ${esc(u.department || '')}</small>
+    <div class="grow"><b>${esc(u.fullName || '-')}</b><small>${esc(u.employeeId || '')} · ${esc(u.position || '')} · ${esc(deptTxt(u.department, u))}</small>
       <div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="badge ${lb[0]}">${it.state === 'pending' ? '<span class="spin-dot"></span>' : ''}${lb[1]}</span>
       ${it.checkedAt ? `<small class="muted">${fmtDate(it.checkedAt, true)}</small>` : ''}${it.msg ? `<small style="color:var(--red)">${esc(it.msg)}</small>` : ''}</div></div>
     <div class="st-acts">${acts}</div></div>`;
@@ -9109,7 +9158,7 @@ function renderMyQr() {
     <div class="card"><div class="card-b" style="text-align:center;padding:24px">
       <div style="display:inline-block;padding:10px;border:2px solid var(--teal);border-radius:18px;background:#fff">${qrHtml}</div>
       <h3 style="margin:12px 0 2px">${esc(q.fullName || S.user.fullName)}</h3>
-      <p class="muted" style="margin:0">รหัสบุคลากร ${esc(q.employeeId || '')} · ${esc(q.department || '')}</p>
+      <p class="muted" style="margin:0">รหัสบุคลากร ${esc(q.employeeId || '')} · ${esc(deptTxt(q.department, q))}</p>
       <div class="notice" style="text-align:left;margin:16px 0 0;background:var(--teal-50);color:#0b5e66;border-color:#bfe6e6"><span class="msr">info</span>
         <div>แสดง QR Code นี้ให้<b>เจ้าหน้าที่สแกน</b> ณ จุดลงทะเบียน แล้ว<b>เปิดหน้านี้ค้างไว้</b> — เมื่อเจ้าหน้าที่ส่งคำขอ ระบบจะให้ใส่รหัสผ่านเพื่อยืนยันการเข้าร่วม</div></div>
       <div id="pendBox" style="margin-top:12px"><small class="muted"><span class="spin-dot"></span> รอคำขอยืนยันจากเจ้าหน้าที่...</small></div>
@@ -9673,6 +9722,7 @@ async function loadUsers() {
 }
 function setUsers(list) {
   S.users = list;
+  const wm = {}; list.forEach(u => { const w = u.status === 'active' ? workDeptOf(u) : ''; if (w) wm[empK(u.employeeId)] = w; }); S.workDepts = wm;   // build 2569-12-10.4
   S.counts.pendingUsers = list.filter(u => u.status === 'pending').length;
   S.counts.users = list.filter(u => u.status === 'active').length;
   refreshCounts(); render();
@@ -9680,7 +9730,7 @@ function setUsers(list) {
 S.userSel = new Set();
 function userListFiltered() {
   return S.users.filter(u => (S.f.userSt === 'all' || u.status === S.f.userSt) &&
-    match(S.f.userQ, u.fullName, u.fullNameEn, u.username, u.employeeId, u.position, u.department, u.email, u.level, u.adminPosition, u.academicPosition));
+    match(S.f.userQ, u.fullName, u.fullNameEn, u.username, u.employeeId, u.position, u.department, workDeptOf(u), u.email, u.level, u.adminPosition, u.academicPosition));
 }
 async function deleteSelectedUsers() {
   const ids = Array.from(S.userSel).filter(id => S.users.some(u => u.id === id));
@@ -9717,7 +9767,7 @@ function renderUsers() {
       <td><div class="t-main"><div class="avatar sm">${esc(initial(u.fullName))}</div>
         <div><b>${esc(u.fullName)}</b><small>${esc(u.fullNameEn)} · @${esc(u.username)}</small>${u.email ? `<small class="muted"><span class="msr" style="font-size:13px;vertical-align:-2px">mail</span> ${esc(u.email)}</small>` : '<small class="muted" style="color:var(--amber,#b7791f)">ยังไม่มีอีเมล</small>'}</div></div></td>
       <td><span class="mono">${esc(u.employeeId)}</span>${(() => { const r = ROLE_LBL[u.roleKey] || ROLE_LBL.user; return u.roleKey && u.roleKey !== 'user' ? `<br><span class="badge ${r[1]} role-badge"><span class="msr" style="font-size:13px">shield_person</span>${r[0]}</span>` : ''; })()}</td>
-      <td>${esc(posLevel(u) || '-')}<br><small class="muted">${esc([u.department, u.adminPosition, u.academicPosition].filter(Boolean).join(' · '))}</small>${hireLine(u)}</td>
+      <td>${esc(posLevel(u) || '-')}<br><small class="muted">${esc([deptTxt(u.department, u), u.adminPosition, u.academicPosition].filter(Boolean).join(' · '))}</small>${hireLine(u)}</td>
       <td><span class="badge ${st.cls}">${st.label}</span></td>
       <td class="muted small">${u.lastLogin ? timeAgo(u.lastLogin) : 'ยังไม่เคยเข้าใช้'}${u.lastLoginVia ? '<br>ผ่าน ' + esc(u.lastLoginVia) : ''}<br>ลงทะเบียน ${fmtDate(u.createdAt)}</td>
       <td><div class="actions">
@@ -9740,11 +9790,12 @@ function openUserForm(u) {
     { k: 'firstNameEn', label: 'ชื่อ (ภาษาอังกฤษ) — ไม่ต้องระบุคำนำหน้า', req: true, ph: 'e.g. Somchai' }, { k: 'lastNameEn', label: 'นามสกุล (ภาษาอังกฤษ)', req: true },
     { k: 'employeeId', label: 'รหัสบุคลากร (7 หลัก)', req: true }, { k: 'position', label: 'ตำแหน่ง', req: true },
     F_ACAD, F_ADMIN, F_LEVEL,
-    { k: 'department', label: 'ฝ่าย', req: true }, { k: 'email', label: 'อีเมล', type: 'email' }
+    { k: 'department', label: 'ฝ่าย (ฝ่ายสังกัด)', req: true }, { k: 'email', label: 'อีเมล', type: 'email' },
+    { k: '__work' }
   ].filter(Boolean);
   openModal({
     title: isNew ? 'เพิ่มผู้ใช้งาน' : 'แก้ไขข้อมูลผู้ใช้งาน', icon: isNew ? 'person_add' : 'manage_accounts', confirmSave: ASK.save(!isNew), confirmCancel: true,
-    body: `${isNew ? '<div class="notice" style="margin-bottom:12px"><span class="msr">info</span><div>บุคลากรเข้าสู่ระบบด้วย<b>รหัสบุคลากร + รหัสผ่าน SOMDEJ HR Connect</b> (ไม่ต้องตั้งรหัสผ่านใน HRD Center) · ชื่อ ตำแหน่ง ฝ่าย จะปรับตาม HR Connect ทุกครั้งที่เข้าระบบ</div></div>' : ''}<form id="mForm" class="form-grid" onsubmit="return false" autocomplete="off">${fields.map(f => f.k === '__pfx' ? prefixFieldsHtml(u.prefixTh || '', false) : fieldHtml(f, u[f.k] || '')).join('')}</form>`,
+    body: `${isNew ? '<div class="notice" style="margin-bottom:12px"><span class="msr">info</span><div>บุคลากรเข้าสู่ระบบด้วย<b>รหัสบุคลากร + รหัสผ่าน SOMDEJ HR Connect</b> (ไม่ต้องตั้งรหัสผ่านใน HRD Center) · ชื่อ ตำแหน่ง ฝ่าย จะปรับตาม HR Connect ทุกครั้งที่เข้าระบบ</div></div>' : ''}<form id="mForm" class="form-grid" onsubmit="return false" autocomplete="off">${fields.map(f => f.k === '__pfx' ? prefixFieldsHtml(u.prefixTh || '', false) : f.k === '__work' ? workDeptField(u) : fieldHtml(f, u[f.k] || '')).join('')}</form>`,
     validate: () => {
       const d0 = readPrefix(null, collect($('#mForm'))); const pe = prefixCheck(d0, false); if (pe) { toast(pe, 'err'); return false; }
       if (!/^[0-9]{7}$/.test(d0.employeeId)) { toast('รหัสบุคลากรต้องเป็นตัวเลข 7 หลัก', 'err'); return false; }
@@ -9971,7 +10022,7 @@ function openProfile() {
     ];
     openModal({
       title: 'ข้อมูลส่วนตัว', icon: 'badge', confirmSave: ASK.save(true), confirmCancel: true, okText: 'บันทึกการแก้ไข',
-      body: `<form id="mForm" class="form-grid" onsubmit="return false" autocomplete="off">${fields.map(f => f.k === '__pfx' ? prefixFieldsHtml(u.prefixTh || '', true) : fieldHtml(f, u[f.k] || '')).join('')}</form>
+      body: `<form id="mForm" class="form-grid" onsubmit="return false" autocomplete="off">${fields.map(f => f.k === '__pfx' ? prefixFieldsHtml(u.prefixTh || '', true) : fieldHtml(f, u[f.k] || '')).join('')}${workDeptView(u)}</form>
              <p class="hint" style="margin-top:12px">${isAdmin() ? 'ข้อมูลบุคลากรของคุณ (บัญชีที่ผูกไว้) ใช้ในแบบฟอร์ม PIP และแบบฟอร์มขออนุมัติ · ชื่อในบัญชี Admin ปรับตามให้อัตโนมัติ · รหัสบุคลากรแก้ไขได้ที่เมนู "ผู้ใช้งาน"' : 'ชื่อผู้ใช้งานและรหัสบุคลากรแก้ไขเองไม่ได้ หากไม่ถูกต้องกรุณาติดต่อผู้ดูแลระบบ'}</p>`,
       validate: () => {
         const d = readPrefix(null, collect($('#mForm')));
@@ -10039,7 +10090,7 @@ function openProfileHrc(u) {
       ${lockField('employeeId', 'รหัสบุคลากร', u.employeeId)}${lockField('prefixTh', 'คำนำหน้าชื่อ', u.prefixTh)}
       ${lockField('firstNameTh', 'ชื่อ (ภาษาไทย)', u.firstNameTh)}${lockField('lastNameTh', 'นามสกุล (ภาษาไทย)', u.lastNameTh)}
       ${lockField('position', 'ตำแหน่ง', u.position)}${lockField('level', 'ระดับ', u.level)}
-      ${lockField('department', 'ฝ่าย', u.department)}${lockField('unit', 'หน่วยงาน', u.unit)}
+      ${lockField('department', 'ฝ่าย', u.department)}${lockField('unit', 'หน่วยงาน', u.unit)}${workDeptView(u)}
       ${fieldHtml({ k: 'firstNameEn', label: 'ชื่อ (ภาษาอังกฤษ) — ไม่บังคับ', ph: 'e.g. Somchai' }, u.firstNameEn || '')}${fieldHtml({ k: 'lastNameEn', label: 'นามสกุล (ภาษาอังกฤษ) — ไม่บังคับ' }, u.lastNameEn || '')}
       ${posField(F_ACAD, u)}${posField(F_ADMIN, u)}${hireFields(u)}
       ${fieldHtml({ k: 'email', label: 'อีเมล (ใช้รับการแจ้งเตือน PIP)', type: 'email', req: true, col: 2 }, u.email || '')}</form>`,
