@@ -893,8 +893,8 @@ tr.tr-todo td{background:#fffbeb}.tr-todo-t{color:#b45309;font-weight:600}
 .sc-dept .card-h{flex-wrap:wrap;gap:8px;padding-bottom:12px}.sc-sel{width:auto;max-width:300px}.sc-dept{margin-bottom:16px}.sc-cols{display:grid;grid-template-columns:1fr 1fr}.sc-cols.one{grid-template-columns:1fr}.sc-col{min-width:0}.sc-col+.sc-col{border-left:1px solid var(--line-2)}
 .sc-col-h{display:flex;align-items:center;gap:8px;padding:12px 20px 8px}.sc-col-h .grow{flex:1}.sc-none{padding:4px 20px 18px}
 .sc-row{display:flex;align-items:center;gap:12px;padding:12px 20px;border-top:1px solid var(--line-2)}.sc-who{flex:1;min-width:0}.sc-who small{display:block}.sc-who a b{font-weight:600}.sc-row .actions{display:flex;flex-shrink:0}
-.sc-cert a{display:block;white-space:nowrap}.sc-ptbl{min-width:1100px}.sc-ptbl td{vertical-align:top}.sc-ptbl .nw,.sc-ptbl td:nth-child(3),.sc-ptbl td:nth-child(4){white-space:nowrap}.sc-ptbl td:nth-child(5){min-width:150px}.sc-ptbl .sc-work{display:block;margin-top:4px;font-size:12.5px}.sc-ptbl .sc-pg{min-width:150px}.sc-ptbl .sc-prog{margin:0}.sc-ptbl .actions{display:flex;justify-content:flex-end}
-.sc-dept .card-h .btn-sm{margin-left:6px}.sc-dept .sc-none{padding:14px 20px 18px}.sc-info{display:grid;grid-template-columns:repeat(4,minmax(120px,auto));gap:6px 22px;margin-top:12px}.sc-info small,.sc-info b{display:block}.sc-info b{font-weight:600}
+.sc-cert a{display:block;white-space:nowrap}.sc-ptbl{min-width:1100px}.sc-ptbl th{text-transform:none}.sc-ptbl td{vertical-align:top}.sc-ptbl .nw,.sc-ptbl td:nth-child(3){white-space:nowrap}.sc-ptbl td:nth-child(5){min-width:150px}.sc-ptbl .sc-work{display:block;margin-top:4px;font-size:12.5px}.sc-ptbl .sc-pg{min-width:150px}.sc-ptbl .sc-prog{margin:0}.sc-ptbl .actions{display:flex;justify-content:flex-end}
+.sc-dept .card-h .btn-sm{margin-left:6px}.sc-dept .sc-none{padding:14px 20px 18px}.sc-info{display:grid;grid-template-columns:repeat(5,minmax(120px,auto));gap:6px 22px;margin-top:12px}.sc-info small,.sc-info b{display:block}.sc-info b{font-weight:600}
 @media (max-width:760px){.sc-info{grid-template-columns:1fr 1fr}}.sc-prog{max-width:240px;margin-top:4px}.sc-work{color:var(--text-2)}.sc-detail{display:block;white-space:pre-line}.sc-ck{color:#b6c1d1;font-size:24px}.sc-ck.on{color:var(--green)}.sc-st{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
 .sc-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:20px;margin-bottom:16px}.sc-head h2{font-size:20px}.sc-pos{display:grid;gap:6px;margin-top:10px;font-size:14.5px}.sc-pos small{display:inline}
 .ex-seg{flex-wrap:wrap}.ex-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:16px}.ex-stat .badge{align-self:flex-start}.ex-stat b{display:block;margin-top:6px}.ex-warn{display:block;color:var(--amber)}
@@ -1275,8 +1275,8 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.28.0',
-  BUILD: '2569-12-18.1'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.29.0',
+  BUILD: '2569-12-18.2'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
@@ -6902,14 +6902,24 @@ function scPeopleHtml() {
     : `<div class="card">${s.q || s.fLv ? emptyState('person_search', 'ไม่พบรายชื่อ', 'ลองเปลี่ยนคำค้นหาหรือตัวกรอง') : emptyState('supervisor_account', 'ยังไม่มีรายชื่อ Successor', 'กด "เพิ่ม Successor" เพื่อเริ่มต้น')}</div>`}`;
 }
 /* build 2569-12-18.1 — แสดงเป็นแถว: รหัส ชื่อ นามสกุล ตำแหน่ง ตำแหน่งทางวิชาการ ตำแหน่งทางบริหาร วันที่บรรจุ อายุงานปัจจุบัน */
-const SC_COLS = ['ระดับ', 'รหัสบุคลากร', 'ชื่อ', 'นามสกุล', 'ตำแหน่ง', 'ตำแหน่งทางวิชาการ', 'ตำแหน่งทางบริหาร', 'วันที่บรรจุ', 'อายุงานปัจจุบัน', 'หลักสูตรบังคับ'];
-const scAge = p => tenure(p.hireDate);
+const SC_COLS = ['ระดับ Successor', 'รหัสบุคลากร', 'ชื่อ-นามสกุล', 'ตำแหน่ง', 'ระดับ', 'ตำแหน่งทางวิชาการ', 'ตำแหน่งทางบริหาร', 'วันที่บรรจุ', 'อายุงานปัจจุบัน', 'หลักสูตรบังคับ'];
+/** อายุงานแบบ ปี เดือน วัน (build 2569-12-18.2) นับถึงวันนี้ */
+function tenureYMD(s, now) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (!m) return '';
+  const n = now || new Date(); let y = n.getFullYear() - m[1], mo = n.getMonth() + 1 - m[2], d = n.getDate() - m[3];
+  if (d < 0) { mo--; d += new Date(n.getFullYear(), n.getMonth(), 0).getDate(); }
+  if (mo < 0) { y--; mo += 12; }
+  if (y < 0) return '';
+  const t = [y && y + ' ปี', mo && mo + ' เดือน', d && d + ' วัน'].filter(Boolean).join(' ');
+  return t || 'เริ่มวันนี้';
+}
+const scAge = p => tenureYMD(p.hireDate);
 const scHire = p => p.hireDate ? fmtDate(p.hireDate) : '';
 function scRowHtml(p) {
   const td = (v, c) => `<td${c ? ` class="${c}"` : ''}>${v ? esc(v) : '<span class="muted">-</span>'}</td>`;
   return `<tr class="sc-prow" data-sid="${esc(p.id)}"><td>${scLvBadge(p.level)}${p.workName ? `<small class="sc-work">${esc(p.workName)}</small>` : ''}</td>${td(p.employeeId, 'nw')}
-    <td><a class="link" data-action="succOpen" data-emp="${esc(p.employeeId)}"><b>${esc(p.firstName)}</b></a></td><td><b>${esc(p.lastName)}</b></td>
-    ${td(p.position)}${td(p.academicPosition)}${td(p.adminPosition)}${td(scHire(p), 'nw')}${td(scAge(p), 'nw')}<td class="sc-pg">${scProgHtml(scProg(p.level, p.employeeId))}</td>
+    <td><a class="link" data-action="succOpen" data-emp="${esc(p.employeeId)}"><b>${esc(p.fullName)}</b></a></td>
+    ${td(p.position)}${td(p.posLevel, 'nw')}${td(p.academicPosition)}${td(p.adminPosition)}${td(scHire(p), 'nw')}${td(scAge(p), 'nw')}<td class="sc-pg">${scProgHtml(scProg(p.level, p.employeeId))}</td>
     <td><div class="actions">${scBtn('succOpen', 'history_edu', 'ดู/บันทึกการอบรม', `data-emp="${esc(p.employeeId)}"`)}${scBtn('succEdit', 'edit', 'แก้ไข', `data-id="${esc(p.id)}"`)}${scBtn('succDel', 'delete', 'ลบออกจากรายชื่อ', `data-id="${esc(p.id)}"`)}</div></td></tr>`;
 }
 /* ---------- หลักสูตร ---------- */
@@ -6954,8 +6964,8 @@ function scPersonHtml(emp) {
       <small class="muted">${c.required === 'Y' ? 'บังคับ' : 'ไม่บังคับ'}${c.organizer ? ' · จัดโดย ' + esc(c.organizer) : ''}${c.hours ? ' · ' + esc(c.hours) + ' ชั่วโมง' : ''}</small>${c.detail ? `<small class="muted sc-detail">${esc(c.detail)}</small>` : ''}${isUrl(c.url) ? `<a class="link small" href="${esc(c.url)}" target="_blank" rel="noopener">เปิดลิงก์หลักสูตร</a>` : ''}</div>
       <div class="sc-st">${h ? `<span class="badge b-green">ผ่านแล้ว</span><small class="muted">${esc(scWhen(h))}</small>` : A ? addBtn(c.id) : '<span class="badge b-gray">ยังไม่ผ่าน</span>'}</div></div>`; }).join('') : emptyState('menu_book', 'ยังไม่มีหลักสูตรในระดับนี้', '')}</div>`; }).join('');
   return `${A ? '<button class="btn btn-light" data-action="succBack" style="margin-bottom:14px"><span class="msr">arrow_back</span>กลับไปรายชื่อ</button>' : ''}
-  <div class="card sc-head"><div class="sc-who"><h2>${esc(p.fullName)}</h2><small class="muted">รหัสบุคลากร ${esc(p.employeeId)}${p.position ? ' · ' + esc(p.position) : ''}</small>
-    <div class="sc-info">${[['ตำแหน่งทางวิชาการ', p.academicPosition], ['ตำแหน่งทางบริหาร', p.adminPosition], ['วันที่บรรจุ', scHire(p)], ['อายุงานปัจจุบัน', scAge(p)]].map(x => `<div><small class="muted">${x[0]}</small><b>${esc(x[1] || '-')}</b></div>`).join('')}</div>
+  <div class="card sc-head"><div class="sc-who"><h2>${esc(p.fullName)}</h2><small class="muted">รหัสบุคลากร ${esc(p.employeeId)}${p.position ? ' · ' + esc(p.position) : ''}${p.posLevel ? ' ระดับ ' + esc(p.posLevel) : ''}</small>
+    <div class="sc-info">${[['ระดับ', p.posLevel], ['ตำแหน่งทางวิชาการ', p.academicPosition], ['ตำแหน่งทางบริหาร', p.adminPosition], ['วันที่บรรจุ', scHire(p)], ['อายุงานปัจจุบัน', scAge(p)]].map(x => `<div><small class="muted">${x[0]}</small><b>${esc(x[1] || '-')}</b></div>`).join('')}</div>
     <div class="sc-pos">${pos.map(x => `<div>${scLvBadge(x.level)} ${esc(scDept(x.dept))}${x.workName ? ' · ' + esc(x.workName) : ''}${A && x.note ? `<small class="muted"> — ${esc(x.note)}</small>` : ''}</div>`).join('')}</div></div>${A ? addBtn('') : ''}</div>
   ${blocks}
   <div class="card"><div class="card-h"><h3><span class="msr">history_edu</span>หลักสูตรที่ผ่านการอบรมแล้ว</h3><span class="muted small">${tr.length} รายการ${tr.some(t => Number(t.hours)) ? ' · รวม ' + Math.round(tr.reduce((n, t) => n + (Number(t.hours) || 0), 0) * 100) / 100 + ' ชั่วโมง' : ''}</span></div>
@@ -6972,7 +6982,7 @@ function scPeopleForm(p, pre) {
   pre = pre || {}; const v = p || { dept: pre.dept || S.sc.dept, level: pre.lv || S.sc.fLv || 'sup' };
   const lk = k => !!p && String(p.lock || '').split(',').includes(k);
   // ช่องข้อมูลบุคคล: ช่องที่ทะเบียน (HR Connect) มีค่า = ล็อก · ช่องว่างให้ผู้ดูแลกรอก
-  const PF = [['firstName', 'ชื่อ (รวมคำนำหน้า)', 'name', 1], ['lastName', 'นามสกุล', 'name', 1], ['position', 'ตำแหน่ง', 'position', 2],
+  const PF = [['firstName', 'ชื่อ (รวมคำนำหน้า)', 'name', 1], ['lastName', 'นามสกุล', 'name', 1], ['position', 'ตำแหน่ง', 'position', 1], ['posLevel', 'ระดับ', 'plevel', 1, 'เช่น 7'],
     ['academicPosition', 'ตำแหน่งทางวิชาการ (ถ้ามี)', 'acad', 1, 'เช่น ผู้ชำนาญการ'], ['adminPosition', 'ตำแหน่งทางบริหาร (ถ้ามี)', 'admin', 1, 'เช่น หัวหน้างาน'], ['hireDate', 'วันที่บรรจุ', 'hire', 1]];
   const fixField = (k, lock) => { const i = $('#f_' + k); i.readOnly = lock; i.classList.toggle('hrc-lock', lock); };
   scForm(p ? 'แก้ไข Successor' : 'เพิ่ม Successor', 'person_add',
@@ -6987,7 +6997,7 @@ function scPeopleForm(p, pre) {
     onOpen: () => {
       const lv = $('#f_level'), wk = $('#f_workName').closest('.field'), em = $('#f_employeeId'), hd = $('#f_hireDate');
       const sync = () => wk.classList.toggle('hidden', lv.value !== 'sup'); lv.addEventListener('change', sync); sync();
-      const age = () => { $('#scAgeOut').value = tenure(hd.value) || '-'; }; hd.max = todayStr(); ['input', 'change'].forEach(e => hd.addEventListener(e, age)); age();
+      const age = () => { $('#scAgeOut').value = tenureYMD(hd.value) || '-'; }; hd.max = todayStr(); ['input', 'change'].forEach(e => hd.addEventListener(e, age)); age();
       PF.forEach(f => fixField(f[0], lk(f[2])));
       em.maxLength = 7; em.inputMode = 'numeric';
       if (!p) em.addEventListener('input', async () => {
@@ -7059,7 +7069,7 @@ function scXlsx() {
   const trains = d.trains.filter(t => who(t.employeeId));
   saveBlobAs(xlsxBlob([
     sheet('สรุปทุกฝ่าย', 'สรุป Successor ทุกฝ่าย', ['ลำดับ', 'ฝ่าย', 'หัวหน้าฝ่าย (คน)', 'หัวหน้างาน (คน)', 'อบรมเฉลี่ย (%)'], scSumRows().map((r, i) => [i + 1, r.dept, r.head, r.sup, r.avg == null ? '-' : r.avg]), [8, 44, 18, 18, 16]),
-    sheet('รายชื่อ', 'รายชื่อ Successor', ['ลำดับ', 'ฝ่าย', 'ระดับ', 'ชื่องาน', 'รหัสบุคลากร', 'ชื่อ', 'นามสกุล', 'ตำแหน่ง', 'ตำแหน่งทางวิชาการ', 'ตำแหน่งทางบริหาร', 'วันที่บรรจุ', 'อายุงานปัจจุบัน', 'หลักสูตรบังคับที่ผ่าน', 'หมายเหตุ'], order.map((p, i) => [i + 1, p.dept, SC_LV[p.level], p.workName, p.employeeId, p.firstName, p.lastName, p.position, p.academicPosition, p.adminPosition, scHire(p), scAge(p), no(scProg(p.level, p.employeeId)), p.note]), [8, 36, 14, 26, 14, 22, 22, 30, 22, 22, 16, 18, 20, 30]),
+    sheet('รายชื่อ', 'รายชื่อ Successor', ['ลำดับ', 'ฝ่าย', 'ระดับ Successor', 'ชื่องาน', 'รหัสบุคลากร', 'ชื่อ-นามสกุล', 'ตำแหน่ง', 'ระดับ', 'ตำแหน่งทางวิชาการ', 'ตำแหน่งทางบริหาร', 'วันที่บรรจุ', 'อายุงานปัจจุบัน', 'หลักสูตรบังคับที่ผ่าน', 'หมายเหตุ'], order.map((p, i) => [i + 1, p.dept, SC_LV[p.level], p.workName, p.employeeId, p.fullName, p.position, p.posLevel, p.academicPosition, p.adminPosition, scHire(p), scAge(p), no(scProg(p.level, p.employeeId)), p.note]), [8, 36, 14, 26, 14, 30, 26, 10, 22, 22, 16, 24, 20, 30]),
     sheet('ประวัติการอบรม', 'หลักสูตรที่ผ่านการอบรมแล้ว', ['ลำดับ', 'รหัสบุคลากร', 'ชื่อ-สกุล', 'หลักสูตร', 'วันที่อบรม', 'ผู้จัด', 'ชั่วโมง', 'เลขที่คำสั่ง', 'คำสั่งลงวันที่', 'ไฟล์ใบประกาศ', 'ลิงก์ใบประกาศ', 'หมายเหตุ'], trains.map((t, i) => [i + 1, t.employeeId, who(t.employeeId).fullName, t.title, scWhen(t), t.organizer, Number(t.hours) || '', t.orderNo, t.orderDate ? thDateShort(t.orderDate) : '', t.fileName ? 'มี' : '', t.url, t.note]), [8, 14, 28, 44, 24, 28, 10, 18, 16, 14, 36, 30]),
     sheet('หลักสูตร', 'หลักสูตรสำหรับ Successor', ['ลำดับ', 'ระดับ', 'หลักสูตร', 'ผู้จัด', 'ชั่วโมง', 'บังคับ', 'สถานะ'], d.courses.map((c, i) => [i + 1, SC_LV[c.level], c.title, c.organizer, Number(c.hours) || '', c.required === 'Y' ? 'บังคับ' : 'ไม่บังคับ', c.status === 'active' ? 'แสดง' : 'ซ่อน']), [8, 14, 48, 28, 10, 12, 10])
   ]), 'Successor_' + todayStr() + '.xlsx');
