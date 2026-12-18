@@ -508,6 +508,16 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .imp-or{display:flex;align-items:center;gap:10px;margin:16px 0 10px;color:var(--muted);font-size:13px}
 .imp-or::before,.imp-or::after{content:'';flex:1;height:1px;background:var(--line)}
 .imp-scroll{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:12px}
+/* build 2569-12-18.3 — ส่งออก / นำเข้าแบบเลือกช่อง */
+.imp-mode{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.imp-mode label{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-size:13px;color:var(--text-2)}
+.imp-mode label.on{border-color:var(--teal);background:var(--green-50,#eefaf6)}
+.imp-mode b{display:block;color:var(--text);font-size:14px;font-weight:600}
+.ux-grp{margin-bottom:12px}.ux-grp>b{display:block;font-size:13px;color:var(--text-2);margin-bottom:6px;font-weight:600}
+.ux-list{display:flex;flex-wrap:wrap;gap:6px 14px}.ux-list label{display:flex;gap:6px;align-items:center;font-size:13.5px;cursor:pointer}
+.ux-list label.dis{opacity:.6;cursor:default}
+.upd-chg{font-size:12.5px;line-height:1.55}.upd-chg i{font-style:normal;color:var(--text-3,#8a8f98);text-decoration:line-through}.upd-chg em{font-style:normal;color:var(--green,#16a34a);font-weight:500}
+@media(max-width:640px){.imp-mode{grid-template-columns:1fr}}
 .imp-scroll .tbl th{position:sticky;top:0;z-index:1}
 .imp-scroll .tbl td{padding:10px 12px;font-size:13.5px}
 .imp-scroll tr.bad td{background:#fff6f6}
@@ -1275,8 +1285,8 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.29.0',
-  BUILD: '2569-12-18.2'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.30.0',
+  BUILD: '2569-12-18.3'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
@@ -9627,8 +9637,9 @@ const IMP_FIELDS = [
   ['academicPosition', 'ตำแหน่งทางวิชาการ (ไม่บังคับ)', ['ตำแหน่งทางวิชาการ', 'ตำแหน่งวิชาการ']],
   ['adminPosition', 'ตำแหน่งทางบริหาร (ไม่บังคับ)', ['ตำแหน่งทางบริหาร', 'ตำแหน่งบริหาร']],
   ['level', 'ระดับ (ตัวเลข ไม่บังคับ)', ['ระดับ', 'ระดับตัวเลข', 'level']],
-  ['department', 'ฝ่าย', ['ฝ่าย', 'หน่วยงาน', 'แผนก', 'กลุ่มงาน', 'department', 'dept']],
-  ['email', 'Email (ไม่บังคับ)', ['อีเมล', 'email', 'e-mail', 'mail', 'อีเมล์']]
+  ['department', 'ฝ่าย', ['ฝ่าย', 'ฝ่ายสังกัด', 'หน่วยงาน', 'แผนก', 'กลุ่มงาน', 'department', 'dept']],
+  ['email', 'Email (ไม่บังคับ)', ['อีเมล', 'email', 'e-mail', 'mail', 'อีเมล์']],
+  ['startDate', 'วันที่เริ่มงาน/บรรจุ (วว/ดด/ปปปป ไม่บังคับ)', ['วันที่เริ่มงาน/บรรจุ', 'วันที่เริ่มงาน', 'วันที่บรรจุ', 'วันบรรจุ', 'startdate']]   // build 2569-12-18.3
 ];
 const normH = s => String(s == null ? '' : s).toLowerCase().replace(/[\s()\[\]._:*-]/g, '');
 
@@ -9739,6 +9750,7 @@ function mapImportRows(table) {
     const o = {};
     IMP_FIELDS.forEach(f => { o[f[0]] = String(r[idx[f[0]]] == null ? '' : r[idx[f[0]]]).replace(/\s+/g, ' ').trim(); });
     o.employeeId = o.employeeId.replace(/[.]0+$/, '').replace(/\s/g, '');
+    o.startDate = impDate(o.startDate);
     return o;
   });
 }
@@ -9757,6 +9769,7 @@ function validateImport(rows) {
     if (d.firstNameTh && d.lastNameTh && (!th.test(d.firstNameTh) || !th.test(d.lastNameTh))) err.push('ชื่อไทยไม่ถูกต้อง');
     if (d.firstNameEn && d.lastNameEn && (!en.test(d.firstNameEn) || !en.test(d.lastNameEn))) err.push('ชื่ออังกฤษต้องเป็น A–Z');
     else if (d.firstNameEn && EN_TITLE.test(d.firstNameEn)) err.push('ชื่ออังกฤษไม่ต้องมีคำนำหน้า (Mr./Mrs./Ms.)');
+    if (d.startDate && !impDateOk(d.startDate)) err.push('วันที่เริ่มงาน/บรรจุไม่ถูกต้อง (วว/ดด/ปปปป ไม่เกินวันนี้)');
     if (d.employeeId && !/^[0-9]{7}$/.test(d.employeeId)) err.push('รหัสบุคลากรต้องเป็นเลข 7 หลัก');
     else if (exist[d.employeeId]) err.push('รหัสบุคลากรมีในระบบแล้ว');
     else if (seen[d.employeeId]) { err.push('รหัสบุคลากรซ้ำกับแถวที่ ' + seen[d.employeeId]); d._dupInFile = true; }
@@ -9780,7 +9793,7 @@ async function handleImportFile(file) {
     const buf = await file.arrayBuffer();
     const u8 = new Uint8Array(buf);
     const table = u8[0] === 0x50 && u8[1] === 0x4b ? await readXlsx(buf) : parseDelimited(decodeText(buf));
-    setImportRows(mapImportRows(table), file.name);
+    if (S.imp && S.imp.mode === 'update') updFromTable(table, file.name); else setImportRows(mapImportRows(table), file.name);
   } catch (e) { toast('อ่านไฟล์ไม่สำเร็จ: ' + e.message, 'err'); }
   finally { loader(false); }
 }
@@ -9791,11 +9804,12 @@ function setImportRows(rows, source) {
   renderImp();
 }
 function openImport() {
-  S.imp = { step: 'pick', rows: [], status: 'active', source: '', result: null, onlyBad: false };
+  S.imp = { mode: 'add', step: 'pick', rows: [], status: 'active', source: '', result: null, onlyBad: false, upd: null };
   openModal({
-    title: 'นำเข้าผู้ใช้งานจากไฟล์', icon: 'group_add', size: 'lg', okText: 'นำเข้า',
+    title: 'นำเข้าข้อมูลผู้ใช้งานจากไฟล์', icon: 'upload_file', size: 'lg', okText: 'นำเข้า',
     body: '<div id="impBox"></div>', onOpen: renderImp,
     onOk: async () => {
+      if (S.imp.mode === 'update') return updApply();
       const good = S.imp.rows.filter(r => r.ok);
       if (!good.length) { toast('ไม่มีแถวที่ถูกต้องสำหรับนำเข้า', 'err'); return false; }
       $('#mOk .btn-label').textContent = 'กำลังนำเข้า ' + good.length + ' คน...';
@@ -9812,14 +9826,19 @@ function openImport() {
 function renderImp() {
   const box = $('#impBox'); if (!box || !S.imp) return;
   const st = S.imp.step;
+  if (S.imp.mode === 'update' && st !== 'pick') return renderUpd(box);
+  const modeSel = `<div class="imp-mode">${[['add', 'person_add', 'เพิ่มผู้ใช้ใหม่', 'สร้างบัญชีให้บุคลากรที่ยังไม่มีในระบบ'], ['update', 'published_with_changes', 'ปรับข้อมูลผู้ใช้เดิม', 'เลือกช่องที่จะปรับ · จับคู่ด้วยรหัสบุคลากร · ไม่สร้างบัญชีใหม่']].map(m =>
+    `<label class="${S.imp.mode === m[0] ? 'on' : ''}" data-imp="mode" data-mode="${m[0]}"><span class="msr">${m[1]}</span><span><b>${m[2]}</b>${m[3]}</span></label>`).join('')}</div>`;
   const statusSel = `<label class="field" style="max-width:340px"><span>สถานะบัญชีที่นำเข้า</span><select class="input" id="impStatus">
       <option value="active"${S.imp.status === 'active' ? ' selected' : ''}>ใช้งานได้ทันที</option>
       <option value="pending"${S.imp.status === 'pending' ? ' selected' : ''}>รออนุมัติ</option></select></label>`;
-  if (st === 'pick') {
-    box.innerHTML = `
+  if (st === 'pick' && S.imp.mode === 'update') {
+    box.innerHTML = modeSel + updPickHtml();
+  } else if (st === 'pick') {
+    box.innerHTML = modeSel + `
       <div class="imp-steps">
         <div><b>1</b><span>ดาวน์โหลดไฟล์ตัวอย่าง หรือใช้ไฟล์ Excel เดิมที่มีคอลัมน์ครบ</span></div>
-        <div><b>2</b><span>เรียงคอลัมน์: คำนำหน้าชื่อ · ชื่อ นามสกุล (ไทย) · ชื่อ นามสกุล (อังกฤษ) · รหัสบุคลากร · ตำแหน่ง · ตำแหน่งทางวิชาการ · ตำแหน่งทางบริหาร · ระดับ · ฝ่าย · Email</span></div>
+        <div><b>2</b><span>เรียงคอลัมน์: คำนำหน้าชื่อ · ชื่อ นามสกุล (ไทย) · ชื่อ นามสกุล (อังกฤษ) · รหัสบุคลากร · ตำแหน่ง · ตำแหน่งทางวิชาการ · ตำแหน่งทางบริหาร · ระดับ · ฝ่าย · Email · วันที่เริ่มงาน/บรรจุ</span></div>
         <div><b>3</b><span>เลือกไฟล์ ระบบจะตรวจข้อมูลให้ก่อนนำเข้าจริง</span></div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;margin-bottom:14px">
@@ -9877,6 +9896,210 @@ function renderImp() {
   }
 }
 
+/* ===== build 2569-12-18.3 — วันที่เริ่มงาน/บรรจุ · ส่งออกแบบเลือกช่อง · นำเข้าปรับข้อมูลผู้ใช้เดิม ===== */
+/** ช่องวันที่เริ่มงาน/บรรจุในฟอร์มผู้ดูแล · HR Connect ส่งมาแล้ว = ล็อก */
+function startDateField(u) {
+  if (String(u.hrcOwn || '').split(',').includes('startDate')) return lockField('_startDate', 'วันที่เริ่มงาน/บรรจุ', fmtDate(u.startDate)) + lockField('_startAge', 'อายุงาน', tenureYMD(u.startDate) || '-');
+  return `<label class="field"><span>วันที่เริ่มงาน/บรรจุ</span><input class="input" type="date" id="f_startDate" name="startDate" value="${esc(u.startDate || '')}" min="1950-01-01" max="${todayStr()}">
+    <small class="hint">ไม่บังคับ · ถ้า HR Connect ส่งข้อมูลนี้มา ระบบจะใช้ค่าจาก HR Connect แทน</small></label>
+    <label class="field"><span>อายุงาน (คำนวณอัตโนมัติ)</span><input class="input" id="sdAge" value="${esc(tenureYMD(u.startDate) || '-')}" readonly tabindex="-1"></label>`;
+}
+function startDateWire() {
+  const i = $('#f_startDate'), o = $('#sdAge'); if (!i || !o) return;
+  i.addEventListener('input', () => { o.value = i.value && i.value <= todayStr() ? tenureYMD(i.value) || '-' : '-'; });
+}
+/** วันที่จากไฟล์: เลขวันที่ของ Excel (เช่น 42156) → YYYY-MM-DD · อื่น ๆ คงเดิม (หลังบ้านตรวจซ้ำ) */
+function impDate(v) {
+  v = String(v == null ? '' : v).trim();
+  if (/^[0-9]{5}([.][0-9]+)?$/.test(v)) { const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(Number(v)) * 86400000); return d.toISOString().slice(0, 10); }
+  return v;
+}
+function impDateIso(v) {
+  let m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(v), y, mo, d;
+  if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; } else if ((m = /^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/.exec(v))) { d = +m[1]; mo = +m[2]; y = +m[3]; } else return '';
+  if (y > 2400) y -= 543;
+  const x = new Date(Date.UTC(y, mo - 1, d)); if (x.getUTCMonth() !== mo - 1 || x.getUTCDate() !== d) return '';
+  const iso = x.toISOString().slice(0, 10); return iso >= '1950-01-01' && iso <= todayStr() ? iso : '';
+}
+const impDateOk = v => !!impDateIso(String(v || '').trim());
+/** วันที่สำหรับไฟล์ส่งออก: วว/ดด/ปปปป (พ.ศ.) */
+const thDmy = iso => { const p = thParts(iso); return p ? String(p.d).padStart(2, '0') + '/' + String(p.m + 1).padStart(2, '0') + '/' + p.y : ''; };
+
+/* ---------- ส่งออกข้อมูลผู้ใช้งาน ---------- [key, หัวคอลัมน์, หมวด, บังคับ, ค่าเริ่มต้น, ความกว้าง, ค่า] */
+const UX_FIELDS = [
+  ['employeeId', 'รหัสบุคลากร', 'ชื่อ', 1, 1, 14, u => u.employeeId],
+  ['prefixTh', 'คำนำหน้าชื่อ', 'ชื่อ', 0, 1, 14, u => u.prefixTh],
+  ['firstNameTh', 'ชื่อ (ภาษาไทย)', 'ชื่อ', 0, 1, 18, u => u.firstNameTh],
+  ['lastNameTh', 'นามสกุล (ภาษาไทย)', 'ชื่อ', 0, 1, 20, u => u.lastNameTh],
+  ['fullName', 'ชื่อ-นามสกุล (รวม)', 'ชื่อ', 0, 0, 30, u => u.fullName],
+  ['firstNameEn', 'ชื่อ (ภาษาอังกฤษ)', 'ชื่อ', 0, 0, 18, u => u.firstNameEn],
+  ['lastNameEn', 'นามสกุล (ภาษาอังกฤษ)', 'ชื่อ', 0, 0, 20, u => u.lastNameEn],
+  ['position', 'ตำแหน่ง', 'ตำแหน่ง', 0, 1, 26, u => u.position],
+  ['level', 'ระดับ', 'ตำแหน่ง', 0, 1, 8, u => u.level],
+  ['academicPosition', 'ตำแหน่งทางวิชาการ', 'ตำแหน่ง', 0, 0, 22, u => u.academicPosition],
+  ['adminPosition', 'ตำแหน่งทางบริหาร', 'ตำแหน่ง', 0, 0, 22, u => u.adminPosition],
+  ['department', 'ฝ่ายสังกัด', 'สังกัด', 0, 1, 30, u => u.department],
+  ['workDepartment', 'ฝ่ายที่ปฏิบัติงาน', 'สังกัด', 0, 0, 30, u => u.workDepartment],
+  ['unit', 'หน่วยงาน', 'สังกัด', 0, 0, 26, u => u.unit],
+  ['startDate', 'วันที่เริ่มงาน/บรรจุ', 'การบรรจุ', 0, 1, 18, u => thDmy(u.startDate)],
+  ['tenure', 'อายุงาน', 'การบรรจุ', 0, 1, 22, u => tenureYMD(u.startDate)],
+  ['empGroup', 'ประเภทบุคลากร', 'การบรรจุ', 0, 0, 20, u => u.empGroup],
+  ['email', 'อีเมล', 'บัญชี', 0, 0, 28, u => u.email],
+  ['username', 'ชื่อผู้ใช้งาน', 'บัญชี', 0, 0, 18, u => u.username],
+  ['status', 'สถานะ', 'บัญชี', 0, 0, 12, u => (USER_ST[u.status] || {}).label || u.status],
+  ['roleKey', 'สิทธิ์', 'บัญชี', 0, 0, 16, u => (ROLE_LBL[u.roleKey] || ROLE_LBL.user)[0]],
+  ['lastLogin', 'เข้าใช้ล่าสุด', 'บัญชี', 0, 0, 20, u => u.lastLogin ? fmtDate(u.lastLogin, true) : ''],
+  ['createdAt', 'วันที่ลงทะเบียน', 'บัญชี', 0, 0, 16, u => u.createdAt ? fmtDate(u.createdAt) : '']
+];
+const UX_KEY = 'hrd.userExportFields';
+function uxTargets() {
+  const sel = S.users.filter(u => S.userSel.has(u.id));
+  return sel.length ? { list: sel, why: 'คนที่เลือกไว้' } : { list: userListFiltered(), why: S.f.userQ || S.f.userSt !== 'all' ? 'ตามคำค้นหา/สถานะที่กรองอยู่' : 'ทั้งหมด' };
+}
+function openUserExport() {
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(UX_KEY) || 'null'); } catch (e) { }
+  S.ux = { sel: new Set(Array.isArray(saved) && saved.length ? saved.filter(k => UX_FIELDS.some(f => f[0] === k)) : UX_FIELDS.filter(f => f[4]).map(f => f[0])) };
+  S.ux.sel.add('employeeId');
+  openModal({
+    title: 'ส่งออกข้อมูลผู้ใช้งาน', icon: 'download', okText: 'ดาวน์โหลด Excel', body: '<div id="uxBox"></div>', onOpen: uxRender,
+    onOk: async () => {
+      const t = uxTargets(), cols = UX_FIELDS.filter(f => S.ux.sel.has(f[0]));
+      if (!t.list.length) throw new Error('ไม่มีผู้ใช้งานที่จะส่งออก');
+      try { localStorage.setItem(UX_KEY, JSON.stringify(cols.map(f => f[0]))); } catch (e) { }
+      await api('logUserExport', S.token, t.list.length, cols.map(f => f[1]));
+      const rows = [cols.map(f => f[1])].concat(t.list.map(u => cols.map(f => { const v = f[6](u); return v == null ? '' : String(v); })));
+      const st = {}; for (let i = 1; i < rows.length; i++) st[i] = 3; st[0] = 2;
+      S.ux.last = rows;
+      saveBlobAs(xlsxBlob([{ name: 'ผู้ใช้งาน', rows, styles: st, widths: cols.map(f => f[5]), freeze: 1 }]), 'ข้อมูลผู้ใช้งาน_HRD_' + todayStr() + '.xlsx');
+      toast('ดาวน์โหลดข้อมูลผู้ใช้งาน ' + t.list.length + ' คนแล้ว');
+    }
+  });
+}
+function uxRender() {
+  const box = $('#uxBox'); if (!box || !S.ux) return;
+  const t = uxTargets(), groups = [...new Set(UX_FIELDS.map(f => f[2]))];
+  const allOn = UX_FIELDS.every(f => S.ux.sel.has(f[0]));
+  box.innerHTML = `<div class="notice" style="margin-bottom:12px"><span class="msr">groups</span><div>จะส่งออก <b>${t.list.length} คน</b> (${esc(t.why)}) · ถ้าต้องการเฉพาะบางคน ให้ติ๊กเลือกคนในตารางก่อนกดส่งออก</div></div>
+    <label class="check small" style="margin-bottom:10px"><input type="checkbox" data-uxall ${allOn ? 'checked' : ''}> เลือกทุกช่อง</label>
+    ${groups.map(g => `<div class="ux-grp"><b>${esc(g)}</b><div class="ux-list">${UX_FIELDS.filter(f => f[2] === g).map(f => `<label class="${f[3] ? 'dis' : ''}"><input type="checkbox" data-uxf="${f[0]}" ${S.ux.sel.has(f[0]) ? 'checked' : ''}${f[3] ? ' disabled' : ''}> ${esc(f[1])}</label>`).join('')}</div></div>`).join('')}
+    <div class="notice" style="background:#fff7e6;color:#8a5300;border-color:#f6dfb0;margin-top:6px"><span class="msr">shield</span><div>ไฟล์นี้มี<b>ข้อมูลส่วนบุคคลของบุคลากร</b> เก็บในโฟลเดอร์ที่จำกัดสิทธิ์เท่านั้น ห้ามวางในโฟลเดอร์ที่แชร์ทั้งทีมหรือ GitHub · ระบบบันทึกการส่งออกในประวัติการใช้งาน<br><small>นำไฟล์นี้กลับมาใช้กับ "นำเข้าจากไฟล์ › ปรับข้อมูลผู้ใช้เดิม" ได้ (คงแถวหัวตารางไว้)</small></div></div>`;
+  $('#mOk .btn-label').textContent = 'ดาวน์โหลด Excel (' + S.ux.sel.size + ' ช่อง · ' + t.list.length + ' คน)';
+}
+
+/* ---------- นำเข้าปรับข้อมูลผู้ใช้เดิม ---------- [key, ชื่อช่อง, ชื่อหัวคอลัมน์อื่นที่รับได้] */
+const UPD_FIELDS = [
+  ['prefixTh', 'คำนำหน้าชื่อ', ['คำนำหน้า', 'คํานําหน้า', 'prefix']],
+  ['firstNameTh', 'ชื่อ (ภาษาไทย)', ['ชื่อไทย', 'ชื่อ', 'firstnameth']],
+  ['lastNameTh', 'นามสกุล (ภาษาไทย)', ['นามสกุลไทย', 'นามสกุล', 'lastnameth']],
+  ['firstNameEn', 'ชื่อ (ภาษาอังกฤษ)', ['ชื่ออังกฤษ', 'firstname', 'firstnameen']],
+  ['lastNameEn', 'นามสกุล (ภาษาอังกฤษ)', ['นามสกุลอังกฤษ', 'lastname', 'lastnameen', 'surname']],
+  ['position', 'ตำแหน่ง', ['position']],
+  ['level', 'ระดับ', ['level']],
+  ['academicPosition', 'ตำแหน่งทางวิชาการ', ['ตำแหน่งวิชาการ']],
+  ['adminPosition', 'ตำแหน่งทางบริหาร', ['ตำแหน่งบริหาร']],
+  ['department', 'ฝ่ายสังกัด', ['ฝ่าย', 'department']],
+  ['workDepartment', 'ฝ่ายที่ปฏิบัติงาน', ['workdepartment']],
+  ['email', 'อีเมล', ['email', 'e-mail', 'อีเมล์']],
+  ['startDate', 'วันที่เริ่มงาน/บรรจุ', ['วันที่เริ่มงาน', 'วันที่บรรจุ', 'วันบรรจุ', 'startdate']]
+];
+const UPD_EMP = ['รหัสบุคลากร', 'รหัสบุคลากร7หลัก', 'รหัสพนักงาน', 'employeeid', 'empid'].map(normH);
+const UPD_HRC = ['prefixTh', 'firstNameTh', 'lastNameTh', 'position', 'level', 'department'];
+function updPickHtml() {
+  return `<div class="imp-steps">
+      <div><b>1</b><span>กด "ส่งออก" ที่หน้าผู้ใช้งาน เลือกช่องที่ต้องการ แล้วแก้ข้อมูลใน Excel (หรือใช้ไฟล์ที่มีแถวหัวตาราง)</span></div>
+      <div><b>2</b><span>ต้องมีคอลัมน์<b>รหัสบุคลากร</b> · ช่องว่าง = ไม่เปลี่ยนค่าเดิม</span></div>
+      <div><b>3</b><span>เลือกช่องที่จะปรับ ตรวจ "ค่าเดิม → ค่าใหม่" แล้วจึงยืนยัน</span></div></div>
+    <div style="text-align:right;margin-bottom:12px"><button type="button" class="btn btn-light" data-imp="updtemplate"><span class="msr">download</span>ดาวน์โหลดไฟล์ตัวอย่าง (CSV)</button></div>
+    <input type="file" id="impFile" class="imp-input" accept=".xlsx,.csv,.txt,.tsv" style="position:absolute;opacity:0;width:1px;height:1px">
+    <label for="impFile" class="file-box imp-drop"><span class="msr" style="background:var(--green-50);color:var(--green)">table_view</span>
+      <div><b>คลิกเพื่อเลือกไฟล์ Excel (.xlsx) หรือ CSV</b><small>หรือลากไฟล์มาวางที่นี่ · ใช้แผ่นงานแรก · ไม่เกิน 1,000 แถวต่อครั้ง</small></div></label>
+    <div class="imp-or">หรือ คัดลอกจาก Excel แล้ววางที่นี่ (รวมแถวหัวตาราง)</div>
+    <textarea class="input" id="impPaste" style="min-height:100px;font-size:13px" placeholder="รหัสบุคลากร&#9;ตำแหน่ง&#9;วันที่เริ่มงาน/บรรจุ"></textarea>
+    <div style="text-align:right;margin-top:10px"><button type="button" class="btn btn-light" data-imp="paste"><span class="msr">fact_check</span>อ่านข้อมูลที่วาง</button></div>
+    <p class="hint" style="margin-top:10px">ไม่สร้างบัญชีใหม่ · ไม่เปลี่ยนชื่อผู้ใช้ สถานะ และสิทธิ์ · ช่องที่ HR Connect ส่งมาและล็อกไว้จะถูกข้าม</p>`;
+}
+function updTemplate() {
+  downloadCsv('แบบฟอร์มปรับข้อมูลผู้ใช้งาน_HRD.csv', [['รหัสบุคลากร', 'ตำแหน่ง', 'ระดับ', 'ฝ่ายสังกัด', 'อีเมล', 'วันที่เริ่มงาน/บรรจุ'],
+    ['1234567', 'พยาบาลวิชาชีพ', '7', 'ฝ่ายการพยาบาล', 'somchai@example.org', '01/06/2558'], ['7654321', '', '', '', '', '15/03/2564']]);
+}
+/** ตาราง → { cols: ช่องที่พบ, rows, ignored: หัวคอลัมน์ที่ไม่ใช้ } · ต้องมีแถวหัวตารางและคอลัมน์รหัสบุคลากร */
+function updMapTable(table) {
+  table = table.filter(r => r.some(c => String(c).trim() !== ''));
+  if (!table.length) throw new Error('ไม่พบข้อมูลในไฟล์');
+  const head = table[0].map(normH), used = {}, idx = {};
+  const ei = head.findIndex(h => UPD_EMP.indexOf(h) > -1);
+  if (ei < 0) throw new Error('ไม่พบคอลัมน์ "รหัสบุคลากร" — แถวแรกของไฟล์ต้องเป็นหัวตาราง');
+  used[ei] = 1;
+  UPD_FIELDS.forEach(f => { const al = [f[1]].concat(f[2]).map(normH); for (const a of al) { const i = head.findIndex((h, j) => h === a && !used[j]); if (i > -1) { idx[f[0]] = i; used[i] = 1; return; } } });
+  const cols = UPD_FIELDS.filter(f => idx[f[0]] != null).map(f => f[0]);
+  const ignored = table[0].filter((h, j) => !used[j] && String(h).trim()).map(h => String(h).trim());
+  const rows = table.slice(1).map(r => { const o = { employeeId: String(r[ei] == null ? '' : r[ei]).replace(/[.]0+$/, '').replace(/\s/g, '') };
+    cols.forEach(k => { let v = String(r[idx[k]] == null ? '' : r[idx[k]]).replace(/\s+/g, ' ').trim(); if (k === 'startDate') v = impDate(v); if (k === 'level') v = v.replace(/[.]0+$/, ''); o[k] = v; }); return o; });
+  return { cols, rows, ignored };
+}
+function updFromTable(table, source) {
+  let m; try { m = updMapTable(table); } catch (e) { return toast(e.message, 'err'); }
+  if (!m.rows.length) return toast('ไม่พบข้อมูลใต้แถวหัวตาราง', 'err');
+  if (!m.cols.length) return toast('ไม่พบคอลัมน์ที่ปรับได้ (เช่น ตำแหน่ง ระดับ ฝ่ายสังกัด อีเมล วันที่เริ่มงาน/บรรจุ)', 'err');
+  if (m.rows.length > 1000) { toast('ปรับได้ครั้งละไม่เกิน 1,000 แถว — ระบบใช้ 1,000 แถวแรก', 'info'); m.rows = m.rows.slice(0, 1000); }
+  S.imp.upd = { cols: m.cols, rows: m.rows, ignored: m.ignored, fields: m.cols.slice(), res: null, onlyChg: false, out: null };
+  S.imp.source = source; S.imp.step = 'fields'; renderImp();
+}
+const UPD_LBL = k => (UPD_FIELDS.find(f => f[0] === k) || [k, k])[1];
+async function updCheck() {
+  const u = S.imp.upd; if (!u.fields.length) return toast('กรุณาเลือกช่องที่จะปรับอย่างน้อย 1 ช่อง', 'err');
+  loader(true);
+  try { u.res = await api('updateUsersImport', S.token, u.rows, u.fields, { dryRun: true }); S.imp.step = 'updpreview'; renderImp(); }
+  catch (e) { toast(e.message, 'err'); } finally { loader(false); }
+}
+async function updApply() {
+  const u = S.imp.upd, n = u.res.results.filter(r => r.status === 'change').length;
+  $('#mOk .btn-label').textContent = 'กำลังปรับข้อมูล ' + n + ' คน...';
+  const r = await api('updateUsersImport', S.token, u.rows, u.fields, {});
+  u.out = r; S.imp.step = 'updresult'; setUsers(r.users); renderImp();
+  toast('ปรับข้อมูลแล้ว ' + r.applied + ' คน', r.applied ? 'ok' : 'err');
+  return false;
+}
+function renderUpd(box) {
+  const u = S.imp.upd, st = S.imp.step, src = `<span class="tag"><span class="msr" style="font-size:15px">description</span>${esc(S.imp.source)}</span>`;
+  const hrcWarn = u.fields.some(k => UPD_HRC.includes(k)) ? `<div class="notice" style="background:#eef6ff;color:#1e4b8f;border-color:#d4e5fb;margin-top:12px"><span class="msr">sync</span><div>ช่อง ${esc(u.fields.filter(k => UPD_HRC.includes(k)).map(UPD_LBL).join(' · '))} <b>มาจาก SOMDEJ HR Connect</b> — ค่าที่นำเข้าจะถูกปรับตาม HR Connect เมื่อบุคลากรคนนั้นเข้าสู่ระบบครั้งถัดไป</div></div>` : '';
+  let ok = 0;
+  if (st === 'fields') {
+    box.innerHTML = `<div class="imp-sum">${src}<span class="badge b-blue">${u.rows.length} แถว</span><span class="grow"></span>
+        <button type="button" class="btn btn-light btn-sm" data-imp="back"><span class="msr">arrow_back</span>เลือกไฟล์ใหม่</button></div>
+      <p style="margin:4px 0 8px"><b>เลือกช่องที่จะปรับ</b> <small class="muted">(จับคู่ด้วยรหัสบุคลากร · ช่องที่ไม่ได้เลือกจะไม่ถูกแก้)</small></p>
+      <div class="ux-list" style="margin-bottom:10px">${u.cols.map(k => `<label><input type="checkbox" data-updf="${k}" ${u.fields.includes(k) ? 'checked' : ''}> ${esc(UPD_LBL(k))}</label>`).join('')}</div>
+      ${u.ignored.length ? `<p class="hint">คอลัมน์ที่ไม่นำเข้า: ${esc(u.ignored.join(' · '))}</p>` : ''}${hrcWarn}
+      <div style="text-align:right;margin-top:14px"><button type="button" class="btn btn-primary" data-imp="updcheck"${u.fields.length ? '' : ' disabled'}><span class="msr">fact_check</span>ตรวจสอบการเปลี่ยนแปลง (${u.fields.length} ช่อง)</button></div>`;
+  } else if (st === 'updpreview') {
+    const rs = u.res.results, c = k => rs.filter(r => r.status === k).length; ok = c('change');
+    const list = u.onlyChg ? rs.filter(r => r.status !== 'same') : rs;
+    const B = { change: '<span class="badge b-green">จะปรับ</span>', same: '<span class="badge b-gray">ไม่เปลี่ยน</span>', notfound: '<span class="badge b-red">ไม่พบในระบบ</span>', error: '<span class="badge b-red">มีปัญหา</span>' };
+    const dv = (x, v) => (x.field === 'startDate' ? thDmy(v) : v) || '(ว่าง)';
+    box.innerHTML = `<div class="imp-sum">${src}<span class="badge b-green">จะปรับ ${ok} คน</span><span class="badge b-blue">ไม่เปลี่ยน ${c('same')}</span>
+        ${c('notfound') ? `<span class="badge b-red">ไม่พบรหัส ${c('notfound')}</span>` : ''}${c('error') ? `<span class="badge b-red">มีปัญหา ${c('error')} (ไม่ปรับทั้งแถว)</span>` : ''}
+        <span class="grow"></span><label class="check small"><input type="checkbox" data-imp="updonly" ${u.onlyChg ? 'checked' : ''}> ซ่อนแถวที่ไม่เปลี่ยน</label>
+        <button type="button" class="btn btn-light btn-sm" data-imp="updfields"><span class="msr">arrow_back</span>เลือกช่องใหม่</button></div>
+      <p class="small muted" style="margin:0 0 8px">ช่องที่ปรับ: ${esc(u.fields.map(UPD_LBL).join(' · '))}</p>
+      <div class="imp-scroll"><table class="tbl"><thead><tr><th>แถว</th><th>รหัสบุคลากร</th><th>ชื่อ-นามสกุล</th><th>การเปลี่ยนแปลง (เดิม → ใหม่)</th><th>ผลตรวจ</th></tr></thead>
+      <tbody>${list.map(r => `<tr class="${r.status === 'error' || r.status === 'notfound' ? 'bad' : ''}"><td class="muted">${r.row}</td><td class="mono">${esc(r.employeeId)}</td><td>${esc(r.name || '-')}</td>
+        <td class="upd-chg">${r.changes.map(x => `<div><b>${esc(x.label)}:</b> <i>${esc(dv(x, x.from))}</i> → <em>${esc(dv(x, x.to))}</em></div>`).join('')}${r.skipped && r.skipped.length ? `<small class="muted">ข้าม (HR Connect ล็อก): ${esc(r.skipped.join(', '))}</small>` : ''}${r.error ? `<span class="imp-err">${esc(r.error)}</span>` : ''}</td>
+        <td>${B[r.status] || ''}</td></tr>`).join('')}</tbody></table></div>${hrcWarn}`;
+  } else {
+    const o = u.out || { applied: 0 };
+    box.innerHTML = `<div style="text-align:center;padding:6px 0 14px"><div class="done-ic" style="margin:0 auto 10px"><span class="msr fill">task_alt</span></div>
+      <h3 style="font-size:19px">ปรับข้อมูลแล้ว ${o.applied} คน</h3><p class="muted">ช่อง: ${esc(u.fields.map(UPD_LBL).join(' · '))} · บันทึกในประวัติการใช้งานแล้ว</p></div>`;
+  }
+  $('#mOk').classList.toggle('hidden', st !== 'updpreview' || !ok);
+  $('#mOk .btn-label').textContent = 'ปรับข้อมูล ' + ok + ' คน';
+  $('#mCancel').textContent = st === 'updresult' ? 'ปิด' : 'ยกเลิก';
+  if (modalCfg) {
+    modalCfg.confirmCancel = st === 'fields' || st === 'updpreview';
+    modalCfg.confirmSave = st === 'updpreview' ? { tone: 'primary', icon: 'published_with_changes', title: 'ยืนยันปรับข้อมูลผู้ใช้งาน ' + ok + ' คน?',
+      message: 'ช่องที่ปรับ: ' + u.fields.map(UPD_LBL).join(', ') + ' · ระบบเขียนทับค่าเดิมเฉพาะแถวที่ "จะปรับ" และบันทึกในประวัติการใช้งาน', okText: 'ยืนยันปรับข้อมูล', cancelText: 'กลับไปตรวจสอบ' } : null;
+  }
+}
+
 async function loadUsers() {
   S.users = await api('listUsers', S.token);
   S.counts.pendingUsers = S.users.filter(u => u.status === 'pending').length;
@@ -9916,7 +10139,8 @@ function renderUsers() {
     <div class="search"><span class="msr">search</span><input id="userQ" placeholder="ค้นหาชื่อ รหัสบุคลากร ตำแหน่ง ฝ่าย อีเมล..." value="${esc(S.f.userQ)}"></div>
     <div class="grow"></div>
     <span class="muted small">บุคลากรเข้าด้วยรหัสบุคลากร + รหัสผ่าน HR Connect</span>
-    <button class="btn btn-light" data-action="importUsers"><span class="msr">group_add</span>นำเข้าจากไฟล์</button>
+    <button class="btn btn-light" data-action="exportUsers"><span class="msr">download</span>ส่งออก${nSel ? ' (' + nSel + ')' : ''}</button>
+    <button class="btn btn-light" data-action="importUsers"><span class="msr">upload_file</span>นำเข้าจากไฟล์</button>
     <button class="btn btn-primary" data-action="addUser"><span class="msr">person_add</span>เพิ่มผู้ใช้งาน</button>
   </div>
   <div class="chips">${chips.map(c => `<button class="fchip ${S.f.userSt === c[0] ? 'active' : ''}" data-userst="${c[0]}">${c[1]} <em>${c[2]}</em></button>`).join('')}</div>
@@ -9952,18 +10176,21 @@ function openUserForm(u) {
     { k: 'firstNameTh', label: 'ชื่อ (ภาษาไทย)', req: true }, { k: 'lastNameTh', label: 'นามสกุล (ภาษาไทย)', req: true },
     { k: 'firstNameEn', label: 'ชื่อ (ภาษาอังกฤษ) — ไม่ต้องระบุคำนำหน้า', req: true, ph: 'e.g. Somchai' }, { k: 'lastNameEn', label: 'นามสกุล (ภาษาอังกฤษ)', req: true },
     { k: 'employeeId', label: 'รหัสบุคลากร (7 หลัก)', req: true }, { k: 'position', label: 'ตำแหน่ง', req: true },
-    F_ACAD, F_ADMIN, F_LEVEL,
+    { k: '__acad' }, { k: '__admin' }, F_LEVEL,
     { k: 'department', label: 'ฝ่าย (ฝ่ายสังกัด)', req: true }, { k: 'email', label: 'อีเมล', type: 'email' },
-    { k: '__work' }
+    { k: '__work' }, { k: '__start' }
   ].filter(Boolean);
   openModal({
     title: isNew ? 'เพิ่มผู้ใช้งาน' : 'แก้ไขข้อมูลผู้ใช้งาน', icon: isNew ? 'person_add' : 'manage_accounts', confirmSave: ASK.save(!isNew), confirmCancel: true,
-    body: `${isNew ? '<div class="notice" style="margin-bottom:12px"><span class="msr">info</span><div>บุคลากรเข้าสู่ระบบด้วย<b>รหัสบุคลากร + รหัสผ่าน SOMDEJ HR Connect</b> (ไม่ต้องตั้งรหัสผ่านใน HRD Center) · ชื่อ ตำแหน่ง ฝ่าย จะปรับตาม HR Connect ทุกครั้งที่เข้าระบบ</div></div>' : ''}<form id="mForm" class="form-grid" onsubmit="return false" autocomplete="off">${fields.map(f => f.k === '__pfx' ? prefixFieldsHtml(u.prefixTh || '', false) : f.k === '__work' ? workDeptField(u) : fieldHtml(f, u[f.k] || '')).join('')}</form>`,
+    body: `${isNew ? '<div class="notice" style="margin-bottom:12px"><span class="msr">info</span><div>บุคลากรเข้าสู่ระบบด้วย<b>รหัสบุคลากร + รหัสผ่าน SOMDEJ HR Connect</b> (ไม่ต้องตั้งรหัสผ่านใน HRD Center) · ชื่อ ตำแหน่ง ฝ่าย จะปรับตาม HR Connect ทุกครั้งที่เข้าระบบ</div></div>' : ''}<form id="mForm" class="form-grid" onsubmit="return false" autocomplete="off">${fields.map(f => f.k === '__pfx' ? prefixFieldsHtml(u.prefixTh || '', false) : f.k === '__work' ? workDeptField(u) : f.k === '__acad' ? posField(F_ACAD, u) : f.k === '__admin' ? posField(F_ADMIN, u) : f.k === '__start' ? startDateField(u) : fieldHtml(f, u[f.k] || '')).join('')}</form>`,
+    onOpen: startDateWire,
     validate: () => {
       const d0 = readPrefix(null, collect($('#mForm'))); const pe = prefixCheck(d0, false); if (pe) { toast(pe, 'err'); return false; }
       if (!/^[0-9]{7}$/.test(d0.employeeId)) { toast('รหัสบุคลากรต้องเป็นตัวเลข 7 หลัก', 'err'); return false; }
       if (!levelOk(d0.level)) { toast('ระดับต้องเป็นตัวเลข เช่น 5, 7', 'err'); return false; }
       if (EN_TITLE.test(String(d0.firstNameEn || '').trim())) { toast('ชื่อภาษาอังกฤษไม่ต้องระบุคำนำหน้า (Mr. / Mrs. / Ms. / Dr.)', 'err'); return false; }
+      if (d0.startDate && d0.startDate > todayStr()) { toast('วันที่เริ่มงาน/บรรจุต้องไม่เกินวันนี้', 'err'); return false; }
+      if (d0.startDate && d0.startDate < '1950-01-01') { toast('วันที่เริ่มงาน/บรรจุไม่ถูกต้อง', 'err'); return false; }
     },
     onOk: async () => {
       const data = readPrefix(null, collect($('#mForm')));
@@ -10239,11 +10466,11 @@ function tenure(s) {
   return k < 1 ? 'ไม่ถึง 1 เดือน' : [Math.floor(k / 12) ? Math.floor(k / 12) + ' ปี' : '', k % 12 ? k % 12 + ' เดือน' : ''].filter(Boolean).join(' ');
 }
 function hireFields(u) {
-  return (u.startDate ? lockField('hireDate', 'วันที่บรรจุ', fmtDate(u.startDate)) + lockField('hireAge', 'อายุงาน', tenure(u.startDate) || '-') : '')
+  return (u.startDate ? lockField('hireDate', 'วันที่เริ่มงาน/บรรจุ', fmtDate(u.startDate)) + lockField('hireAge', 'อายุงาน', tenureYMD(u.startDate) || '-') : '')
     + (u.empGroup ? lockField('hireGroup', 'ประเภทบุคลากร', u.empGroup, 2) : '');
 }
 function hireLine(u) {
-  const a = [u.empGroup, u.startDate ? 'บรรจุ ' + fmtDate(u.startDate) : '', tenure(u.startDate) ? 'อายุงาน ' + tenure(u.startDate) : ''].filter(Boolean);
+  const a = [u.empGroup, u.startDate ? 'เริ่มงาน/บรรจุ ' + fmtDate(u.startDate) : '', tenureYMD(u.startDate) ? 'อายุงาน ' + tenureYMD(u.startDate) : ''].filter(Boolean);
   return a.length ? `<br><small class="muted u-hire">${esc(a.join(' · '))}</small>` : '';
 }
 function openProfileHrc(u) {
@@ -10408,10 +10635,15 @@ function bindEvents() {
     const b = e.target.closest('[data-imp]'); if (!b || !S.imp) return;
     const k = b.dataset.imp;
     if (k === 'template') downloadCsv('แบบฟอร์มนำเข้าผู้ใช้งาน_HRD.csv', [IMP_FIELDS.map(f => f[1]),
-      ['นาย', 'สมชาย', 'ใจดี', 'Somchai', 'Jaidee', '1234567', 'พยาบาลวิชาชีพ', '', 'หัวหน้าหอผู้ป่วย', '7', 'ฝ่ายการพยาบาล', 'somchai@gmail.com'],
-      ['นางสาว', 'มาลี', 'สุขใจ', 'Malee', 'Sukjai', '7654321', 'นักทรัพยากรบุคคล', '', '', '5', 'ฝ่ายทรัพยากรบุคคล', '']]);
-    if (k === 'paste') { const t = $('#impPaste').value; if (!t.trim()) return toast('กรุณาวางข้อมูลก่อน', 'err'); setImportRows(mapImportRows(parseDelimited(t)), 'ข้อมูลที่วาง'); }
-    if (k === 'back') { S.imp.step = 'pick'; S.imp.rows = []; renderImp(); }
+      ['นาย', 'สมชาย', 'ใจดี', 'Somchai', 'Jaidee', '1234567', 'พยาบาลวิชาชีพ', '', 'หัวหน้าหอผู้ป่วย', '7', 'ฝ่ายการพยาบาล', 'somchai@example.org', '01/06/2558'],
+      ['นางสาว', 'มาลี', 'สุขใจ', 'Malee', 'Sukjai', '7654321', 'นักทรัพยากรบุคคล', '', '', '5', 'ฝ่ายทรัพยากรบุคคล', '', '']]);
+    if (k === 'paste') { const t = $('#impPaste').value; if (!t.trim()) return toast('กรุณาวางข้อมูลก่อน', 'err'); if (S.imp.mode === 'update') updFromTable(parseDelimited(t), 'ข้อมูลที่วาง'); else setImportRows(mapImportRows(parseDelimited(t)), 'ข้อมูลที่วาง'); }
+    if (k === 'back') { S.imp.step = 'pick'; S.imp.rows = []; S.imp.upd = null; renderImp(); }
+    if (k === 'mode' && S.imp.step === 'pick') { S.imp.mode = b.dataset.mode; renderImp(); }
+    if (k === 'updtemplate') updTemplate();
+    if (k === 'updcheck') updCheck();
+    if (k === 'updfields') { S.imp.step = 'fields'; renderImp(); }
+    if (k === 'updonly') { S.imp.upd.onlyChg = b.checked; renderImp(); }
     if (k === 'onlybad') { S.imp.onlyBad = b.checked; renderImp(); }
     if (k === 'resultcsv') downloadCsv('รายชื่อผู้ใช้งานที่นำเข้า.csv', [['ชื่อ-นามสกุล', 'Name', 'รหัสบุคลากร', 'ชื่อผู้ใช้งาน', 'รหัสผ่านครั้งแรก (รหัสบุคลากร)']]
       .concat(S.imp.result.filter(r => r.ok).map(r => [r.name, r.nameEn, r.employeeId, r.username, r.employeeId])));
@@ -10428,6 +10660,9 @@ function bindEvents() {
     if (e.target.id === 'pimpFile') { pipImpFile(e.target.files[0]); e.target.value = ''; }
     if (e.target.id === 'impFile') { handleImportFile(e.target.files[0]); e.target.value = ''; }
     if (e.target.id === 'impStatus' && S.imp) { S.imp.status = e.target.value; renderImp(); }
+    if (e.target.dataset && e.target.dataset.updf != null && S.imp && S.imp.upd) { const f = S.imp.upd.fields, k = e.target.dataset.updf; e.target.checked ? f.includes(k) || f.push(k) : f.splice(f.indexOf(k), 1); renderImp(); }
+    if (e.target.dataset && e.target.dataset.uxf != null && S.ux) { const k = e.target.dataset.uxf; e.target.checked ? S.ux.sel.add(k) : S.ux.sel.delete(k); uxRender(); }
+    if (e.target.dataset && e.target.dataset.uxall != null && S.ux) { UX_FIELDS.forEach(f => { if (!f[3]) e.target.checked ? S.ux.sel.add(f[0]) : S.ux.sel.delete(f[0]); }); uxRender(); }
   });
   $('#mBody').addEventListener('input', e => {
     const i = e.target.dataset.catidx;
@@ -10521,6 +10756,7 @@ function bindEvents() {
       case 'delUser': return userAction('del', d.id);
       case 'editUser': return openUserForm(S.users.find(u => u.id === d.id));
       case 'importUsers': return openImport();
+      case 'exportUsers': return openUserExport();
       case 'addUser': return openUserForm(null);
       case 'chatUser': CH.cur = d.id; CH.curUser = S.users.find(u => u.id === d.id) || null; CH.curMsgs = []; return go('chat');
       case 'chatBack': CH.cur = null; return render();
