@@ -668,6 +668,12 @@ tr.u-sel td{background:#f0fbfb}
 .opt-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
 .opt-cols .opt+.opt{margin-top:0}
 .req-actions{position:sticky;bottom:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding:14px 0;background:linear-gradient(transparent,var(--bg) 30%)}
+.req-hr .card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.req-hr{border:1.5px solid #cfe3f7}
+.hr-rows .opt+.opt{margin-top:8px}
+.hr-lb{font-weight:500;min-width:210px}
+.hr-done{display:flex;gap:8px;align-items:center;margin-top:14px;padding:10px 12px;border-radius:12px;background:#effaf3;border:1px solid #cdebd7}
+.hr-view{display:grid;gap:6px}.hr-view>div{display:flex;gap:10px;flex-wrap:wrap}.hr-view .muted{min-width:200px}
 .req-note{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:#eef6ff;color:#1e4b8f;font-size:13.5px;margin-bottom:16px;border:1px solid #d4e5fb}
 .req-field-err{border-color:var(--red)!important;box-shadow:0 0 0 3px rgba(214,40,57,.12)!important}
 .type-chips{display:flex;flex-wrap:wrap;gap:4px}
@@ -1285,8 +1291,8 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.30.0',
-  BUILD: '2569-12-18.3'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.31.0',
+  BUILD: '2569-12-19.1'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
@@ -3372,11 +3378,12 @@ function fm008Html(d, logo) {
   if (on(d.noCost)) x += ck('p', 56.8, 255.3);
   if (on(d.car)) { x += ck('p', 255.2, 255.3); x += V(385.5, 439.9, 255.3, 14, d.carTime); }
   if (on(d.regFee)) { x += ck('p', 56.8, 271.2); x += V(149.5, 213.0, 271.2, 14, d.regFeeAmt); }
+  const tb = reqArr(d.travelBy);   // build 2569-12-19.1: เลือกได้หลายช่อง
   if (on(d.travel)) {
     x += ck('p', 255.2, 271.2);
-    if (d.travelBy === 'public') x += ck('c', 423.1, 272.3);
-    if (d.travelBy === 'plane') x += ck('c', 279.8, 288.2);
-    if (d.travelBy === 'car') { x += ck('c', 340.6, 288.2); x += V(476.4, 558.1, 287.0, 14, d.carPlate); }
+    if (tb.includes('public')) x += ck('c', 423.1, 272.3);
+    if (tb.includes('plane')) x += ck('c', 279.8, 288.2);
+    if (tb.includes('car')) { x += ck('c', 340.6, 288.2); x += V(476.4, 558.1, 287.0, 14, d.carPlate); }
   }
   if (on(d.allowance)) x += ck('p', 56.8, 287.0);
   if (on(d.hotel)) {
@@ -3401,9 +3408,9 @@ function fm008Html(d, logo) {
     if (!on(d.car)) SK(255.2, 448.1, 255.3, 270.8);
     if (!on(d.regFee)) SK(56.8, 229.5, 271.2, 286.6);
     if (!on(d.travel)) SK(255.2, 420.1, 271.2, 286.6);
-    if (!on(d.travel) || d.travelBy !== 'public') SK(423.1, 483.4, 271.2, 286.6);
-    if (!on(d.travel) || d.travelBy !== 'plane') SK(279.8, 328.6, 287.0, 302.5);
-    if (!on(d.travel) || d.travelBy !== 'car') SK(340.6, 558.1, 287.0, 302.5);
+    if (!on(d.travel) || !tb.includes('public')) SK(423.1, 483.4, 271.2, 286.6);
+    if (!on(d.travel) || !tb.includes('plane')) SK(279.8, 328.6, 287.0, 302.5);
+    if (!on(d.travel) || !tb.includes('car')) SK(340.6, 558.1, 287.0, 302.5);
     if (!on(d.allowance)) SK(56.8, 140.8, 287.0, 302.5);
     if (!on(d.hotel)) { SK(56.8, 238.1, 302.8, 318.2); SK(73.8, 243.5, 318.6, 334.0); }
     if (!on(d.toll)) SK(255.2, 361.5, 302.8, 318.2);
@@ -3416,6 +3423,21 @@ function fm008Html(d, logo) {
   }
   x += fmWrap(d.objective, [[70.8, 558.6, 387.6, 403.0, 14], [35.4, 557.5, 403.3, 418.7, 14], [35.4, 557.4, 419.2, 434.6, 14]], 14);
   x += V(391.9, 553.0, 466.7, 14, d.signName) + V(396.1, 559.4, 482.5, 14, d.signPosition);
+  // ส่วนตรวจของฝ่ายทรัพยากรบุคคล (build 2569-12-19.1 · ผู้ดูแลระบบกรอก) — ลายมือชื่อผู้ตรวจสอบยังเซ็นด้วยมือ
+  x += V(177.6, 232.9, 498.4, 14, d.hrNo1) + V(236.7, 294.3, 498.4, 14, d.hrNo2);
+  const hd = thParts(d.hrDate); if (hd) x += V(325.5, 431.1, 498.4, 14, hd.d + ' ' + TH_MONTHS[hd.m] + ' ' + hd.y);
+  if (d.hrTrain === 'never') x += ck('b', 120.5, 513.8);
+  if (d.hrTrain === 'used') { x += ck('b', 205.6, 513.8); x += V(262.8, 278.2, 515.2, 12, d.hrTrainCount); }
+  if (d.hrTrainPay === 'pay') x += ck('c', 295.1, 514.6);
+  if (d.hrTrainPay === 'nopay') x += ck('c', 326.7, 514.6);
+  if (d.hrSpeak === 'never') x += ck('b', 120.5, 528.4);
+  if (d.hrSpeak === 'used') { x += ck('b', 205.6, 528.4); x += V(263.1, 278.5, 529.9, 12, d.hrSpeakCount); }
+  if (d.hrUse === 'plan') x += ck('b', 120.5, 543.1);
+  if (d.hrUse === 'offplan') x += ck('b', 219.8, 543.1);
+  if (on(d.hrAssigned)) { x += ck('b', 120.5, 557.8); x += V(230.2, 247.5, 559.3, 12, d.hrAssignNo) + V(354.5, 447.0, 559.3, 12, d.hrAssignBudget); }
+  x += V(48.3, 212.9, 572.8, 12, d.hrDept) + V(317.7, 385.0, 572.8, 12, d.hrDeptBudget);
+  x += V(377.5, 521.0, 613.5, 12, d.hrCheckerName) + V(383.0, 559.8, 627.1, 12, d.hrCheckerPos);
+  const cd = thParts(d.hrCheckDate); if (cd) x += V(366.9, 397.9, 640.7, 12, cd.d) + V(414.7, 513.8, 640.7, 12, TH_MONTHS[cd.m]) + V(525.8, 558.9, 640.7, 12, cd.y);
   const logoHtml = logo ? '<img class="logo" src="' + logo + '" style="left:27.3pt;top:13.7pt;width:96.6pt;height:37.4pt">' : '';
   const arrow = '<svg class="arr" style="left:531pt;top:793pt;width:28pt;height:16pt" viewBox="0 0 28 16"><path d="M3 4 H20 a5 4 0 0 1 0 8 H8" fill="none" stroke="#c00" stroke-width="2.6"></path><path d="M9 8.2 L3.5 12 L9 15.6 Z" fill="#c00"></path></svg>';
   const p1 = '<div class="page">' + logoHtml + fmPage(FM008_L[0], x + arrow) + '</div>';
@@ -3501,6 +3523,19 @@ function levelOk(v) { return !String(v || '').trim() || /^[0-9]{1,2}$/.test(Stri
 const REQ_TYPES = [['study', 'ศึกษาดูงาน'], ['training', 'ฝึกอบรม'], ['seminar', 'สัมมนา'], ['conference', 'ประชุมวิชาการ'], ['speaker', 'เป็นวิทยากร']];
 const REQ_PREFIX = ['นาย', 'นาง', 'นางสาว', 'นายแพทย์', 'แพทย์หญิง', 'ทันตแพทย์', 'ทันตแพทย์หญิง'];
 const REQ_TO = ['ผู้อำนวยการโรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา'];
+const REQ_TRAVEL = [['public', 'รถสาธารณะ'], ['plane', 'เครื่องบิน'], ['car', 'รถยนต์ส่วนตัว']];
+const REQ_MULTI = ['types', 'travelBy'];   // ช่องติ๊กได้หลายค่า (build 2569-12-19.1 เพิ่ม travelBy)
+/** ค่าเดิมเป็นข้อความเดียว ('car') ค่าใหม่เป็นรายการ — อ่านได้ทั้งสองแบบ */
+function reqArr(v) { return (Array.isArray(v) ? v : (v ? [v] : [])).map(String).filter(Boolean); }
+/* ส่วนตรวจของฝ่ายทรัพยากรบุคคล (build 2569-12-19.1) — ผู้ดูแลระบบเท่านั้นที่กรอก/แก้ไข · หลังบ้านตัดค่าที่ผู้ใช้ส่งมาทิ้ง */
+const REQ_HR_KEYS = ['hrNo1', 'hrNo2', 'hrDate', 'hrTrain', 'hrTrainCount', 'hrTrainPay', 'hrSpeak', 'hrSpeakCount', 'hrUse', 'hrAssigned', 'hrAssignNo', 'hrAssignBudget',
+  'hrDept', 'hrDeptBudget', 'hrCheckerName', 'hrCheckerPos', 'hrCheckDate', 'hrNote', 'hrDone', 'hrBy', 'hrAt'];
+function reqHrHas(d) { return !!d && REQ_HR_KEYS.some(k => k !== 'hrBy' && k !== 'hrAt' && d[k] && d[k] !== 'false'); }
+function reqHrStrip(d) { REQ_HR_KEYS.forEach(k => { delete d[k]; }); return d; }
+function reqHrBadge(d) {
+  if (d && d.hrDone) return '<span class="badge b-green" title="ฝ่ายทรัพยากรบุคคลตรวจสอบสิทธิ์แล้ว">HR ตรวจแล้ว</span>';
+  return isAdmin() ? '<span class="badge b-gray" title="ยังไม่ได้ตรวจสอบสิทธิ์">รอ HR ตรวจ</span>' : '';
+}
 S.requests = []; S.req = { mode: 'list', id: null, data: {}, signTouched: false, q: '' };
 
 async function loadRequests() { S.requests = await api('listRequests', S.token); }
@@ -3510,7 +3545,7 @@ function reqDefaults() {
   try { last = JSON.parse(store.get('hrd_fm_last', true) || '{}'); } catch (e) { last = {}; }
   const d = { urgency: 'normal', reqDate: todayStr(), phone: last.phone || '', to: last.to || REQ_TO[0], prefix: REQ_PREFIX.indexOf(u.prefixTh) > -1 ? u.prefixTh : (u.kind === 'user' && u.prefixTh ? '' : last.prefix || ''),
     fullName: u.kind === 'user' && u.firstNameTh ? (u.firstNameTh + ' ' + u.lastNameTh).trim() : (u.fullName || ''), position: u.position || '', level: u.kind === 'user' && u.level ? u.level : last.level || '', employeeId: u.employeeId || '', department: u.department || '',
-    types: [], travelBy: '', leave: '' };
+    types: [], travelBy: [], leave: '' };
   d.signName = (d.prefix || '') + d.fullName;
   d.signPosition = joinPosLevel(d.position, d.level);
   return d;
@@ -3539,7 +3574,7 @@ function renderReqList() {
       <td><div class="t-main"><div class="doc-ic" style="${cvar('teal')}"><span class="msr">assignment</span></div>
         <div><a class="doc-link" data-action="reqPrint" data-id="${esc(r.id)}" title="คลิกเพื่อพิมพ์">${esc(r.subject)}</a>
         <div class="type-chips" style="margin-top:4px">${typeLabels(r.data).map(t => `<span class="tag">${esc(t)}</span>`).join('')}
-        ${r.data.urgency === 'urgent_most' ? '<span class="badge b-red">ด่วนที่สุด</span>' : r.data.urgency === 'urgent' ? '<span class="badge b-amber">ด่วน</span>' : ''}</div></div></div></td>
+        ${r.data.urgency === 'urgent_most' ? '<span class="badge b-red">ด่วนที่สุด</span>' : r.data.urgency === 'urgent' ? '<span class="badge b-amber">ด่วน</span>' : ''}${reqHrBadge(r.data)}</div></div></div></td>
       <td style="white-space:nowrap">${esc(thRange(r.startDate, r.endDate))}</td>
       <td>${esc(r.place || '-')}</td>
       ${A ? `<td>${esc(r.fullName)}<br><small class="muted">@${esc(r.username)}</small></td>` : ''}
@@ -3562,6 +3597,56 @@ function rqChk(k, label) { return `<label class="check"><input type="checkbox" n
 function rqRadio(k, opts, cls) {
   return `<div class="seg ${cls || ''}">${opts.map(o => `<label><input type="radio" name="${k}" value="${o[0]}" ${rqv(k) === o[0] ? 'checked' : ''}><span>${esc(o[1])}</span></label>`).join('')}</div>`;
 }
+function rqChecks(k, opts) {
+  const cur = reqArr(rqv(k));
+  return `<div class="seg">${opts.map(o => `<label><input type="checkbox" name="${k}" value="${o[0]}" ${cur.includes(o[0]) ? 'checked' : ''}><span>${esc(o[1])}</span></label>`).join('')}</div>`;
+}
+/** การ์ดส่วนตรวจของฝ่ายทรัพยากรบุคคล: ผู้ดูแล = กรอกได้ · ผู้ใช้ = ดูอย่างเดียว (แสดงเมื่อมีข้อมูล) */
+function renderReqHr(d) {
+  const hrHead = '<div class="card-h"><h3><span class="msr">fact_check</span>ฝ่ายทรัพยากรบุคคล ลงรับและตรวจสอบสิทธิ์</h3>';
+  if (!isAdmin()) {
+    if (!reqHrHas(d)) return '';
+    const n = (v) => esc(v || '-');
+    const L = [];
+    if (d.hrNo1 || d.hrNo2 || d.hrDate) L.push(['ลงรับเลขที่ ทบ.', n([d.hrNo1, d.hrNo2].filter(Boolean).join('/')) + (d.hrDate ? ' ลงวันที่ ' + esc(thDateShort(d.hrDate)) : '')]);
+    if (d.hrTrain) L.push(['อบรม/ประชุม/สัมมนา/ศึกษาดูงาน', d.hrTrain === 'never' ? 'ยังไม่เคยใช้สิทธิ์' : 'ใช้สิทธิ์มาแล้ว ' + n(d.hrTrainCount) + ' ครั้ง' + (d.hrTrainPay ? ' (' + (d.hrTrainPay === 'pay' ? 'เบิก' : 'ไม่เบิก') + 'ค่าใช้จ่าย)' : '')]);
+    if (d.hrSpeak) L.push(['การเป็นวิทยากร', d.hrSpeak === 'never' ? 'ยังไม่เคยใช้สิทธิ์' : 'ใช้สิทธิ์มาแล้ว ' + n(d.hrSpeakCount) + ' ครั้ง']);
+    const use = [d.hrUse === 'plan' ? 'ตามแผนพัฒนาบุคลากร' : d.hrUse === 'offplan' ? 'นอกแผนพัฒนาบุคลากร' : '', d.hrAssigned ? 'ผู้บังคับบัญชามอบหมาย ครั้งที่ ' + n(d.hrAssignNo) : ''].filter(Boolean);
+    if (use.length) L.push(['ครั้งนี้ใช้สิทธิ์', esc(use.join(' · '))]);
+    if (d.hrCheckerName) L.push(['ผู้ตรวจสอบ', n(d.hrCheckerName) + (d.hrCheckDate ? ' · ' + esc(thDateShort(d.hrCheckDate)) : '')]);
+    if (d.hrNote) L.push(['หมายเหตุ', n(d.hrNote)]);
+    return `<div class="card req-sec req-hr">${hrHead}${d.hrDone ? '<span class="badge b-green">ตรวจแล้ว</span>' : '<span class="badge b-gray">อยู่ระหว่างตรวจ</span>'}</div><div class="card-b">
+      <small class="hint" style="display:block;margin-bottom:8px">ส่วนนี้ฝ่ายทรัพยากรบุคคลเป็นผู้กรอก · ผู้ขออนุมัติดูได้อย่างเดียว</small>
+      <div class="hr-view">${L.map(r => `<div><span class="muted">${esc(r[0])}</span><b>${r[1]}</b></div>`).join('')}</div></div></div>`;
+  }
+  const by = d.hrBy ? `<small class="muted" style="margin-left:auto">บันทึกล่าสุดโดย @${esc(d.hrBy)} · ${esc(timeAgo(d.hrAt))}</small>` : '';
+  return `<div class="card req-sec req-hr" id="reqHr">${hrHead}<span class="badge b-blue">ผู้ดูแลระบบเท่านั้น</span>${by}</div><div class="card-b">
+    <small class="hint" style="display:block;margin-bottom:10px">ผู้ขออนุมัติมองเห็นส่วนนี้แต่แก้ไขไม่ได้ · ข้อมูลจะพิมพ์ลงช่อง "ฝ่ายทรัพยากรบุคคล ลงรับเลขที่ ทบ." ในหน้า 1 · ลายมือชื่อผู้ตรวจสอบเซ็นด้วยมือ</small>
+    <div class="req-grid">
+      ${rqIn('hrNo1', 'ลงรับเลขที่ ทบ.', { max: 20 })}
+      ${rqIn('hrNo2', '/ (ปี หรือเลขต่อท้าย)', { max: 20 })}
+      ${rqIn('hrDate', 'ลงวันที่', { type: 'date', cls: 'c2' })}
+    </div>
+    <div class="hr-rows">
+      <div class="opt"><span class="hr-lb">อบรม/ประชุม/สัมมนา/ศึกษาดูงาน</span><div class="sub">${rqRadio('hrTrain', [['', 'ไม่ระบุ'], ['never', 'ยังไม่เคยใช้สิทธิ์'], ['used', 'ใช้สิทธิ์มาแล้ว']])}
+        ${rqSmall('hrTrainCount', '70px', { mode: 'numeric', ph: 'ครั้ง' })} ครั้ง ${rqRadio('hrTrainPay', [['', 'ไม่ระบุ'], ['pay', 'เบิก'], ['nopay', 'ไม่เบิก']])} ค่าใช้จ่าย</div></div>
+      <div class="opt"><span class="hr-lb">การเป็นวิทยากร</span><div class="sub">${rqRadio('hrSpeak', [['', 'ไม่ระบุ'], ['never', 'ยังไม่เคยใช้สิทธิ์'], ['used', 'ใช้สิทธิ์มาแล้ว']])}
+        ${rqSmall('hrSpeakCount', '70px', { mode: 'numeric', ph: 'ครั้ง' })} ครั้ง</div></div>
+      <div class="opt"><span class="hr-lb">ครั้งนี้ใช้สิทธิ์</span><div class="sub">${rqRadio('hrUse', [['', 'ไม่ระบุ'], ['plan', 'ตามแผนพัฒนาบุคลากร'], ['offplan', 'นอกแผนพัฒนาบุคลากร']])}
+        <small class="muted">(นอกแผน เบิกค่าลงทะเบียน ค่าที่พัก ค่าเดินทาง ไม่เกิน 5,000 บาท)</small></div></div>
+      <div class="opt"><label class="check"><input type="checkbox" name="hrAssigned" ${rqv('hrAssigned') ? 'checked' : ''}> ผู้บังคับบัญชามอบหมาย</label><div class="sub">ครั้งที่ ${rqSmall('hrAssignNo', '70px', { mode: 'numeric' })}
+        มีงบประมาณการคงเหลือ ${rqSmall('hrAssignBudget', '130px', { mode: 'decimal' })} บาท พอจ่ายได้</div></div>
+      <div class="opt"><span class="hr-lb">ฝ่าย</span><div class="sub">${rqSmall('hrDept', '220px', { ph: 'ชื่อฝ่าย' })} มีงบประมาณการคงเหลือ ${rqSmall('hrDeptBudget', '130px', { mode: 'decimal' })} บาท พอจ่ายได้</div></div>
+    </div>
+    <div class="req-grid" style="margin-top:12px">
+      ${rqIn('hrCheckerName', 'ชื่อผู้ตรวจสอบ (ในวงเล็บ)', { cls: 'c2', max: 100 })}
+      ${rqIn('hrCheckerPos', '(ตำแหน่ง) ผู้ตรวจสอบ', { max: 100 })}
+      ${rqIn('hrCheckDate', 'วันที่ตรวจสอบ', { type: 'date' })}
+      <label class="field c4"><span>หมายเหตุ (ไม่พิมพ์ลงแบบฟอร์ม)</span><input class="input" name="hrNote" maxlength="300" value="${esc(rqv('hrNote'))}"></label>
+    </div>
+    <label class="check hr-done"><input type="checkbox" name="hrDone" ${rqv('hrDone') ? 'checked' : ''}> <b>ตรวจสอบสิทธิ์เรียบร้อยแล้ว</b> <small class="muted">(แสดงป้าย "HR ตรวจแล้ว" ในรายการ)</small></label>
+  </div></div>`;
+}
 function rqSmall(k, w, o) {
   o = o || {};
   return `<input class="input" name="${k}" type="${o.type || 'text'}" value="${esc(rqv(k))}" style="width:${w}" placeholder="${esc(o.ph || '')}"${o.mode ? ` inputmode="${o.mode}"` : ''}>`;
@@ -3570,7 +3655,7 @@ function renderReqEditor() {
   const d = S.req.data;
   const opt = (k, label, sub) => `<div class="opt${rqv(k) ? '' : ' off'}" data-opt="${k}">${rqChk(k, label)}${sub ? `<div class="sub">${sub}</div>` : ''}</div>`;
   return `
-  <div class="req-note"><span class="msr">info</span><div>กรอกเฉพาะส่วนของผู้ขออนุมัติ · ส่วน <b>"ฝ่ายทรัพยากรบุคคล ลงรับเลขที่"</b> เป็นต้นไป และหน้าที่ 2 จะพิมพ์เป็นช่องว่างเหมือนต้นฉบับ เพื่อให้ผู้เกี่ยวข้องกรอกด้วยมือ</div></div>
+  <div class="req-note"><span class="msr">info</span><div>${isAdmin() ? 'ผู้ดูแลระบบกรอกส่วน <b>"ฝ่ายทรัพยากรบุคคล ลงรับเลขที่ / ตรวจสอบสิทธิ์"</b> ได้ที่การ์ดท้ายฟอร์ม · ส่วนความเห็นผู้บังคับบัญชาและหน้าที่ 2 พิมพ์เป็นช่องว่างเหมือนต้นฉบับ' : 'กรอกเฉพาะส่วนของผู้ขออนุมัติ · ส่วน <b>"ฝ่ายทรัพยากรบุคคล ลงรับเลขที่"</b> ฝ่ายทรัพยากรบุคคลเป็นผู้ตรวจและกรอกในระบบ · ส่วนความเห็นผู้บังคับบัญชาและหน้าที่ 2 พิมพ์เป็นช่องว่างเหมือนต้นฉบับ'}</div></div>
   <form id="reqForm" onsubmit="return false" autocomplete="off">
   <div class="card req-sec"><div class="card-h"><h3><span class="msr">priority_high</span>ความเร่งด่วน</h3></div><div class="card-b">
     ${rqRadio('urgency', [['normal', 'ปกติ'], ['urgent', 'ด่วน'], ['urgent_most', 'ด่วนที่สุด']], 'red')}
@@ -3607,7 +3692,7 @@ function renderReqEditor() {
     </div>
     <div>
       ${opt('car', 'ขอให้จัดรถรับ-ส่ง', 'รถออกเวลา ' + rqSmall('carTime', '110px', { ph: 'เช่น 06.00' }) + ' น.')}
-      ${opt('travel', 'ขอเบิกค่าเดินทางไป-กลับ ตามสิทธิ์', 'โดย ' + rqRadio('travelBy', [['public', 'รถสาธารณะ'], ['plane', 'เครื่องบิน'], ['car', 'รถยนต์ส่วนตัว']]) + rqSmall('carPlate', '170px', { ph: 'หมายเลขทะเบียน (รถยนต์ส่วนตัว)' }))}
+      ${opt('travel', 'ขอเบิกค่าเดินทางไป-กลับ ตามสิทธิ์', 'โดย (เลือกได้มากกว่า 1) ' + rqChecks('travelBy', REQ_TRAVEL) + rqSmall('carPlate', '170px', { ph: 'หมายเลขทะเบียน (รถยนต์ส่วนตัว)' }))}
       ${opt('toll', 'ขอเบิกค่าผ่านทางพิเศษ')}
       <div class="opt"><span style="font-weight:500">การลา</span><div class="sub">${rqRadio('leave', [['', 'ไม่ระบุ'], ['notLeave', 'ไม่ถือเป็นวันลา'], ['personal', 'วันลาส่วนตัว'], ['holiday', 'วันหยุด']])}</div></div>
       ${opt('other', 'อื่น ๆ', rqSmall('otherText', '100%', { ph: 'ระบุ' }))}
@@ -3621,6 +3706,7 @@ function renderReqEditor() {
     ${rqIn('signName', 'ชื่อในวงเล็บใต้ลายเซ็น', { cls: 'c2' })}
     ${rqIn('signPosition', '(ตำแหน่ง)', { cls: 'c2' })}
   </div></div></div>
+  ${renderReqHr(d)}
   </form>
   <div class="req-actions">
     <button class="btn btn-light" data-action="reqCancel">ยกเลิก</button>
@@ -3634,7 +3720,7 @@ function readReqForm() {
   const d = {};
   f.querySelectorAll('input,select,textarea').forEach(el => {
     if (!el.name) return;
-    if (el.type === 'checkbox' && el.name === 'types') { (d.types = d.types || []); if (el.checked) d.types.push(el.value); return; }
+    if (el.type === 'checkbox' && REQ_MULTI.includes(el.name)) { (d[el.name] = d[el.name] || []); if (el.checked) d[el.name].push(el.value); return; }
     if (el.type === 'checkbox') { d[el.name] = el.checked; return; }
     if (el.type === 'radio') { if (el.checked) d[el.name] = el.value; else if (!(el.name in d)) d[el.name] = ''; return; }
     d[el.name] = el.value;
@@ -3653,8 +3739,8 @@ function onReqInput(e) {
   }
   if (t.name === 'urgency') { const b = $('#urgBox'); if (b) b.style.display = d.urgency === 'normal' ? 'none' : ''; }
   if (t.name === 'startDate' && (!d.endDate || d.endDate < d.startDate)) { d.endDate = d.startDate; const s = $('#reqForm [name=endDate]'); if (s) s.value = d.endDate; }
-  if (t.type === 'checkbox' && t.closest('.opt')) t.closest('.opt').classList.toggle('off', !t.checked);
-  if (t.closest('.opt .sub') && t.value) {
+  if (t.type === 'checkbox' && t.closest('.opt') && !t.closest('.opt .sub')) t.closest('.opt').classList.toggle('off', !t.checked);
+  if (t.closest('.opt .sub') && t.value && (t.type !== 'checkbox' || t.checked)) {
     const o = t.closest('.opt'), cb = o && o.querySelector('input[type=checkbox]');
     if (cb && !cb.checked) { cb.checked = true; o.classList.remove('off'); d[cb.name] = true; }
   }
@@ -10808,7 +10894,7 @@ function bindEvents() {
       case 'pipEvalPrint': return savePipEval(true);
       case 'pipPrint': { const r0 = S.pips.find(x => x.id === d.id); if (!r0) return; if (!pipCanPrint(r0)) return toast('พิมพ์ได้หลังผู้บังคับบัญชาที่สูงขึ้นไปอนุมัติผลการประเมิน', 'err'); const w = openPrintWindow(); return printPip(r0, w, false); }
       case 'pipBlank': { const w = openPrintWindow(); return printPip(null, w, false); }
-      case 'reqCopy': { const r0 = S.requests.find(x => x.id === d.id); if (!r0) return; const nd = JSON.parse(JSON.stringify(r0.data)); nd.reqDate = todayStr(); S.req = { mode: 'edit', id: null, data: nd, signTouched: true, q: S.req.q }; render(); toast('คัดลอกข้อมูลแล้ว แก้ไขแล้วกดบันทึกเป็นแบบฟอร์มใหม่', 'info'); return; }
+      case 'reqCopy': { const r0 = S.requests.find(x => x.id === d.id); if (!r0) return; const nd = reqHrStrip(JSON.parse(JSON.stringify(r0.data))); nd.reqDate = todayStr(); S.req = { mode: 'edit', id: null, data: nd, signTouched: true, q: S.req.q }; render(); toast('คัดลอกข้อมูลแล้ว แก้ไขแล้วกดบันทึกเป็นแบบฟอร์มใหม่', 'info'); return; }
       case 'reqDel': { const r0 = S.requests.find(x => x.id === d.id); if (!r0) return; (async () => { if (!(await confirmBox('ลบแบบฟอร์ม "' + r0.subject + '" ?', 'ข้อมูลที่ลบแล้วจะไม่สามารถกู้คืนได้'))) return; loader(true); try { S.requests = await api('deleteRequest', S.token, d.id); toast('ลบแบบฟอร์มแล้ว'); render(); } catch (e) { toast(e.message, 'err'); } finally { loader(false); } })(); return; }
       case 'reqPrint': { const r0 = S.requests.find(x => x.id === d.id); if (!r0) return; const w = openPrintWindow(); return printReq(r0.data, w, false); }
       case 'useThisSite': { const i = $('#setSite'); if (i && S.setDraft) { i.value = location.origin + location.pathname; S.setDraft.siteUrl = i.value; } return; }
