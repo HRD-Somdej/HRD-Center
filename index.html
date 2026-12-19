@@ -1291,8 +1291,8 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.31.0',
-  BUILD: '2569-12-19.1'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.32.0',
+  BUILD: '2569-12-19.2'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
@@ -3348,6 +3348,7 @@ function fmPage(items, extras) {
   return h + (extras || '');
 }
 
+const HR_REMARK_LINES = [[35.4, 348.0, 599.9, 613.1, 12], [35.4, 348.0, 613.5, 626.7, 12], [35.4, 348.0, 627.1, 640.3, 12], [35.4, 348.0, 640.7, 653.9, 12]];
 function fm008Html(d, logo) {
   d = d || {};
   const on = (v) => !!v && v !== 'false';
@@ -3355,7 +3356,7 @@ function fm008Html(d, logo) {
   const P = FM008_L[0];
   const cP = (x0, x1, y0, y1) => fmCheck((x0 + x1) / 2, (y0 + y1) / 2 + 1.6, 9);
   const at = (x0, y0) => P.find(it => Math.abs(it[1] - x0) < 0.6 && Math.abs(it[2] - y0) < 0.6) || [0, x0, y0, x0 + 12, y0 + 15, 14];
-  const ck = (k, x0, y0) => { const it = at(x0, y0); return k === 'b' ? fmCheck(it[1] + 5.4, it[2] + 7, 9.5) : k === 'c' ? '<div class="cd" style="left:' + (it[1] + 3.5) + 'pt;top:' + (it[2] + 4.5) + 'pt"></div>' : cP(it[1], it[3], it[2], it[4]); };
+  const ck = (k, x0, y0) => { const it = at(x0, y0); return k === 'b' ? fmCheck(it[1] + 5.4, it[2] + 7, 9.5) : k === 'c' ? fmCheck(it[1] + 6.2, it[2] + 7.4, 9.5) : cP(it[1], it[3], it[2], it[4]); };
   const V = (x0, x1, y0, size, val, align) => fmVal(x0, y0, x1, y0 + (size >= 15 ? 16.5 : size >= 14 ? 15.4 : 13.2), size, val, align);
   const rq = thParts(d.reqDate);
   let x = '';
@@ -3437,6 +3438,8 @@ function fm008Html(d, logo) {
   if (on(d.hrAssigned)) { x += ck('b', 120.5, 557.8); x += V(230.2, 247.5, 559.3, 12, d.hrAssignNo) + V(354.5, 447.0, 559.3, 12, d.hrAssignBudget); }
   x += V(48.3, 212.9, 572.8, 12, d.hrDept) + V(317.7, 385.0, 572.8, 12, d.hrDeptBudget);
   x += V(377.5, 521.0, 613.5, 12, d.hrCheckerName) + V(383.0, 559.8, 627.1, 12, d.hrCheckerPos);
+  // build 2569-12-19.2: ข้อความเพิ่มเติมของ HR พิมพ์ในพื้นที่ว่างซ้ายมือของช่องผู้ตรวจสอบ (4 บรรทัด)
+  x += fmWrap(d.hrRemark, HR_REMARK_LINES, 12);
   const cd = thParts(d.hrCheckDate); if (cd) x += V(366.9, 397.9, 640.7, 12, cd.d) + V(414.7, 513.8, 640.7, 12, TH_MONTHS[cd.m]) + V(525.8, 558.9, 640.7, 12, cd.y);
   const logoHtml = logo ? '<img class="logo" src="' + logo + '" style="left:27.3pt;top:13.7pt;width:96.6pt;height:37.4pt">' : '';
   const arrow = '<svg class="arr" style="left:531pt;top:793pt;width:28pt;height:16pt" viewBox="0 0 28 16"><path d="M3 4 H20 a5 4 0 0 1 0 8 H8" fill="none" stroke="#c00" stroke-width="2.6"></path><path d="M9 8.2 L3.5 12 L9 15.6 Z" fill="#c00"></path></svg>';
@@ -3529,12 +3532,12 @@ const REQ_MULTI = ['types', 'travelBy'];   // ช่องติ๊กได้�
 function reqArr(v) { return (Array.isArray(v) ? v : (v ? [v] : [])).map(String).filter(Boolean); }
 /* ส่วนตรวจของฝ่ายทรัพยากรบุคคล (build 2569-12-19.1) — ผู้ดูแลระบบเท่านั้นที่กรอก/แก้ไข · หลังบ้านตัดค่าที่ผู้ใช้ส่งมาทิ้ง */
 const REQ_HR_KEYS = ['hrNo1', 'hrNo2', 'hrDate', 'hrTrain', 'hrTrainCount', 'hrTrainPay', 'hrSpeak', 'hrSpeakCount', 'hrUse', 'hrAssigned', 'hrAssignNo', 'hrAssignBudget',
-  'hrDept', 'hrDeptBudget', 'hrCheckerName', 'hrCheckerPos', 'hrCheckDate', 'hrNote', 'hrDone', 'hrBy', 'hrAt'];
+  'hrDept', 'hrDeptBudget', 'hrCheckerName', 'hrCheckerPos', 'hrCheckDate', 'hrRemark', 'hrNote', 'hrDone', 'hrBy', 'hrAt'];
 function reqHrHas(d) { return !!d && REQ_HR_KEYS.some(k => k !== 'hrBy' && k !== 'hrAt' && d[k] && d[k] !== 'false'); }
 function reqHrStrip(d) { REQ_HR_KEYS.forEach(k => { delete d[k]; }); return d; }
 function reqHrBadge(d) {
   if (d && d.hrDone) return '<span class="badge b-green" title="ฝ่ายทรัพยากรบุคคลตรวจสอบสิทธิ์แล้ว">HR ตรวจแล้ว</span>';
-  return isAdmin() ? '<span class="badge b-gray" title="ยังไม่ได้ตรวจสอบสิทธิ์">รอ HR ตรวจ</span>' : '';
+  return '<span class="badge b-gray" title="ยังไม่ได้ตรวจสอบสิทธิ์ · บันทึกและพิมพ์ได้ตามปกติ">รอ HR ตรวจ</span>';
 }
 S.requests = []; S.req = { mode: 'list', id: null, data: {}, signTouched: false, q: '' };
 
@@ -3605,7 +3608,7 @@ function rqChecks(k, opts) {
 function renderReqHr(d) {
   const hrHead = '<div class="card-h"><h3><span class="msr">fact_check</span>ฝ่ายทรัพยากรบุคคล ลงรับและตรวจสอบสิทธิ์</h3>';
   if (!isAdmin()) {
-    if (!reqHrHas(d)) return '';
+    if (!reqHrHas(d)) return `<div class="req-note req-hr-wait"><span class="msr">schedule</span><div>ฝ่ายทรัพยากรบุคคลยังไม่ได้ตรวจสอบ · <b>บันทึกและพิมพ์ได้ตามปกติ</b> ส่วน "ฝ่ายทรัพยากรบุคคล ลงรับเลขที่" จะพิมพ์เป็นช่องว่างให้กรอกด้วยมือ</div></div>`;
     const n = (v) => esc(v || '-');
     const L = [];
     if (d.hrNo1 || d.hrNo2 || d.hrDate) L.push(['ลงรับเลขที่ ทบ.', n([d.hrNo1, d.hrNo2].filter(Boolean).join('/')) + (d.hrDate ? ' ลงวันที่ ' + esc(thDateShort(d.hrDate)) : '')]);
@@ -3614,7 +3617,7 @@ function renderReqHr(d) {
     const use = [d.hrUse === 'plan' ? 'ตามแผนพัฒนาบุคลากร' : d.hrUse === 'offplan' ? 'นอกแผนพัฒนาบุคลากร' : '', d.hrAssigned ? 'ผู้บังคับบัญชามอบหมาย ครั้งที่ ' + n(d.hrAssignNo) : ''].filter(Boolean);
     if (use.length) L.push(['ครั้งนี้ใช้สิทธิ์', esc(use.join(' · '))]);
     if (d.hrCheckerName) L.push(['ผู้ตรวจสอบ', n(d.hrCheckerName) + (d.hrCheckDate ? ' · ' + esc(thDateShort(d.hrCheckDate)) : '')]);
-    if (d.hrNote) L.push(['หมายเหตุ', n(d.hrNote)]);
+    if (d.hrRemark) L.push(['ข้อความเพิ่มเติม', esc(d.hrRemark).replace(/\n/g, '<br>')]);
     return `<div class="card req-sec req-hr">${hrHead}${d.hrDone ? '<span class="badge b-green">ตรวจแล้ว</span>' : '<span class="badge b-gray">อยู่ระหว่างตรวจ</span>'}</div><div class="card-b">
       <small class="hint" style="display:block;margin-bottom:8px">ส่วนนี้ฝ่ายทรัพยากรบุคคลเป็นผู้กรอก · ผู้ขออนุมัติดูได้อย่างเดียว</small>
       <div class="hr-view">${L.map(r => `<div><span class="muted">${esc(r[0])}</span><b>${r[1]}</b></div>`).join('')}</div></div></div>`;
@@ -3642,7 +3645,8 @@ function renderReqHr(d) {
       ${rqIn('hrCheckerName', 'ชื่อผู้ตรวจสอบ (ในวงเล็บ)', { cls: 'c2', max: 100 })}
       ${rqIn('hrCheckerPos', '(ตำแหน่ง) ผู้ตรวจสอบ', { max: 100 })}
       ${rqIn('hrCheckDate', 'วันที่ตรวจสอบ', { type: 'date' })}
-      <label class="field c4"><span>หมายเหตุ (ไม่พิมพ์ลงแบบฟอร์ม)</span><input class="input" name="hrNote" maxlength="300" value="${esc(rqv('hrNote'))}"></label>
+      <label class="field c4"><span>ข้อความเพิ่มเติม (พิมพ์ลงพื้นที่ว่างในส่วนตรวจสอบ ประมาณ 4 บรรทัด)</span><textarea class="input" name="hrRemark" rows="3" maxlength="400" placeholder="เช่น เงื่อนไขการใช้สิทธิ์ หรือข้อสังเกตของฝ่ายทรัพยากรบุคคล">${esc(rqv('hrRemark'))}</textarea></label>
+      <label class="field c4"><span>หมายเหตุภายใน (ไม่พิมพ์ลงแบบฟอร์ม · ผู้ขออนุมัติไม่เห็น)</span><input class="input" name="hrNote" maxlength="300" value="${esc(rqv('hrNote'))}"></label>
     </div>
     <label class="check hr-done"><input type="checkbox" name="hrDone" ${rqv('hrDone') ? 'checked' : ''}> <b>ตรวจสอบสิทธิ์เรียบร้อยแล้ว</b> <small class="muted">(แสดงป้าย "HR ตรวจแล้ว" ในรายการ)</small></label>
   </div></div>`;
