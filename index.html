@@ -1018,13 +1018,21 @@ tr.tr-todo td{background:#fffbeb}.tr-todo-t{color:#b45309;font-weight:600}
 .el-as-tbl{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:12px}.el-as-tbl .tbl td,.el-as-tbl .tbl th{padding:8px 12px}
 .el-as-mail{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 @media (max-width:760px){.el-head{flex-direction:column}.el-head .el-cover{width:100%;min-height:150px}.el-choose{grid-template-columns:1fr}.el-rate small{display:none}.el-quiz-h{top:0}}
-/* build 2569-12-19.4: บันทึกประวัติการพัฒนา */
-.dv-seg{flex-wrap:wrap}.dv-top{margin-bottom:10px}.dv-bar{flex-wrap:wrap}.dv-num{text-align:right;white-space:nowrap}.dv-when{white-space:nowrap}
-.dv-tbl{min-width:1320px}.dv-tbl td:nth-child(3){min-width:170px}.dv-tbl td:nth-child(4){min-width:110px}.dv-tbl td:nth-child(7){min-width:150px}.dv-tbl td:nth-child(8){min-width:140px}.dv-tbl td:nth-child(10){min-width:130px}.dv-mytbl td:nth-child(4),.dv-mytbl td:nth-child(5){min-width:140px}.dv-ptbl td:nth-child(2){min-width:210px}.dv-imptbl td:nth-child(3){min-width:150px}.dv-imptbl td:nth-child(4){min-width:190px}.dv-imptbl td:nth-child(6){min-width:160px}.dv-rtbl td:first-child{min-width:190px}.dv-tbl td,.dv-mytbl td,.dv-ptbl td,.dv-rtbl td{vertical-align:top}.dv-tbl td:nth-child(5),.dv-mytbl td:nth-child(2){min-width:220px}.dv-tbl.dv-adm th:first-child{width:36px}
-.dv-tbl td,.dv-tbl th{padding-left:10px;padding-right:10px}.dv-tbl th,.dv-mytbl th,.dv-ptbl th,.dv-rtbl th{white-space:nowrap}.dv-mytbl{min-width:920px}
+/* build 2569-12-19.4–19.5: บันทึกประวัติการพัฒนา · คอลัมน์ความกว้างคงที่ (หัวตารางตรงกันทุกตาราง/ทุกปีงบประมาณ) */
+.dv-seg{flex-wrap:wrap}.dv-top{margin-bottom:10px}.dv-bar,.dv-mybar{flex-wrap:wrap}.dv-mybar{margin:0 0 12px}.dv-num{text-align:right}
+.dv-tbl,.dv-mytbl,.dv-ptbl,.dv-rtbl{table-layout:fixed;width:100%}
+.dv-tbl th,.dv-mytbl th,.dv-ptbl th,.dv-rtbl th{white-space:normal;vertical-align:middle;line-height:1.35;height:48px;padding:8px 10px}
+.dv-tbl td,.dv-mytbl td,.dv-ptbl td,.dv-rtbl td{vertical-align:top;overflow-wrap:break-word;padding:10px}
+.dv-tbl .badge,.dv-mytbl .badge{white-space:normal;line-height:1.35;height:auto;display:inline-block;padding:3px 9px;border-radius:10px;text-align:left}
+.dv-tbl{min-width:1440px}.dv-mytbl{min-width:1180px}.dv-ptbl{min-width:900px}.dv-rtbl{min-width:760px}
+.dv-tbl col.w-chk{width:38px}.dv-tbl col.w-no,.dv-ptbl col.w-no{width:52px}.dv-tbl col.w-name{width:175px}.dv-tbl col.w-req,.dv-mytbl col.w-req{width:115px}
+.dv-tbl col.w-when,.dv-mytbl col.w-when{width:140px}.dv-tbl col.w-place,.dv-mytbl col.w-place{width:155px}.dv-tbl col.w-right{width:145px}.dv-tbl col.w-cost,.dv-ptbl col.w-cost{width:115px}
+.dv-tbl col.w-order,.dv-mytbl col.w-order{width:140px}.dv-tbl col.w-act{width:86px}.dv-mytbl col.w-kind{width:175px}.dv-mytbl col.w-right{width:175px}.dv-rtbl col.w-rk{width:150px}.dv-ptbl col.w-pk{width:120px}
 .dv-more{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;border-top:1px solid var(--line)}.dv-selbar{padding:10px 20px}
 .dv-stats .dv-stat b{font-size:22px}.dv-stat small{display:block}.dv-nm{padding:5px 8px;font-size:13.5px;min-width:180px}.dv-who{padding:8px 0}.dv-gap{visibility:hidden}
-@media (max-width:760px){.dv-gap{display:none}.dv-bar .sc-sel{width:100%;max-width:none}}
+.dv-imptbl td:nth-child(3){min-width:150px}.dv-imptbl td:nth-child(4){min-width:190px}.dv-imptbl td:nth-child(6){min-width:160px}
+.dv-xp-kinds{display:flex;flex-wrap:wrap;gap:8px 18px;padding:6px 0}
+@media (max-width:760px){.dv-gap{display:none}.dv-bar .sc-sel,.dv-mybar .sc-sel{width:100%;max-width:none}.dv-mybar .search{flex:1 0 100%}}
 </style>
 <style>
 /* build 2569-11-17.1–17.2 — เข้าสู่ระบบด้วย SOMDEJ HR Connect */
@@ -1307,8 +1315,8 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.34.0',
-  BUILD: '2569-12-19.4'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.35.0',
+  BUILD: '2569-12-19.5'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
@@ -6212,7 +6220,7 @@ function renderMyCourses() {
   const elIn = t => d.list.filter(c => t === 'all' || (t === 'done' ? c.my.complete : !c.my.complete));
   const bkIn = t => (bk || []).filter(m => t === 'all' || m._st === t);
   const dvAll = S.dvMine && S.dvMine.on ? S.dvMine.records : null;   // ประวัติการพัฒนาที่ HR บันทึก (build 2569-12-19.4)
-  const dvIn = t => (dvAll || []).filter(r => t === 'all' || dvMySt(r) === t);
+  const dvIn = t => dvMyFilt(dvAll || []).filter(r => t === 'all' || dvMySt(r) === t);
   const cnt = t => elIn(t).length + bkIn(t).length + dvIn(t).length;
   const els = elIn(tab).filter(c => match(q, c.title, c.organizer, c.menuName));
   const bks = bkIn(tab).filter(m => match(q, m.title, m.run && m.run.name, m.run && m.run.place))
@@ -6223,7 +6231,7 @@ function renderMyCourses() {
     รวม <b>หลักสูตรออนไลน์</b> ที่ท่านได้รับมอบหมายหรือสมัครไว้${bk ? (dvAll ? ' ' : ' และ ') + '<b>กิจกรรม/โครงการที่จองไว้</b>' : ''}${dvAll ? ' และ <b>ประวัติการพัฒนา</b> ที่ฝ่ายทรัพยากรบุคคลบันทึกไว้' : ''} ไว้ที่เดียว · กด <b>เข้าเรียน</b> เพื่อเรียนต่อจากที่ค้างไว้</div></div>
   <div class="toolbar">
     <div class="seg">${[['todo', 'กำลังดำเนินการ'], ['done', 'เสร็จสิ้น'], ['all', 'ทั้งหมด']].map(t => `<label><input type="radio" name="elMyTab" value="${t[0]}" ${tab === t[0] ? 'checked' : ''}><span>${t[1]} <em class="count" style="position:static;margin-left:2px">${cnt(t[0])}</em></span></label>`).join('')}</div>
-    <div class="search"><span class="msr">search</span><input id="elMyQ" placeholder="ค้นหาชื่อหลักสูตร กิจกรรม ประวัติ..." value="${esc(q)}"></div>
+    <div class="search"><span class="msr">search</span><input id="elMyQ" placeholder="ค้นหาชื่อหลักสูตร กิจกรรม..." value="${esc(q)}"></div>
     <div class="grow"></div>
     <button class="btn btn-light" data-action="elMyRefresh"><span class="msr">refresh</span>รีเฟรช</button></div>
   <h3 class="el-sec"><span class="msr">school</span>หลักสูตรออนไลน์ <small class="muted">${els.length} หลักสูตร</small></h3>
@@ -6241,7 +6249,7 @@ function renderMyCourses() {
       <td style="text-align:right">${m.canCancel ? `<button class="btn btn-light btn-sm" data-action="bkCancelMine" data-id="${esc(m.id)}"><span class="msr">event_busy</span>ยกเลิก</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div></div>`
     : empty('event_available', q ? 'ไม่พบกิจกรรมตามคำค้นหา' : !bk.length ? 'ยังไม่มีการจองกิจกรรม/โครงการ' : tab === 'done' ? 'ยังไม่มีกิจกรรมที่ผ่านไปแล้ว' : tab === 'todo' ? 'ไม่มีกิจกรรมที่รอเข้าร่วม' : 'ยังไม่มีการจองกิจกรรม/โครงการ',
       q ? 'ลองเปลี่ยนคำค้นหา' : 'จองกิจกรรมได้ที่เมนู <a class="link" data-go="booking">จองกิจกรรม/โครงการ</a>')}` : ''}
-  ${dvAll ? dvMyHtml(dvIn(tab).filter(r => match(q, r.title, r.place, r.note, r.rightType, r.reqType, r.presentType, r.eduLevel, r.orderNo, r.contractNo)), tab, q, empty) : ''}`;
+  ${dvAll ? dvMyHtml(dvIn(tab), tab, empty) : ''}`;
 }
 function elDT(s) { if (!s) return ''; const d = String(s).slice(0, 10), t = String(s).slice(11, 16); return thDateShort(d) + (t ? ' ' + t.replace(':', '.') + ' น.' : ''); }
 function elWinText(a, b) { return !a && !b ? '' : (a ? elDT(a) : 'ตั้งแต่วันนี้') + ' – ' + (b ? elDT(b) : 'ไม่กำหนดวันปิด'); }
@@ -7706,8 +7714,8 @@ function renderDev() {
     <select class="input sc-sel" id="dvRight" aria-label="ประเภทการใช้สิทธิ์"><option value="">ทุกประเภทการใช้สิทธิ์</option>${d.opts.right.map(x => `<option value="${esc(x)}"${s.right === x ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>
     <div class="search"><span class="msr">search</span><input id="dvQ" placeholder="ค้นหาชื่อ รหัส เรื่อง เลขที่คำสั่ง..." value="${esc(s.q)}"></div>
     <div class="grow"></div>
-    ${tab === 'sum' ? '<button class="btn btn-light" data-action="dvXlsx"><span class="msr">download</span>ดาวน์โหลด Excel</button>'
-      : `<button class="btn btn-light" data-action="dvImport"><span class="msr">upload_file</span>นำเข้าจาก Excel</button><button class="btn btn-primary" data-action="dvAdd"><span class="msr">add</span>บันทึกประวัติ</button>`}</div>
+    <button class="btn btn-light" data-action="dvExport"><span class="msr">download</span>ส่งออก Excel / PDF</button>
+    ${tab === 'sum' ? '' : `<button class="btn btn-light" data-action="dvImport"><span class="msr">upload_file</span>นำเข้าจาก Excel</button><button class="btn btn-primary" data-action="dvAdd"><span class="msr">add</span>บันทึกประวัติ</button>`}</div>
   ${tab === 'sum' ? dvSumHtml() : dvKindHtml(tab)}`;
 }
 function dvKindHtml(k) {
@@ -7724,7 +7732,7 @@ function dvKindHtml(k) {
 /** ตารางรายการ — admin = มีช่องเลือกและปุ่มแก้ไข/ลบ */
 function dvTableHtml(k, rows, admin) {
   const c1 = DV_C1[k];
-  return `<div class="table-wrap"><table class="tbl dv-tbl${admin ? ' dv-adm' : ''}"><thead><tr>${admin ? '<th><input type="checkbox" id="dvSelAll" aria-label="เลือกทั้งหมด"></th>' : ''}<th>ลำดับ</th><th>ชื่อ-สกุล</th><th>${c1[1]}</th><th>เรื่อง/หลักสูตร</th><th>วันที่ / ระยะเวลา</th><th>สถานที่</th><th>ประเภทการใช้สิทธิ์</th><th class="dv-num">ค่าใช้จ่าย (บาท)</th><th>เลขที่คำสั่ง / สัญญา</th>${admin ? '<th></th>' : ''}</tr></thead>
+  return `<div class="table-wrap"><table class="tbl dv-tbl${admin ? ' dv-adm' : ''}"><colgroup>${admin ? '<col class="w-chk">' : ''}<col class="w-no"><col class="w-name"><col class="w-req"><col><col class="w-when"><col class="w-place"><col class="w-right"><col class="w-cost"><col class="w-order">${admin ? '<col class="w-act">' : ''}</colgroup><thead><tr>${admin ? '<th><input type="checkbox" id="dvSelAll" aria-label="เลือกทั้งหมด"></th>' : ''}<th>ลำดับ</th><th>ชื่อ-สกุล</th><th>${c1[1]}</th><th>เรื่อง/หลักสูตร</th><th>วันที่ / ระยะเวลา</th><th>สถานที่</th><th>ประเภทการใช้สิทธิ์</th><th class="dv-num">ค่าใช้จ่าย (บาท)</th><th>เลขที่คำสั่ง / สัญญา</th>${admin ? '<th></th>' : ''}</tr></thead>
   <tbody>${rows.map((r, i) => `<tr data-dvid="${esc(r.id)}">${admin ? `<td><input type="checkbox" name="dvSel" value="${esc(r.id)}" aria-label="เลือก"></td>` : ''}<td>${i + 1}</td>
     <td><b>${esc(r.fullName)}</b><small class="muted sc-detail">${esc(r.employeeId)}${r.deptName ? ' · ' + esc(r.deptName) : ''}</small>${r.inReg ? '' : '<small class="sc-detail"><span class="badge b-gray">ไม่พบในทะเบียน</span></small>'}</td>
     <td>${esc(r[c1[0]] || '-')}</td>
@@ -7736,15 +7744,16 @@ function dvTableHtml(k, rows, admin) {
     ${admin ? `<td><div class="actions">${scBtn('dvEdit', 'edit', 'แก้ไข', `data-id="${esc(r.id)}"`)}${scBtn('dvDel', 'delete', 'ลบ', `data-id="${esc(r.id)}"`)}</div></td>` : ''}</tr>`).join('')}</tbody></table></div>`;
 }
 /* ---------- สรุปรวม ---------- */
-function dvSumData() {
-  const rows = dvFilter(S.dv.data.records), by = {};
+function dvSumData() { return dvSumOf(dvFilter(S.dv.data.records)); }
+function dvSumOf(rows) {
+  const by = {};
   rows.forEach(r => {
     const k = Number(r.employeeId);
     const p = by[k] = by[k] || { emp: r.employeeId, fullName: r.fullName, deptName: r.deptName, n: { train: 0, present: 0, study: 0 }, days: 0, out: 0, cost: 0 };
     p.n[r.kind]++; if (r.kind !== 'study') p.days += dvNum(r.days); if (r.abroad === 'out') p.out++; p.cost += dvNum(r.cost);
   });
   const people = Object.values(by).sort((a, b) => b.n.train + b.n.present + b.n.study - (a.n.train + a.n.present + a.n.study) || a.fullName.localeCompare(b.fullName, 'th'));
-  const rights = S.dv.data.opts.right.concat(['']).map(x => {
+  const rights = ((S.dv.data && S.dv.data.opts.right) || []).concat(Array.from(new Set(rows.map(r => r.rightType || '')))).filter((x, i, a) => a.indexOf(x) === i).map(x => {
     const o = { name: x || 'ไม่ระบุ', n: {}, c: {} };
     DV_KINDS.forEach(k => { const rs = rows.filter(r => r.kind === k && (r.rightType || '') === x); o.n[k] = rs.length; o.c[k] = rs.reduce((y, r) => y + dvNum(r.cost), 0); });
     o.total = DV_KINDS.reduce((y, k) => y + o.n[k], 0); o.cost = DV_KINDS.reduce((y, k) => y + o.c[k], 0); return o;
@@ -7758,10 +7767,10 @@ function dvSumHtml() {
   const PL = 300, ppl = x.people.slice(0, PL);
   return `<div class="ex-stats dv-stats">${DV_KINDS.map(k => card(k, '', rows.filter(r => r.kind === k))).join('')}${card('', 'รวม 3 ประเภท (' + (s.fy === 'all' ? 'ทุกปีงบประมาณ' : 'ปีงบประมาณ ' + s.fy) + ')', rows)}</div>
   <div class="card"><div class="card-h"><h3><span class="msr">payments</span>แยกตามประเภทการใช้สิทธิ์</h3><span class="muted small">จำนวนรายการ / ค่าใช้จ่าย (บาท)</span></div>
-  ${x.rights.length ? `<div class="table-wrap"><table class="tbl dv-rtbl"><thead><tr><th>ประเภทการใช้สิทธิ์</th>${DV_KINDS.map(k => `<th class="dv-num">${DV_KIND[k]}</th>`).join('')}<th class="dv-num">รวม</th></tr></thead><tbody>${x.rights.map(o => `<tr><td>${esc(o.name)}</td>${DV_KINDS.map(k => `<td class="dv-num">${o.n[k] ? o.n[k] + (o.c[k] ? `<small class="muted sc-detail">${dvMoney(o.c[k])}</small>` : '') : '-'}</td>`).join('')}<td class="dv-num"><b>${o.total}</b>${o.cost ? `<small class="muted sc-detail">${dvMoney(o.cost)}</small>` : ''}</td></tr>`).join('')}</tbody></table></div>`
+  ${x.rights.length ? `<div class="table-wrap"><table class="tbl dv-rtbl"><colgroup><col>${DV_KINDS.map(() => '<col class="w-rk">').join('')}<col class="w-rk"></colgroup><thead><tr><th>ประเภทการใช้สิทธิ์</th>${DV_KINDS.map(k => `<th class="dv-num">${DV_KIND[k]}</th>`).join('')}<th class="dv-num">รวม</th></tr></thead><tbody>${x.rights.map(o => `<tr><td>${esc(o.name)}</td>${DV_KINDS.map(k => `<td class="dv-num">${o.n[k] ? o.n[k] + (o.c[k] ? `<small class="muted sc-detail">${dvMoney(o.c[k])}</small>` : '') : '-'}</td>`).join('')}<td class="dv-num"><b>${o.total}</b>${o.cost ? `<small class="muted sc-detail">${dvMoney(o.cost)}</small>` : ''}</td></tr>`).join('')}</tbody></table></div>`
     : emptyState('payments', 'ยังไม่มีข้อมูล', 'ลองเปลี่ยนปีงบประมาณหรือตัวกรอง')}</div>
   <div class="card"><div class="card-h"><h3><span class="msr">groups</span>รายบุคคล</h3><span class="muted small">${x.people.length} คน${x.people.length > PL ? ' · แสดง ' + PL + ' คนแรก (ดาวน์โหลด Excel เพื่อดูทั้งหมด)' : ''}</span></div>
-  ${ppl.length ? `<div class="table-wrap"><table class="tbl dv-ptbl"><thead><tr><th>ลำดับ</th><th>ชื่อ-สกุล</th>${DV_KINDS.map(k => `<th class="dv-num">${DV_KIND[k]}</th>`).join('')}<th class="dv-num">จำนวนวัน (ฝึกอบรม+นำเสนอ)</th><th class="dv-num">ต่างประเทศ</th><th class="dv-num">ค่าใช้จ่ายรวม</th></tr></thead><tbody>${ppl.map((p, i) => `<tr>
+  ${ppl.length ? `<div class="table-wrap"><table class="tbl dv-ptbl"><colgroup><col class="w-no"><col>${DV_KINDS.map(() => '<col class="w-pk">').join('')}<col class="w-pk"><col class="w-pk"><col class="w-cost"></colgroup><thead><tr><th>ลำดับ</th><th>ชื่อ-สกุล</th>${DV_KINDS.map(k => `<th class="dv-num">${DV_KIND[k]}</th>`).join('')}<th class="dv-num">จำนวนวัน (ฝึกอบรม+นำเสนอ)</th><th class="dv-num">ต่างประเทศ</th><th class="dv-num">ค่าใช้จ่ายรวม</th></tr></thead><tbody>${ppl.map((p, i) => `<tr>
     <td>${i + 1}</td><td><a class="link" data-action="dvFind" data-emp="${esc(p.emp)}"><b>${esc(p.fullName)}</b></a><small class="muted sc-detail">${esc(p.emp)}${p.deptName ? ' · ' + esc(p.deptName) : ''}</small></td>
     ${DV_KINDS.map(k => `<td class="dv-num">${p.n[k] || '-'}</td>`).join('')}<td class="dv-num">${p.days ? Math.round(p.days * 100) / 100 : '-'}</td><td class="dv-num">${p.out || '-'}</td><td class="dv-num">${p.cost ? dvMoney(p.cost) : '-'}</td></tr>`).join('')}</tbody></table></div>`
     : emptyState('person_search', 'ยังไม่มีข้อมูล', 'ลองเปลี่ยนปีงบประมาณหรือตัวกรอง')}</div>
@@ -7963,25 +7972,120 @@ function dvTemplateSheets() {
   return DV_KINDS.map(sheet).concat([{ name: 'รายการเลือก', rows: opt, styles: st, widths: [24, 30, 34, 30, 20], freeze: 1 }, { name: 'วิธีกรอก', rows: DV_HOW.map(x => [x]), styles: { 0: 1 }, widths: [120] }]);
 }
 function dvTemplate() { saveBlobAs(xlsxBlob(dvTemplateSheets()), 'แม่แบบนำเข้า_บันทึกประวัติการพัฒนา.xlsx'); toast('ดาวน์โหลดแม่แบบแล้ว'); }
-/* ---------- Excel (ตามปีงบประมาณและตัวกรอง) ---------- */
-function dvXlsx() {
-  const s = S.dv, x = dvSumData(), stamp = 'ข้อมูล ณ ' + new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' }), org = APP_INFO.DEPT + ' ' + APP_INFO.ORG;
-  const filt = [s.fy === 'all' ? 'ทุกปีงบประมาณ' : 'ปีงบประมาณ ' + s.fy, s.dept && (s.dept === '-' ? 'ไม่ระบุฝ่าย' : scDept(s.dept)), s.ab && dvAb({ abroad: s.ab }), s.right, s.q && 'คำค้น "' + s.q + '"'].filter(Boolean).join(' · ');
-  const sheet = (name, title, head, body, widths) => { const all = [[title], [org + ' · ' + stamp + ' · ' + filt], [], head].concat(body), st = { 0: 1, 3: 2 }; for (let i = 4; i < all.length; i++) st[i] = 3; return { name, rows: all, styles: st, widths, freeze: 4 }; };
-  const nOrB = v => v === '' || v == null ? '' : dvNum(v);
-  const kindSheet = k => { const c1 = DV_C1[k], study = k === 'study', rs = x.rows.filter(r => r.kind === k).slice().sort((a, b) => String(a.startDate).localeCompare(String(b.startDate)) || a.fullName.localeCompare(b.fullName, 'th'));
-    return sheet(DV_SHEET[k], DV_KIND_FULL[k], ['ลำดับ', 'ปีงบประมาณ', 'รหัสบุคลากร', 'ชื่อ-สกุล', 'ตำแหน่ง', 'ฝ่าย', c1[1], 'เรื่อง/หลักสูตร', 'วันที่เริ่ม', 'ถึงวันที่'].concat(study ? ['จำนวนปี', 'จำนวนเดือน'] : ['จำนวนวัน'])
-      .concat(['สถานที่', 'ในประเทศ/ต่างประเทศ', 'ประเภทการใช้สิทธิ์', 'ค่าใช้จ่าย (บาท)', 'เลขที่คำสั่ง', 'เลขที่สัญญา', 'หมายเหตุ']),
-      rs.map((r, i) => [i + 1, Number(r.fy) || r.fy, r.employeeId, r.fullName, r.position, r.deptName, r[c1[0]], r.title, thDmy(r.startDate), r.endDate ? thDmy(r.endDate) : ''].concat(study ? [nOrB(r.years), nOrB(r.months)] : [nOrB(r.days)])
-        .concat([r.place, dvAb(r), r.rightType, nOrB(r.cost), r.orderNo, r.contractNo, r.note])),
-      [6, 10, 12, 24, 22, 22, 16, 40, 12, 12].concat(study ? [9, 10] : [9]).concat([24, 12, 22, 14, 14, 14, 30])); };
-  saveBlobAs(xlsxBlob(DV_KINDS.map(kindSheet).concat([
-    sheet('สรุปรายบุคคล', 'บันทึกประวัติการพัฒนา — สรุปรายบุคคล', ['ลำดับ', 'รหัสบุคลากร', 'ชื่อ-สกุล', 'ฝ่าย'].concat(DV_KINDS.map(k => DV_KIND[k] + ' (รายการ)')).concat(['จำนวนวันรวม (ฝึกอบรม+นำเสนอ)', 'ต่างประเทศ (รายการ)', 'ค่าใช้จ่ายรวม (บาท)']),
-      x.people.map((p, i) => [i + 1, p.emp, p.fullName, p.deptName].concat(DV_KINDS.map(k => p.n[k])).concat([Math.round(p.days * 100) / 100, p.out, Math.round(p.cost * 100) / 100])), [6, 12, 26, 24, 14, 14, 12, 16, 12, 16]),
-    sheet('สรุปการใช้สิทธิ์', 'บันทึกประวัติการพัฒนา — แยกตามประเภทการใช้สิทธิ์', ['ประเภทการใช้สิทธิ์'].concat(...DV_KINDS.map(k => [DV_KIND[k] + ' (รายการ)', DV_KIND[k] + ' (บาท)'])).concat(['รวม (รายการ)', 'รวม (บาท)']),
-      x.rights.map(o => [o.name].concat(...DV_KINDS.map(k => [o.n[k], Math.round(o.c[k] * 100) / 100])).concat([o.total, Math.round(o.cost * 100) / 100])), [26, 12, 14, 12, 14, 12, 14, 12, 14])
-  ])), 'บันทึกประวัติการพัฒนา_' + (s.fy === 'all' ? 'ทุกปี' : 'ปีงบ' + s.fy) + '_' + todayStr() + '.xlsx');
-  toast('ดาวน์โหลด Excel แล้ว');
+/* ---------- ส่งออก Excel / PDF (build 2569-12-19.5) — ใช้ร่วม: ผู้ดูแล (ทั้งหมด/รายฝ่าย/รายบุคคล) · บุคลากร (ของตนเอง) ---------- */
+/** "ขออนุมัติ" ของทุกประเภท: ประเภท 1 = ค่าที่บันทึก · นำเสนอผลงาน = "ประชุมและนำเสนอผลงาน" · ลาศึกษา = "ลาศึกษา" */
+const dvReq = r => r.kind === 'present' ? 'ประชุมและนำเสนอผลงาน' : r.kind === 'study' ? 'ลาศึกษา' : r.reqType || '';
+const dvStamp = () => new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+const dvSortRows = rs => rs.slice().sort((a, b) => String(a.startDate).localeCompare(String(b.startDate)) || String(a.fullName).localeCompare(String(b.fullName), 'th'));
+/** หัวคอลัมน์ + ค่าของแต่ละประเภท (Excel ใช้ตัวเลขจริง · PDF ใช้ข้อความ) — mine = ไม่มีคอลัมน์รหัส/ชื่อ/ฝ่าย */
+function dvCols(k, mine) {
+  const c1 = DV_C1[k], study = k === 'study', nOrB = v => v === '' || v == null ? '' : dvNum(v);
+  const who = mine ? [] : [['รหัสบุคลากร', r => r.employeeId, 12], ['ชื่อ-สกุล', r => r.fullName, 24], ['ตำแหน่ง', r => r.position, 22], ['ฝ่าย', r => r.deptName, 22]];
+  return [['ปีงบประมาณ', r => Number(r.fy) || r.fy, 10]].concat(who).concat([[c1[1], r => r[c1[0]], 16], ['เรื่อง/หลักสูตร', r => r.title, 40], ['วันที่เริ่ม', r => thDmy(r.startDate), 12], ['ถึงวันที่', r => r.endDate ? thDmy(r.endDate) : '', 12]])
+    .concat(study ? [['จำนวนปี', r => nOrB(r.years), 9], ['จำนวนเดือน', r => nOrB(r.months), 10]] : [['จำนวนวัน', r => nOrB(r.days), 9]])
+    .concat([['สถานที่', r => r.place, 24], ['ในประเทศ/ต่างประเทศ', dvAb, 12], ['ประเภทการใช้สิทธิ์', r => r.rightType, 22], ['ค่าใช้จ่าย (บาท)', r => nOrB(r.cost), 14], ['เลขที่คำสั่ง', r => r.orderNo, 14], ['เลขที่สัญญา', r => r.contractNo, 14], ['หมายเหตุ', r => r.note, 30]]);
+}
+/** Excel: 1 แผ่นต่อประเภท (เฉพาะประเภทที่มีข้อมูล) + สรุป (ผู้ดูแล) */
+function dvXlsxOut(rows, o) {
+  const head = o.title, sub = APP_INFO.DEPT + ' ' + APP_INFO.ORG + ' · ข้อมูล ณ ' + dvStamp() + ' · ' + o.filt;
+  const sheet = (name, title, hd, body, widths) => { const all = [[title], [sub], [], hd].concat(body), st = { 0: 1, 3: 2 }; for (let i = 4; i < all.length; i++) st[i] = 3; return { name, rows: all, styles: st, widths, freeze: 4 }; };
+  const kinds = DV_KINDS.filter(k => rows.some(r => r.kind === k));
+  const sheets = kinds.map(k => { const cols = dvCols(k, o.mine), rs = dvSortRows(rows.filter(r => r.kind === k));
+    return sheet(DV_SHEET[k], head + ' — ' + DV_KIND_FULL[k], ['ลำดับ'].concat(cols.map(c => c[0])), rs.map((r, i) => [i + 1].concat(cols.map(c => c[1](r) == null ? '' : c[1](r)))), [6].concat(cols.map(c => c[2]))); });
+  if (o.summary) {
+    const x = dvSumOf(rows);
+    sheets.push(sheet('สรุปรายบุคคล', head + ' — สรุปรายบุคคล', ['ลำดับ', 'รหัสบุคลากร', 'ชื่อ-สกุล', 'ฝ่าย'].concat(DV_KINDS.map(k => DV_KIND[k] + ' (รายการ)')).concat(['จำนวนวันรวม (ฝึกอบรม+นำเสนอ)', 'ต่างประเทศ (รายการ)', 'ค่าใช้จ่ายรวม (บาท)']),
+      x.people.map((p, i) => [i + 1, p.emp, p.fullName, p.deptName].concat(DV_KINDS.map(k => p.n[k])).concat([Math.round(p.days * 100) / 100, p.out, Math.round(p.cost * 100) / 100])), [6, 12, 26, 24, 14, 14, 12, 16, 12, 16]));
+    sheets.push(sheet('สรุปการใช้สิทธิ์', head + ' — แยกตามประเภทการใช้สิทธิ์', ['ประเภทการใช้สิทธิ์'].concat(...DV_KINDS.map(k => [DV_KIND[k] + ' (รายการ)', DV_KIND[k] + ' (บาท)'])).concat(['รวม (รายการ)', 'รวม (บาท)']),
+      x.rights.map(r => [r.name].concat(...DV_KINDS.map(k => [r.n[k], Math.round(r.c[k] * 100) / 100])).concat([r.total, Math.round(r.cost * 100) / 100])), [26, 12, 14, 12, 14, 12, 14, 12, 14]));
+  }
+  saveBlobAs(xlsxBlob(sheets), o.file + '.xlsx');
+  toast('ดาวน์โหลด Excel แล้ว (' + rows.length + ' รายการ)');
+}
+/** PDF: เปิดหน้าพิมพ์ A4 แนวนอน › "พิมพ์ / บันทึกเป็น PDF" — ตารางต่อประเภท + ยอดรวม */
+async function dvPdfOut(rows, o) {
+  const w = openPrintWindow(), logo = await fmLogo(), E = fmEsc, SC = 'scr' + 'ipt';
+  const kinds = DV_KINDS.filter(k => rows.some(r => r.kind === k));
+  const one = new Set(rows.map(r => r.fy)).size === 1;   // ปีงบประมาณเดียว = ไม่ต้องมีคอลัมน์ปี (อยู่ในหัวเรื่องแล้ว)
+  const dmy = iso => { const p = thParts(iso); return p ? p.d + '/' + (p.m + 1) + '/' + String(p.y).slice(-2) : ''; };
+  /** [หัวคอลัมน์, ค่า, ความกว้าง px (ว่าง = ที่เหลือ), ชิดขวา] — A4 แนวนอนกว้างราว 1,040 px */
+  const pcols = k => { const c1 = DV_C1[k];
+    return (one ? [] : [['ปีงบ', r => r.fy, 36, 1]]).concat(o.mine ? [] : [['รหัสบุคลากร', r => r.employeeId, 54], ['ชื่อ-สกุล', r => r.fullName, 104], ['ฝ่าย', r => r.deptName, 80]])
+      .concat([[c1[1], r => r[c1[0]], 64], ['เรื่อง/หลักสูตร', r => r.title, 0], ['วันที่', r => dmy(r.startDate) + (r.endDate ? ' – ' + dmy(r.endDate) : ''), 76],
+        [k === 'study' ? 'ระยะเวลา' : 'จำนวนวัน', r => dvDur(r).replace(' วัน', ''), 46, k !== 'study'], ['สถานที่', r => r.place, 84], ['ใน/ต่าง ประเทศ', r => r.abroad === 'out' ? 'ต่างประเทศ' : 'ในประเทศ', 50],
+        ['ประเภทการใช้สิทธิ์', r => r.rightType, 78], ['ค่าใช้จ่าย (บาท)', r => r.cost === '' ? '' : dvMoney(r.cost), 64, 1], ['เลขที่คำสั่ง / สัญญา', r => [r.orderNo, r.contractNo].filter(Boolean).join(' / '), 72]]); };
+  const sec = k => { const cols = pcols(k), rs = dvSortRows(rows.filter(r => r.kind === k)), cost = rs.reduce((x, r) => x + dvNum(r.cost), 0);
+    return `<h3>${E(DV_KIND_FULL[k])} <small>${rs.length} รายการ${o.mine ? '' : ' · ' + new Set(rs.map(r => Number(r.employeeId))).size + ' คน'}${cost ? ' · ค่าใช้จ่ายรวม ' + dvMoney(cost) + ' บาท' : ''}</small></h3>
+    <table><colgroup><col style="width:26px">${cols.map(c => `<col${c[2] ? ` style="width:${c[2]}px"` : ''}>`).join('')}</colgroup>
+    <thead><tr><th>ที่</th>${cols.map(c => `<th>${E(c[0])}</th>`).join('')}</tr></thead>
+    <tbody>${rs.map((r, i) => `<tr><td class="c">${i + 1}</td>${cols.map(c => `<td${c[3] ? ' class="n"' : ''}>${E(c[1](r) == null ? '' : c[1](r))}${c[0] === 'เรื่อง/หลักสูตร' && r.note ? `<div class="nt">หมายเหตุ: ${E(r.note)}</div>` : ''}</td>`).join('')}</tr>`).join('')}</tbody></table>`; };
+  const total = rows.reduce((x, r) => x + dvNum(r.cost), 0);
+  const body = `<section class="pg"><div class="hd">${logo ? `<img src="${logo}" alt="">` : ''}<div><b>${E(APP_INFO.ORG)} สภากาชาดไทย</b><div>${E(APP_INFO.DEPT)}</div></div></div>
+    <h2>${E(o.title)}</h2><p class="meta">${E(o.filt)}${o.who ? '<br>' + E(o.who) : ''}</p>
+    <p class="meta">รวม ${rows.length} รายการ${o.mine ? '' : ' · ' + new Set(rows.map(r => Number(r.employeeId))).size + ' คน'}${total ? ' · ค่าใช้จ่ายรวม ' + dvMoney(total) + ' บาท' : ''}</p>
+    ${kinds.map(sec).join('')}<p class="ft">พิมพ์จากระบบ HRD Center เมื่อ ${E(new Date().toLocaleString('th-TH', { dateStyle: 'long', timeStyle: 'short' }))}</p></section>`;
+  const html = '<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>' + E(o.file) + '</title><style>' +
+    '@page{size:A4 landscape;margin:10mm}body{font-family:Sarabun,"TH SarabunPSK",Tahoma,sans-serif;font-size:11.5px;color:#000;margin:0}' +
+    '.bar{position:sticky;top:0;background:#0b2545;color:#fff;padding:8px 14px;display:flex;gap:10px;align-items:center;font-family:Tahoma,sans-serif;font-size:13px}.bar button{margin-left:auto;padding:6px 14px;border:0;border-radius:6px;cursor:pointer}.bar button+button{margin-left:0}' +
+    '.pg{padding:8mm 4mm}.hd{display:flex;gap:10px;align-items:center;margin-bottom:4px;font-size:13px}.hd img{height:42px}h2{font-size:17px;margin:6px 0 2px}h3{font-size:13.5px;margin:12px 0 4px;page-break-after:avoid}h3 small{font-weight:400;color:#444}' +
+    '.meta{margin:0 0 4px;color:#333}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid #666;padding:3px 4px;vertical-align:top;overflow-wrap:break-word}' +
+    'th{background:#e8eef6;vertical-align:middle;text-align:center;font-weight:700}thead{display:table-header-group}tr{page-break-inside:avoid}.c{text-align:center}.n{text-align:right}.nt{color:#555;font-size:10.5px;margin-top:2px}.ft{font-size:10px;color:#666;margin-top:8px}' +
+    '@media print{.bar{display:none}.pg{padding:0}}</style></head><body>' +
+    '<div class="bar"><span>' + E(o.title) + ' · A4 แนวนอน</span><button onclick="window.print()">🖨 พิมพ์ / บันทึกเป็น PDF</button><button onclick="window.close()">ปิด</button></div>' + body +
+    '<' + SC + '>(function(){var done=false;function fin(){if(done)return;done=true;var p=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();p.then(function(){setTimeout(function(){window.print()},400)})}' +
+    'var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap";l.onload=fin;l.onerror=fin;document.head.appendChild(l);setTimeout(fin,3500)})();</' + SC + '></body></html>';
+  window.__dvPdf = html;   // ใช้ตรวจในชุดทดสอบ
+  if (w && !w.closed) { w.document.open(); w.document.write(html); w.document.close(); w.focus(); }
+  else toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ กรุณาอนุญาตป๊อปอัปสำหรับเว็บไซต์นี้', 'err');
+}
+/** ผู้ดูแล: ส่งออก — ขอบเขต ทั้งหมด / รายฝ่าย / รายบุคคล · ปีงบประมาณ · ประเภท · Excel หรือ PDF */
+function dvExportForm() {
+  const s = S.dv, d = s.data, people = {};
+  d.records.forEach(r => { people[Number(r.employeeId)] = r.employeeId + ' — ' + r.fullName; });
+  const fyOpts = [[s.fy, s.fy === 'all' ? 'ทุกปีงบประมาณ (ที่แสดงอยู่)' : 'ปีงบประมาณ ' + s.fy + ' (ที่แสดงอยู่)']].concat(s.fy === 'all' ? [] : [['all', 'ทุกปีงบประมาณ']]).concat(d.fys.filter(y => y.fy !== s.fy).map(y => [y.fy, 'ปีงบประมาณ ' + y.fy + ' (' + y.n + ')']));
+  scForm('ส่งออกประวัติการพัฒนา', 'download',
+    fieldHtml({ k: 'scope', label: 'ขอบเขต', type: 'select', req: true, col: 2, options: [['all', 'ทั้งหมด'], ['dept', 'รายฝ่าย'], ['person', 'รายบุคคล']] }, s.dept ? 'dept' : 'all') +
+    `<div class="field col-2 dv-xp-dept"><span class="field-label">ฝ่าย</span><select class="input" id="f_xDept" name="xDept"><option value="">— เลือกฝ่าย —</option>${d.depts.map(x => `<option value="${esc(x)}"${s.dept === x ? ' selected' : ''}>${esc(scDept(x))}</option>`).join('')}<option value="-"${s.dept === '-' ? ' selected' : ''}>ไม่ระบุฝ่าย / นอกทะเบียน</option></select></div>` +
+    fieldHtml({ k: 'xEmp', label: 'รหัสบุคลากร (หรือเลือกจากรายชื่อ)', type: 'datalist', col: 2, options: Object.values(people).sort(), hint: 'พิมพ์รหัส 7 หลัก หรือชื่อ แล้วเลือกจากรายการ' }, '') +
+    fieldHtml({ k: 'xFy', label: 'ปีงบประมาณ', type: 'select', req: true, col: 2, options: fyOpts }, s.fy) +
+    `<div class="field col-2"><span class="field-label">ประเภท</span><div class="dv-xp-kinds">${DV_KINDS.map(k => `<label class="check"><input type="checkbox" name="xKind" value="${k}" checked> ${DV_KIND[k]}</label>`).join('')}</div></div>` +
+    `<div class="field col-2"><span class="field-label">รูปแบบไฟล์</span><div class="dv-xp-kinds"><label class="check"><input type="radio" name="xFmt" value="xlsx" checked> Excel (.xlsx)</label><label class="check"><input type="radio" name="xFmt" value="pdf"> PDF (หน้าพิมพ์ › บันทึกเป็น PDF)</label></div></div>` +
+    '<p class="small muted col-2" id="dvXpN" style="margin:0"></p>', {
+    okText: 'ส่งออก',
+    onOpen: () => {
+      const sync = () => { const v = $('#f_scope').value; $('.dv-xp-dept').classList.toggle('hidden', v !== 'dept'); $('#f_xEmp').closest('.field').classList.toggle('hidden', v !== 'person'); };
+      $('#f_scope').addEventListener('change', sync); sync();
+    },
+    validate: () => {
+      const sc = $('#f_scope').value;
+      if (sc === 'dept' && !$('#f_xDept').value) { toast('กรุณาเลือกฝ่าย', 'err'); return false; }
+      if (sc === 'person' && !/[0-9]{7}/.test($('#f_xEmp').value)) { toast('กรุณาระบุรหัสบุคลากร 7 หลัก หรือเลือกจากรายชื่อ', 'err'); return false; }
+      if (!$$('input[name="xKind"]:checked').length) { toast('กรุณาเลือกอย่างน้อย 1 ประเภท', 'err'); return false; }
+    },
+    onOk: async () => {
+      const sc = $('#f_scope').value, fy = $('#f_xFy').value, dept = $('#f_xDept').value, emp = ($('#f_xEmp').value.match(/[0-9]{7}/) || [''])[0];
+      const kinds = $$('input[name="xKind"]:checked').map(c => c.value), fmt = ($('input[name="xFmt"]:checked') || {}).value || 'xlsx';
+      const src = fy === s.fy ? d.records : (await api('devList', S.token, { fy })).records;
+      const rows = src.filter(r => kinds.includes(r.kind) && (sc !== 'dept' || dvDeptKey(r) === dept) && (sc !== 'person' || scSame(r.employeeId, emp)));
+      if (!rows.length) { $('#dvXpN').textContent = 'ไม่พบข้อมูลตามที่เลือก'; toast('ไม่พบข้อมูลตามที่เลือก', 'err'); return false; }
+      const p = rows[0], fyTxt = fy === 'all' ? 'ทุกปีงบประมาณ' : 'ปีงบประมาณ ' + fy;
+      const scTxt = sc === 'dept' ? (dept === '-' ? 'ไม่ระบุฝ่าย' : scDept(dept)) : sc === 'person' ? p.fullName + ' (' + p.employeeId + ')' : 'ทั้งหมด';
+      const filt = [fyTxt, scTxt, kinds.length < 3 ? kinds.map(k => DV_KIND[k]).join(', ') : ''].filter(Boolean).join(' · ');
+      const o = { title: 'ประวัติการพัฒนาบุคลากร', filt, summary: sc !== 'person', who: sc === 'person' ? [p.fullName, 'รหัสบุคลากร ' + p.employeeId, p.position, p.deptName].filter(Boolean).join(' · ') : '',
+        file: 'ประวัติการพัฒนา_' + (sc === 'person' ? p.employeeId : sc === 'dept' ? (dept === '-' ? 'ไม่ระบุฝ่าย' : scDept(dept)) : 'ทั้งหมด') + '_' + (fy === 'all' ? 'ทุกปี' : 'ปีงบ' + fy) + '_' + todayStr() };
+      if (fmt === 'pdf') await dvPdfOut(rows, o); else dvXlsxOut(rows, o);
+    }
+  });
+}
+/** บุคลากร: ส่งออกประวัติของตนเองตามตัวกรองที่แสดงอยู่ */
+function dvMyExport(fmt) {
+  const rows = (S.dvMyShown || []).slice(), f = S.dvMy, u = S.me || S.user || {};
+  if (!rows.length) return toast('ไม่มีรายการที่จะส่งออก', 'err');
+  const filt = [f.fy ? 'ปีงบประมาณ ' + f.fy : 'ทุกปีงบประมาณ', f.req && 'ขออนุมัติ: ' + f.req, f.q && 'คำค้น "' + f.q + '"'].filter(Boolean).join(' · ');
+  const name = [u.prefixTh, u.firstNameTh].join('') + (u.lastNameTh ? ' ' + u.lastNameTh : '');
+  const o = { title: 'ประวัติการพัฒนาของ ' + (name.trim() || u.name || ''), filt, mine: true, summary: false, who: 'รหัสบุคลากร ' + (u.employeeId || ''),
+    file: 'ประวัติการพัฒนาของฉัน_' + (f.fy ? 'ปีงบ' + f.fy : 'ทุกปี') + '_' + todayStr() };
+  return fmt === 'pdf' ? dvPdfOut(rows, o) : dvXlsxOut(rows, o);
 }
 const dvSel = () => $$('.dv-tbl input[name="dvSel"]:checked').map(c => c.value);
 async function dvReload(fy) {
@@ -7990,6 +8094,7 @@ async function dvReload(fy) {
   catch (e) { toast(e.message, 'err'); } finally { loader(false); }
 }
 async function dvAction(a, x) {
+  if (a === 'dvMyXlsx' || a === 'dvMyPdf') return dvMyExport(a === 'dvMyPdf' ? 'pdf' : 'xlsx');   // บุคลากร (หน้าหลักสูตรของฉัน)
   const d = S.dv.data; if (!d) return;
   const R = d.records.find(r => r.id === x.id);
   const run = async (msg, ...args) => { loader(true); try { await dvApi(...args); if (msg) toast(msg); } catch (e) { toast(e.message, 'err'); } finally { loader(false); } };
@@ -8002,7 +8107,7 @@ async function dvAction(a, x) {
     case 'dvMore': S.dv.lim = 1e9; return render();
     case 'dvImport': return dvImportForm(DV_KINDS.includes(S.dv.tab) ? S.dv.tab : 'train');
     case 'dvTpl': return dvTemplate();
-    case 'dvXlsx': return dvXlsx();
+    case 'dvExport': return dvExportForm();
     case 'dvFind': S.dv.q = x.emp; S.dv.tab = (['train', 'present', 'study'].find(k => d.records.some(r => r.kind === k && scSame(r.employeeId, x.emp))) || 'train'); render(); return window.scrollTo(0, 0);
   }
 }
@@ -8023,23 +8128,50 @@ document.addEventListener('input', e => {
 /* ---------- หน้า "หลักสูตรของฉัน": ประวัติของตนเอง (อ่านอย่างเดียว) ---------- */
 /** กำลังดำเนินการ = ยังไม่ถึงวันสิ้นสุด (เช่น กำลังลาศึกษา) · เสร็จสิ้น = ผ่านไปแล้ว */
 const dvMySt = r => (r.endDate || r.startDate || '') >= todayStr() ? 'todo' : 'done';
-function dvMyHtml(list, tab, q, empty) {
-  const dm = S.dvMine;
+/** ตัวกรองของส่วนประวัติ (build 2569-12-19.5): ปีงบประมาณ · ขออนุมัติ · คำค้น */
+S.dvMy = { fy: '', req: '', q: '' };
+function dvMyFilt(list) {
+  const f = S.dvMy;
+  return list.filter(r => (!f.fy || r.fy === f.fy) && (!f.req || dvReq(r) === f.req) &&
+    match(f.q, r.title, r.place, r.note, r.rightType, dvReq(r), r.presentType, r.eduLevel, r.orderNo, r.contractNo, DV_KIND[r.kind]));
+}
+function dvMyHtml(list, tab, empty) {
+  const dm = S.dvMine, f = S.dvMy, all = dm.records || [], filtered = !!(f.fy || f.req || f.q);
+  S.dvMyShown = list;
+  const reqs = (dm.opts && dm.opts.req) || ['ฝึกอบรม', 'ประชุมวิชาการ', 'สัมมนา', 'ศึกษาดูงาน', 'เป็นวิทยากร', 'ประชุมและนำเสนอผลงาน', 'ลาศึกษา'];
+  const yrs = Array.from(new Set(all.map(r => r.fy))).sort((a, b) => b - a);
   const head = `<h3 class="el-sec el-pr-h"><span class="msr">history_edu</span>ประวัติการพัฒนา <small class="muted">บันทึกโดยฝ่ายทรัพยากรบุคคล · ${list.length} รายการ</small><span class="grow"></span></h3>`;
   if (dm.needLink) return head + empty('link_off', 'บัญชีผู้ดูแลนี้ยังไม่ได้ผูกกับบัญชีบุคลากร', 'ผูกบัญชีแล้วจะเห็นประวัติของท่าน');
-  if (!list.length) return head + empty('history_edu', q ? 'ไม่พบประวัติตามคำค้นหา' : !dm.records.length ? 'ยังไม่มีประวัติการพัฒนาที่บันทึกไว้' : tab === 'todo' ? 'ไม่มีรายการที่อยู่ระหว่างดำเนินการ' : 'ยังไม่มีรายการที่เสร็จสิ้น',
-    q ? 'ลองเปลี่ยนคำค้นหา' : 'ฝ่ายทรัพยากรบุคคลเป็นผู้บันทึก (ฝึกอบรม/ประชุมวิชาการ · นำเสนอผลงาน · ลาศึกษา)');
+  const bar = all.length ? `<div class="toolbar dv-mybar">
+    <select class="input sc-sel sm" id="dvMyFy" aria-label="ปีงบประมาณ"><option value="">ทุกปีงบประมาณ</option>${yrs.map(y => `<option value="${esc(y)}"${f.fy === y ? ' selected' : ''}>ปีงบประมาณ ${esc(y)}</option>`).join('')}</select>
+    <select class="input sc-sel" id="dvMyReq" aria-label="ขออนุมัติ"><option value="">ขออนุมัติ: ทั้งหมด</option>${reqs.map(x => `<option value="${esc(x)}"${f.req === x ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>
+    <div class="search"><span class="msr">search</span><input id="dvMyQ" placeholder="ค้นหาเรื่อง สถานที่ เลขที่คำสั่ง..." value="${esc(f.q)}"></div>
+    <div class="grow"></div>
+    <button class="btn btn-light" data-action="dvMyXlsx"${list.length ? '' : ' disabled'}><span class="msr">table_view</span>Excel</button><button class="btn btn-light" data-action="dvMyPdf"${list.length ? '' : ' disabled'}><span class="msr">picture_as_pdf</span>PDF</button></div>` : '';
+  if (!list.length) return head + bar + empty('history_edu', filtered ? 'ไม่พบประวัติตามที่เลือก' : !all.length ? 'ยังไม่มีประวัติการพัฒนาที่บันทึกไว้' : tab === 'todo' ? 'ไม่มีรายการที่อยู่ระหว่างดำเนินการ' : 'ยังไม่มีรายการที่เสร็จสิ้น',
+    filtered ? 'ลองเปลี่ยนปีงบประมาณ ขออนุมัติ หรือคำค้นหา' : 'ฝ่ายทรัพยากรบุคคลเป็นผู้บันทึก (ฝึกอบรม/ประชุมวิชาการ · นำเสนอผลงาน · ลาศึกษา)');
   const fys = Array.from(new Set(list.map(r => r.fy))).sort((a, b) => b - a);
-  return head + `<div class="card dv-my">${fys.map(y => { const rs = list.filter(r => r.fy === y), cost = rs.reduce((x, r) => x + dvNum(r.cost), 0); return `<div class="ex-fy" data-fy="${esc(y)}"><div class="ex-fy-h"><b>ปีงบประมาณ ${esc(y)}</b>
+  return head + bar + `<div class="card dv-my">${fys.map(y => { const rs = list.filter(r => r.fy === y), cost = rs.reduce((x, r) => x + dvNum(r.cost), 0); return `<div class="ex-fy" data-fy="${esc(y)}"><div class="ex-fy-h"><b>ปีงบประมาณ ${esc(y)}</b>
     <small class="muted">${DV_KINDS.map(k => [k, rs.filter(r => r.kind === k).length]).filter(z => z[1]).map(z => DV_KIND[z[0]] + ' ' + z[1]).join(' · ')}${cost ? ' · ค่าใช้จ่ายรวม ' + dvMoney(cost) + ' บาท' : ''}</small></div>
-    <div class="table-wrap"><table class="tbl dv-mytbl"><thead><tr><th>ประเภท</th><th>เรื่อง/หลักสูตร</th><th>วันที่ / ระยะเวลา</th><th>สถานที่</th><th>ประเภทการใช้สิทธิ์ / ค่าใช้จ่าย</th><th>เลขที่คำสั่ง / สัญญา</th></tr></thead><tbody>${rs.map(r => { const c1 = DV_C1[r.kind]; return `<tr data-dvid="${esc(r.id)}">
+    <div class="table-wrap"><table class="tbl dv-mytbl"><colgroup><col class="w-kind"><col class="w-req"><col><col class="w-when"><col class="w-place"><col class="w-right"><col class="w-order"></colgroup>
+    <thead><tr><th>ประเภท</th><th>ขออนุมัติ</th><th>เรื่อง/หลักสูตร</th><th>วันที่ / ระยะเวลา</th><th>สถานที่</th><th>ประเภทการใช้สิทธิ์ / ค่าใช้จ่าย</th><th>เลขที่คำสั่ง / สัญญา</th></tr></thead><tbody>${rs.map(r => `<tr data-dvid="${esc(r.id)}">
       <td>${dvBadge(r.kind)}${dvMySt(r) === 'todo' ? '<small class="sc-detail"><span class="badge b-amber">กำลังดำเนินการ</span></small>' : ''}</td>
-      <td><b>${esc(r.title)}</b>${r[c1[0]] ? `<small class="muted sc-detail">${esc(c1[1])}: ${esc(r[c1[0]])}</small>` : ''}${r.note ? `<small class="muted sc-detail ex-note"><span class="msr">sticky_note_2</span>${esc(r.note)}</small>` : ''}</td>
-      <td class="dv-when">${esc(dvWhen(r))}${dvDur(r) ? `<small class="muted sc-detail">${esc(dvDur(r))}</small>` : ''}</td>
+      <td>${esc(dvReq(r) || '-')}</td>
+      <td><b>${esc(r.title)}</b>${r.kind !== 'train' && r[DV_C1[r.kind][0]] ? `<small class="muted sc-detail">${esc(DV_C1[r.kind][1])}: ${esc(r[DV_C1[r.kind][0]])}</small>` : ''}${r.note ? `<small class="muted sc-detail ex-note"><span class="msr">sticky_note_2</span>${esc(r.note)}</small>` : ''}</td>
+      <td>${esc(dvWhen(r))}${dvDur(r) ? `<small class="muted sc-detail">${esc(dvDur(r))}</small>` : ''}</td>
       <td>${esc(r.place || '-')}<small class="sc-detail">${r.abroad === 'out' ? '<span class="badge b-amber">ต่างประเทศ</span>' : '<span class="muted">ในประเทศ</span>'}</small></td>
       <td>${esc(r.rightType || '-')}${r.cost !== '' ? `<small class="muted sc-detail">${esc(dvMoney(r.cost))} บาท</small>` : ''}</td>
-      <td>${r.orderNo || r.contractNo ? [r.orderNo && 'คำสั่ง ' + esc(r.orderNo), r.contractNo && 'สัญญา ' + esc(r.contractNo)].filter(Boolean).join('<br>') : '-'}</td></tr>`; }).join('')}</tbody></table></div></div>`; }).join('')}</div>`;
+      <td>${r.orderNo || r.contractNo ? [r.orderNo && 'คำสั่ง ' + esc(r.orderNo), r.contractNo && 'สัญญา ' + esc(r.contractNo)].filter(Boolean).join('<br>') : '-'}</td></tr>`).join('')}</tbody></table></div></div>`; }).join('')}</div>`;
 }
+document.addEventListener('change', e => {
+  const m = { dvMyFy: 'fy', dvMyReq: 'req' }[e.target.id]; if (!m) return;
+  S.dvMy[m] = e.target.value; if (S.page === 'mycourses') render();
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'dvMyQ') return;
+  S.dvMy.q = e.target.value; clearTimeout(S.dvMy.qt);
+  S.dvMy.qt = setTimeout(() => { if (S.page !== 'mycourses' || !$('#dvMyQ')) return; render(); const i = $('#dvMyQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250);
+});
 
 const PIP_ST = { draft: ['กำหนดเป้าหมาย', 'b-gray', 'edit_note'], signing: ['รอลงนาม', 'b-amber', 'draw'], review: ['รอ ผบ.ที่สูงขึ้นไปลงนาม', 'b-amber', 'forward_to_inbox'], active: ['ลงนามครบ · รอรอบประเมิน', 'b-blue', 'lock_clock'], evalOpen: ['เปิดประเมินผล', 'b-purple', 'grading'], evalReview: ['รอ ผบ.ที่สูงขึ้นไปอนุมัติผล', 'b-amber', 'approval'], evaluated: ['อนุมัติผลแล้ว', 'b-green', 'task_alt'] };
 function pipCanPrint(r) { return !r || (r.status !== 'evalOpen' && r.status !== 'evalReview'); }
