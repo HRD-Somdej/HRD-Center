@@ -1315,8 +1315,8 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.35.0',
-  BUILD: '2569-12-19.5'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.36.0',
+  BUILD: '2569-12-20.1'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
@@ -7901,13 +7901,27 @@ function dvImpRows(table, kind) {
   });
   return out;
 }
+/** ผลตรวจรายแถว (build 2569-12-20.1): เพิ่มใหม่ · ปรับรายการเดิม (บอกช่อง) · มีแล้ว ไม่มีข้อมูลใหม่ · ข้อผิดพลาด */
+function dvImpBadge(r) {
+  if (r.ok && r.act === 'update') return `<span class="badge b-blue">ปรับรายการเดิม</span><div class="small muted">${esc((r.changes || []).join(', '))}</div>`;
+  if (r.ok) return '<span class="badge b-green">เพิ่มใหม่</span>';
+  if (r.act === 'same') return `<span class="badge b-gray">${esc(r.reason)}</span>`;
+  return `<span class="badge b-red">${esc(r.reason)}</span>`;
+}
+function dvImpSum(c) {
+  const bad = c.rows.length - c.okCount - (c.sameCount || 0);
+  return [c.addCount ? 'เพิ่มใหม่ ' + c.addCount + ' รายการ' : '', c.updCount ? 'ปรับรายการเดิม ' + c.updCount + ' รายการ' : '',
+    c.sameCount ? 'มีแล้ว ไม่มีข้อมูลใหม่ ' + c.sameCount + ' แถว' : '', bad ? 'ข้าม ' + bad + ' แถว' : ''].filter(Boolean).join(' · ');
+}
 function dvImportForm(kind0) {
-  let rows = null, checked = null, kind = kind0, file = null;
+  let rows = null, checked = null, kind = kind0, file = null, mode = 'fill';
   const d = S.dv.data;
   scForm('นำเข้าประวัติการพัฒนาจาก Excel', 'upload_file',
     `<div class="notice col-2" style="margin:0"><span class="msr">info</span><div>1) ดาวน์โหลดแม่แบบ กรอก 1 แถวต่อ 1 คนต่อ 1 รายการ 2) เลือกประเภทและไฟล์ 3) กด "ตรวจข้อมูล" ดูผลทุกแถว แล้วกด "ยืนยันนำเข้า" · แถวที่ไม่ผ่านจะถูกข้าม · ครั้งละไม่เกิน ${d.max.imp.toLocaleString('th-TH')} แถว
+      <div style="margin-top:6px">รายการที่มีในระบบแล้ว (คนเดียวกัน ประเภท เรื่อง วันที่เริ่ม และปีงบประมาณเดียวกัน) จะไม่เพิ่มซ้ำ แต่ระบบจะปรับรายการเดิมด้วยข้อมูลใหม่ในไฟล์ เช่น เลขที่คำสั่งที่เดิมยังไม่มี · เรื่องเดียวกันแต่คนละปีงบประมาณ นำเข้าเป็นรายการของปีนั้นได้</div>
       <div style="margin-top:8px"><button type="button" class="btn btn-light btn-sm" data-action="dvTpl"><span class="msr">download</span>ดาวน์โหลดแม่แบบ (3 ประเภท)</button></div></div></div>` +
     fieldHtml({ k: 'kind', label: 'ประเภทประวัติที่นำเข้า', type: 'select', req: true, col: 2, options: DV_KINDS.map((k, i) => [k, (i + 1) + '. ' + DV_KIND_FULL[k] + ' (แผ่น ' + DV_SHEET[k] + ')']) }, kind) +
+    fieldHtml({ k: 'dvMode', label: 'เมื่อพบรายการเดิมในระบบ', type: 'select', req: true, col: 2, options: [['fill', 'เติมเฉพาะช่องที่ยังว่าง (แนะนำ) — ไม่เปลี่ยนค่าที่มีอยู่แล้ว'], ['replace', 'แทนที่ด้วยค่าในไฟล์ — แก้ค่าที่ต่างจากเดิม (ช่องว่างในไฟล์ไม่ลบของเดิม)']] }, mode) +
     '<div class="field col-2"><span class="field-label">ไฟล์ข้อมูล (.xlsx / .csv) <span class="req">*</span></span><input type="file" id="dvImpFile" class="input" accept=".xlsx,.csv,.txt"></div>' +
     '<div class="col-2 ex-many" id="dvImpBox"></div>', {
     size: 'lg', okText: 'ตรวจข้อมูล',
@@ -7925,24 +7939,26 @@ function dvImportForm(kind0) {
         } catch (err) { rows = null; box.innerHTML = `<p class="small" style="margin:0;color:var(--red)">${esc(err.message)}</p>`; }
       };
       $('#f_kind').addEventListener('change', e => { kind = e.target.value; read(); });
+      $('#f_dvMode').addEventListener('change', e => { mode = e.target.value; if (checked) { checked = null; $('.btn-label', $('#mOk')).textContent = 'ตรวจข้อมูล'; $('#dvImpBox').innerHTML = rows ? `<p class="small muted" style="margin:0">เปลี่ยนวิธีแล้ว · กด "ตรวจข้อมูล" อีกครั้ง</p>` : ''; } });
       $('#dvImpFile').addEventListener('change', e => { file = e.target.files[0] || null; read(); });
     },
     validate: () => { if (!rows) { toast('กรุณาเลือกไฟล์ข้อมูล', 'err'); return false; } },
     onOk: async () => {
       if (!checked) {   // ขั้นที่ 1: ตรวจอย่างเดียว ไม่บันทึก
-        checked = await api('devImport', S.token, { kind, rows, commit: false });
+        checked = await api('devImport', S.token, { kind, rows, mode, commit: false });
         $('#dvImpBox').innerHTML = `<div class="table-wrap"><table class="tbl ex-mtbl dv-imptbl"><thead><tr><th>แถว</th><th>รหัส</th><th>ชื่อ-สกุล</th><th>เรื่อง/หลักสูตร</th><th>ปีงบ</th><th>ผล</th></tr></thead><tbody>${checked.rows.map(r => `<tr${r.ok ? '' : ' class="ex-skip"'}>
-          <td>${r.row}</td><td>${esc(r.employeeId)}</td><td>${esc(r.fullName || '-')}${r.ok && !r.found ? ' <span class="badge b-gray">นอกทะเบียน</span>' : ''}</td><td>${esc(r.title || '-')}</td><td>${esc(r.fy || '-')}</td><td>${r.ok ? '<span class="badge b-green">นำเข้าได้</span>' : `<span class="badge b-red">${esc(r.reason)}</span>`}</td></tr>`).join('')}</tbody></table></div>
-          <p class="small" style="margin:6px 0 0"><b>นำเข้าได้ ${checked.okCount} รายการ</b>${checked.rows.length - checked.okCount ? ' · ข้าม ' + (checked.rows.length - checked.okCount) + ' แถว' : ''}${checked.okCount ? ' · กด "ยืนยันนำเข้า" เพื่อบันทึก' : ' · แก้ไฟล์แล้วเลือกไฟล์ใหม่'}</p>`;
+          <td>${r.row}</td><td>${esc(r.employeeId)}</td><td>${esc(r.fullName || '-')}${r.ok && !r.found ? ' <span class="badge b-gray">นอกทะเบียน</span>' : ''}</td><td>${esc(r.title || '-')}</td><td>${esc(r.fy || '-')}</td><td>${dvImpBadge(r)}</td></tr>`).join('')}</tbody></table></div>
+          <p class="small" style="margin:6px 0 0"><b>${esc(dvImpSum(checked) || 'ไม่มีแถวที่นำเข้าได้')}</b>${checked.okCount ? ' · กด "ยืนยันนำเข้า" เพื่อบันทึก' : ' · แก้ไฟล์แล้วเลือกไฟล์ใหม่'}</p>`;
         $('.btn-label', $('#mOk')).textContent = checked.okCount ? 'ยืนยันนำเข้า ' + checked.okCount + ' รายการ' : 'ตรวจข้อมูล';
         if (!checked.okCount) checked = null;
         return false;   // ยังไม่ปิดหน้าต่าง
       }
       const fys = Array.from(new Set(checked.rows.filter(r => r.ok).map(r => r.fy))).sort();
-      if (!(await confirmBox('นำเข้า ' + checked.okCount + ' รายการ?', DV_KIND_FULL[kind] + ' · ปีงบประมาณ ' + fys.join(', ') + ' · ตรวจสอบผลแล้วจึงกดยืนยัน', 'ยืนยันนำเข้า'))) return false;
-      const r = await dvApi('devImport', { kind, rows, commit: true });
+      const what = [checked.addCount ? 'เพิ่มใหม่ ' + checked.addCount : '', checked.updCount ? 'ปรับรายการเดิม ' + checked.updCount + (mode === 'replace' ? ' (แทนที่ค่าที่ต่าง)' : ' (เติมช่องว่าง)') : ''].filter(Boolean).join(' · ');
+      if (!(await confirmBox('นำเข้า ' + checked.okCount + ' รายการ?', DV_KIND_FULL[kind] + ' · ' + what + ' · ปีงบประมาณ ' + fys.join(', ') + ' · ตรวจสอบผลแล้วจึงกดยืนยัน', 'ยืนยันนำเข้า'))) return false;
+      const r = await dvApi('devImport', { kind, rows, mode, commit: true });
       S.dv.tab = kind; if (S.page === 'devrec') render();
-      toast('นำเข้าแล้ว ' + r.import.okCount + ' รายการ (ปีงบประมาณ ' + fys.join(', ') + ')');
+      toast('นำเข้าแล้ว: ' + [r.import.addCount ? 'เพิ่มใหม่ ' + r.import.addCount : '', r.import.updCount ? 'ปรับรายการเดิม ' + r.import.updCount : ''].filter(Boolean).join(' · ') + ' รายการ (ปีงบประมาณ ' + fys.join(', ') + ')');
     }
   });
 }
@@ -7956,7 +7972,7 @@ const DV_HOW = ['วิธีกรอกไฟล์นำเข้า "บั�
   '7. จำนวนวัน / จำนวนปี / จำนวนเดือน: กรอกเป็นตัวเลขเอง ระบบไม่คำนวณ',
   '8. ขออนุมัติ · ประเภทการนำเสนอผลงาน · ระดับการศึกษา · ประเภทการใช้สิทธิ์ ต้องตรงกับแผ่น "รายการเลือก" · ในประเทศ/ต่างประเทศ พิมพ์ ในประเทศ หรือ ต่างประเทศ (ว่าง = ในประเทศ)',
   '9. ค่าใช้จ่าย: ตัวเลขบาท (มีจุลภาคได้)',
-  '10. รายการซ้ำ (คนเดียวกัน ประเภทเดียวกัน เรื่องเดียวกัน วันที่เริ่มเดียวกัน) จะถูกข้าม',
+  '10. รายการเดิม (คนเดียวกัน ประเภทเดียวกัน เรื่องเดียวกัน วันที่เริ่มเดียวกัน ปีงบประมาณเดียวกัน) ไม่เพิ่มซ้ำ แต่ปรับด้วยข้อมูลใหม่ในไฟล์ได้ เช่น เติมเลขที่คำสั่งที่เดิมยังไม่มี (เลือกวิธีตอนนำเข้า: เติมเฉพาะช่องที่ว่าง หรือ แทนที่ด้วยค่าในไฟล์) · ช่องว่างในไฟล์ไม่ลบข้อมูลเดิม · เรื่องเดียวกันแต่คนละปีงบประมาณ นำเข้าเป็นรายการของปีนั้นได้',
   '11. ไฟล์นี้เป็นข้อมูลบุคลากร เก็บในโฟลเดอร์ที่จำกัดสิทธิ์ ห้ามเก็บในโฟลเดอร์ที่แชร์ทั้งทีม'];
 function dvTemplateSheets() {
   const o = (S.dv.data || {}).opts || { req: [], present: [], edu: [], right: [] };
