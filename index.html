@@ -1319,8 +1319,8 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.38.0',
-  BUILD: '2569-12-24.2'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.39.0',
+  BUILD: '2569-12-24.3'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
@@ -6127,7 +6127,7 @@ function bkStat(runId) {
 function bkRunName(id) { const R = S.bk.roster || {}, r = (R.runs || []).find(x => x.id === id); return r ? bkRunLabel(r, R.course) : '-'; }
 function bkRosterHtml() {
   const R = S.bk.roster, c = R.course, f = S.bk, rows = bkRosterRows();
-  const runs = R.runs, T = bkStat(f.rRun);
+  const runs = R.runs, T = bkStat(f.rRun), adm = !!(S.bk.data || {}).canDelete;   // ปรับสถานะ/ลบ = ผู้ดูแลระบบเท่านั้น (build 2569-12-24.3)
   return `
   <div class="card page-head" style="${cvar('teal')}">
     <div class="ph-ic"><span class="msr">groups</span></div>
@@ -6157,9 +6157,47 @@ function bkRosterHtml() {
       <td>${x.status === 'decline' ? '-' : x.foodType || x.allergy ? `${esc(BK_FOOD[x.foodType] || 'ยังไม่ระบุ')}<br><small class="${bkHasAllergy(x) ? 'bk-alg' : 'muted'}">${bkHasAllergy(x) ? 'แพ้: ' : ''}${esc(x.allergy || 'ยังไม่ระบุการแพ้')}</small>` : '<small class="muted">ยังไม่ระบุ</small>'}</td>
       <td class="small">${esc(x.email || '-')}</td>
       <td style="white-space:nowrap">${esc(bkRunName(x.runId))}</td>
-      <td>${bkBookBadge(x)}<br><small class="muted">${x.status === 'decline' ? 'แจ้ง ' + esc(thStamp(x.declineAt)) : 'จอง ' + esc(thStamp(x.createdAt))}</small>${x.status === 'decline' ? `<br><small>เนื่องจาก: ${esc(x.declineReason)}</small>` : ''}${x.supAck === 'Y' ? '<br><small class="bk-ok">ขออนุญาตผู้บังคับบัญชาแล้ว</small>' : ''}${x.status === 'cancel' ? `<br><small class="muted">${x.cancelBy === 'self' ? 'ยกเลิกเอง' : 'ยกเลิกโดย ' + esc(x.cancelBy)}${x.cancelNote ? ' · ' + esc(x.cancelNote) : ''}</small>` : ''}</td>
-      <td>${bkLive(x) ? `<div class="actions"><button class="icon-btn danger" data-action="bkStaffCancel" data-id="${esc(x.id)}" title="ยกเลิกรายชื่อนี้"><span class="msr">person_remove</span></button></div>` : ''}</td></tr>`).join('')}</tbody></table></div>`
+      <td>${bkBookBadge(x)}${x.status === 'wait' && x.waitHold === 'Y' ? '<br><small class="bk-wait">พักไว้ ไม่เลื่อนอัตโนมัติ</small>' : ''}<br><small class="muted">${x.status === 'decline' ? 'แจ้ง ' + esc(thStamp(x.declineAt)) : 'จอง ' + esc(thStamp(x.createdAt))}</small>${x.status === 'decline' ? `<br><small>เนื่องจาก: ${esc(x.declineReason)}</small>` : ''}${x.supAck === 'Y' ? '<br><small class="bk-ok">ขออนุญาตผู้บังคับบัญชาแล้ว</small>' : ''}${x.status === 'cancel' ? `<br><small class="muted">${x.cancelBy === 'self' ? 'ยกเลิกเอง' : 'ยกเลิกโดย ' + esc(x.cancelBy)}${x.cancelNote ? ' · ' + esc(x.cancelNote) : ''}</small>` : ''}</td>
+      <td><div class="actions">${bkLive(x) && adm ? `<button class="btn btn-light btn-sm" style="white-space:nowrap" data-action="bkStatusEdit" data-id="${esc(x.id)}"><span class="msr">swap_vert</span>${x.status === 'booked' ? 'เป็นสำรอง' : 'เป็นตัวจริง'}</button>` : ''}${bkLive(x) ? `<button class="icon-btn danger" data-action="bkStaffCancel" data-id="${esc(x.id)}" title="ยกเลิกรายชื่อนี้ (แจ้งเหตุผลทางอีเมล)" aria-label="ยกเลิกรายชื่อนี้"><span class="msr">person_remove</span></button>` : ''}${adm ? `<button class="icon-btn danger" data-action="bkRowDel" data-id="${esc(x.id)}" title="ลบรายชื่อถาวร" aria-label="ลบรายชื่อถาวร"><span class="msr">delete</span></button>` : ''}</div></td></tr>`).join('')}</tbody></table></div>`
     : emptyState('groups', R.rows.length ? 'ไม่พบรายชื่อ' : 'ยังไม่มีผู้จอง', R.rows.length ? 'ลองเปลี่ยนตัวกรอง' : 'เมื่อบุคลากรจอง รายชื่อจะแสดงที่นี่')}</div>`;
+}
+/** โหลดรายการหลักใหม่ให้ตัวเลขตรงกับรายชื่อ */
+async function bkAfterRoster(res) {
+  S.bk.roster = res.roster; try { S.bk.data = await api('bkList', S.token); bkSetSum(); } catch (e) { }
+  render();
+}
+/* ผู้ดูแลปรับสถานะ ตัวจริง ↔ สำรอง (build 2569-12-24.3) — ที่นั่งเต็ม = เลือกคนที่จะสลับ */
+function bkStatusEdit(id) {
+  const R = S.bk.roster, x = R.rows.find(r => r.id === id); if (!x || !bkLive(x)) return;
+  const up = x.status === 'wait', same = R.rows.filter(r => r.runId === x.runId), cap = (R.runs.find(r => r.id === x.runId) || {}).capacity || 0;
+  const nBook = same.filter(r => r.status === 'booked').length;
+  const list = up ? same.filter(r => r.status === 'booked') : same.filter(r => r.status === 'wait').sort((a, b) => a.waitNo - b.waitNo);
+  const need = up ? cap > 0 && nBook >= cap : (!cap || nBook - 1 < cap) && list.some(r => r.waitHold !== 'Y');
+  const willHold = !up && !need && (!cap || nBook - 1 < cap);
+  const nm = r => r.fullName + (r.nickname ? ' (' + r.nickname + ')' : '') + ' · ' + r.employeeId;
+  const first = !up && need ? list.find(r => r.waitHold !== 'Y') : null;
+  openModal({
+    title: up ? 'ปรับเป็นตัวจริง' : 'ปรับเป็นสำรอง', icon: 'swap_vert', okText: up ? 'ยืนยันปรับเป็นตัวจริง' : 'ยืนยันปรับเป็นสำรอง', confirmCancel: false,
+    body: `<form id="mForm" onsubmit="return false"><div class="bk-sum"><b>${esc(nm(x))}</b><div>${esc(bkRunName(x.runId))} · ตัวจริง ${nBook}${cap ? '/' + cap : ''} คน</div><div>${bkBookBadge(x)} → <b>${up ? 'ตัวจริง' : 'สำรอง'}</b></div></div>
+      ${list.length ? `<label class="field"><span>${up ? 'สลับกับตัวจริงคนใด (คนนี้จะเป็นสำรองแทน)' : 'ให้ผู้สำรองคนใดขึ้นเป็นตัวจริงแทน'}${need ? ' <span class="req">*</span>' : ''}</span>
+        <select class="input" id="bkSwap" name="swap"><option value="">${need ? '— เลือกรายชื่อ —' : 'ไม่สลับกับใคร'}</option>${list.map(r => `<option value="${esc(r.id)}"${first && first.id === r.id ? ' selected' : ''}>${up ? '' : 'สำรองที่ ' + r.waitNo + ' · '}${esc(nm(r))}</option>`).join('')}</select>
+        <small class="hint">${need && up ? 'ที่นั่งเต็มแล้ว จึงต้องเลือกผู้ที่จะลงไปเป็นสำรอง · ' : ''}เมื่อสลับ ผู้ที่เป็นสำรองจะได้ลำดับคิวของคนที่ขึ้นมาแทน</small></label>` : ''}
+      ${willHold ? '<div class="pf-warn" style="margin-top:10px"><span class="msr">info</span><span>ถ้าไม่สลับกับใคร ที่นั่งจะว่าง 1 ที่ และระบบจะ<b>ไม่เลื่อนคนนี้กลับอัตโนมัติ</b> ผู้ดูแลต้องกดปรับเป็นตัวจริงเอง</span></div>' : ''}
+      <label class="check" style="margin-top:12px"><input type="checkbox" id="bkNotify" checked> ส่งอีเมลแจ้งผู้ที่ถูกปรับสถานะ</label></form>`,
+    validate: () => { if (need && !$('#bkSwap').value) { toast(up ? 'กรุณาเลือกผู้ที่จะเปลี่ยนเป็นสำรอง' : 'กรุณาเลือกผู้ที่จะขึ้นเป็นตัวจริง', 'err'); return false; } },
+    onOk: async () => {
+      const mail = $('#bkNotify').checked, res = await api('bkSetStatus', S.token, id, up ? 'booked' : 'wait', ($('#bkSwap') || {}).value || '', mail);
+      await bkAfterRoster(res); toast('ปรับสถานะแล้ว' + (mail ? ' · ส่งอีเมลแจ้ง ' + res.mailed + ' คน' : ''));
+    }
+  });
+}
+async function bkRowDel(id) {
+  const x = S.bk.roster.rows.find(r => r.id === id); if (!x) return;
+  const run = S.bk.roster.runs.find(r => r.id === x.runId), next = x.status === 'booked' && run && !bkRunPast(run) && S.bk.roster.rows.some(r => r.runId === x.runId && r.status === 'wait' && r.waitHold !== 'Y');
+  if (!(await confirmBox('ลบรายชื่อ "' + x.fullName + '" ถาวร?', 'สถานะ: ' + (BK_BST[x.status] || [x.status])[0] + ' · ' + bkRunName(x.runId) + ' — ลบแล้วกู้คืนไม่ได้ และระบบไม่แจ้งผู้ถูกลบ' + (next ? ' · ถ้ามีที่ว่าง ผู้สำรองลำดับถัดไปจะเลื่อนขึ้นและได้รับอีเมล' : ''), 'ลบถาวร'))) return;
+  loader(true);
+  try { const res = await api('bkDeleteBooking', S.token, id); await bkAfterRoster(res); toast('ลบรายชื่อแล้ว' + (res.promoted ? ' · เลื่อนผู้สำรองขึ้น ' + res.promoted + ' คน' : '')); }
+  catch (e) { toast(e.message, 'err'); } finally { loader(false); }
 }
 function bkStaffCancel(id) {
   const x = S.bk.roster.rows.find(r => r.id === id); if (!x) return;
@@ -6197,7 +6235,7 @@ function bkRosterXlsx() {
 async function bkRosterPrint() {
   const R = S.bk.roster, f = S.bk;
   const runs = R.runs.filter(r => !f.rRun || r.id === f.rRun);
-  const groups = runs.map(r => ({ r, rows: R.rows.filter(x => x.runId === r.id && x.status === 'booked'), waits: R.rows.filter(x => x.runId === r.id && x.status === 'wait') })).filter(g => g.rows.length || g.waits.length);
+  const groups = runs.map(r => ({ r, rows: R.rows.filter(x => x.runId === r.id && x.status === 'booked'), waits: R.rows.filter(x => x.runId === r.id && x.status === 'wait').sort((a, b) => a.waitNo - b.waitNo) })).filter(g => g.rows.length || g.waits.length);
   if (!groups.length) return toast('ยังไม่มีผู้จองที่จะพิมพ์', 'err');
   const w = openPrintWindow();
   const logo = await fmLogo();
@@ -6253,6 +6291,8 @@ async function bkAction(a, d) {
     case 'bkRosterXlsx': return bkRosterXlsx();
     case 'bkRosterPrint': return bkRosterPrint();
     case 'bkStaffCancel': return bkStaffCancel(d.id);
+    case 'bkStatusEdit': return bkStatusEdit(d.id);
+    case 'bkRowDel': return bkRowDel(d.id);
   }
 }
 document.addEventListener('input', e => {
