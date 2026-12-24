@@ -858,6 +858,10 @@ input.input[readonly].hrc-lock{background:#f4f7fb;color:#334155;cursor:not-allow
 .bk-mh{align-items:flex-start;gap:12px;flex-wrap:wrap}.bk-sum{background:#f6f8fb;border-radius:10px;padding:10px 14px;margin-bottom:10px;line-height:1.6}.bk-h{margin:14px 0 6px;font-size:15px}
 .bk-person{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;border:1px solid var(--line-2);border-radius:10px;padding:10px 14px}.bk-pi{display:flex;flex-direction:column}.bk-pi span{font-size:12px;color:var(--text-2)}.bk-pi b{font-weight:600;word-break:break-word}
 .bk-ack{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border:2px solid var(--teal);border-radius:12px;background:#f1f8f7;cursor:pointer}.bk-ack input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}.bk-ack small{display:block;color:var(--text-2)}
+.bk-att{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 4px}.bk-att label{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 12px;border:2px solid var(--line-2);border-radius:12px;cursor:pointer;font-size:16px;font-weight:600;background:#fff}
+.bk-att input{position:absolute;opacity:0;width:1px;height:1px}.bk-att label:focus-within{outline:3px solid #93c5fd;outline-offset:2px}.bk-att .y{color:#15803d}.bk-att .n{color:#b91c1c}.bk-att label.y:has(input:checked){border-color:#16a34a;background:#f0fdf4}.bk-att label.n:has(input:checked){border-color:#dc2626;background:#fef2f2}
+.bk-fs{border:0;padding:0;margin:0;min-width:0}.bk-fd{border-radius:10px;padding:2px}.bk-fd .bk-ro{display:flex;flex-wrap:wrap;gap:8px 20px;padding:6px 0}.bk-fd .bk-ro label{display:flex;align-items:center;gap:6px;cursor:pointer}.bk-fd .bk-ro input{width:18px;height:18px}
+.bk-dmsg{display:flex;gap:12px;background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:14px 16px;line-height:1.7}.bk-dmsg>.msr{color:#b45309;font-size:28px}.bk-dmsg>div{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}.bk-alg{color:#b91c1c;font-weight:600}.bk-stat{margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px 10px;padding:12px 16px;align-items:center}
 @media (max-width:640px){.bk-person{grid-template-columns:1fr}.bk-poster{flex-basis:100%}.bk-c-top{padding:14px}}
 .tr-act{border:2px solid var(--teal)}.tr-ph-warn{margin:10px 0 0;color:#b45309}.tr-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:14px}.tr-btns.tr-top{justify-content:flex-start;margin:0 0 16px}.tr-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tr-person{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.tr-person-h{font-weight:600;color:#0b2545;margin-bottom:6px}
@@ -1315,8 +1319,8 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.36.0',
-  BUILD: '2569-12-20.1'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.37.0',
+  BUILD: '2569-12-24.1'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
@@ -5678,7 +5682,8 @@ document.addEventListener('click', e => {
 const BK_MODE = { onsite: ['Onsite', 'location_on', 'b-blue'], online: ['Online', 'videocam', 'b-purple'], hybrid: ['Hybrid', 'devices', 'b-amber'] };
 const BK_MODE_LONG = { onsite: 'Onsite (ณ สถานที่จัด)', online: 'Online', hybrid: 'Hybrid (Onsite + Online)' };
 const BK_RST = { open: ['เปิดรับจอง', 'b-green'], notyet: ['ยังไม่เปิดรับจอง', 'b-amber'], ended: ['ปิดรับจองแล้ว', 'b-gray'], closed: ['ปิดรับจอง', 'b-gray'], hidden: ['ไม่แสดง', 'b-gray'] };
-const BK_BST = { booked: ['จองสำเร็จ', 'b-green', 'event_available'], wait: ['สำรอง', 'b-amber', 'hourglass_top'], cancel: ['ยกเลิก', 'b-gray', 'event_busy'] };
+const BK_BST = { booked: ['จองสำเร็จ', 'b-green', 'event_available'], wait: ['สำรอง', 'b-amber', 'hourglass_top'], cancel: ['ยกเลิก', 'b-gray', 'event_busy'], decline: ['ไม่เข้าร่วม', 'b-red', 'person_off'] };
+const BK_FOOD = { normal: 'ปกติ', veg: 'มังสวิรัติ', halal: 'อิสลาม' };
 const BK_ORG = 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล';
 S.bk = { tab: 'open', q: '', past: false, data: null, roster: null, rRun: '', rSt: 'active', rQ: '' };
 S.bkSum = { open: 0, mine: 0, wait: 0 };
@@ -5725,14 +5730,14 @@ function renderBk() {
   if (!d) return `<div class="card">${emptyState('event_seat', 'โหลดข้อมูลไม่สำเร็จ', 'กดรีเฟรชหน้าอีกครั้ง')}</div>`;
   if (S.bk.roster && d.staff) return bkRosterHtml();
   const f = S.bk;
-  const nMine = d.mine.filter(m => m.status !== 'cancel').length;
+  const nMine = d.mine.filter(bkLive).length;
   const tabs = [['open', 'กิจกรรมที่เปิดรับจอง', S.bkSum.open], ['mine', 'การจองของฉัน', nMine]];
   if (d.staff) tabs.push(['manage', 'จัดการกิจกรรม/โครงการ', d.list.length]);
   if (!tabs.some(t => t[0] === f.tab)) f.tab = 'open';
   const body = f.tab === 'mine' ? bkMineHtml() : f.tab === 'manage' ? bkManageHtml() : bkOpenHtml();
   return `
   <div class="req-note"><span class="msr">info</span><div><b>จองกิจกรรม/โครงการ</b>
-    เลือกรุ่นที่ต้องการ → ตรวจข้อมูลของท่าน → ติ๊ก <b>"ได้ขออนุญาตผู้บังคับบัญชาเรียบร้อยแล้ว"</b> → ยืนยันการจอง ·
+    เลือกรุ่นที่ต้องการแล้วกดจอง → เลือก <b>เข้าร่วม</b> หรือ <b>ไม่เข้าร่วม</b> · ถ้าเข้าร่วม: ตรวจข้อมูลของท่าน เลือกอาหาร → ติ๊ก <b>"ได้ขออนุญาตผู้บังคับบัญชาเรียบร้อยแล้ว"</b> → ยืนยันการจอง ·
     จองได้ 1 รุ่นต่อกิจกรรม · รุ่นที่เต็มแล้วยังจองเป็น <b>ผู้สำรอง</b> ได้ เมื่อมีที่นั่งว่างระบบจะเลื่อนให้อัตโนมัติและแจ้งทางอีเมล</div></div>
   ${d.needLink ? `<div class="pf-warn"><span class="msr">link</span><span>บัญชีผู้ดูแลนี้ยังไม่ได้ผูกกับบัญชีบุคลากร จึงจองในนามตนเองไม่ได้ <a class="link" data-action="linkUser">ผูกบัญชีบุคลากร</a></span></div>` : ''}
   <div class="toolbar">
@@ -5742,6 +5747,26 @@ function renderBk() {
     ${f.tab === 'manage' ? `<button class="btn btn-primary" data-action="bkCourseNew"><span class="msr">add</span>สร้างกิจกรรม/โครงการ</button>` : ''}
   </div>
   ${body}`;
+}
+
+/* build 2569-12-24.1: เข้าร่วม / ไม่เข้าร่วม · ชื่อเล่น · อาหาร · แพ้อาหาร */
+const bkLive = m => m.status === 'booked' || m.status === 'wait';
+const bkHasAllergy = x => !!x.allergy && x.allergy !== 'ไม่แพ้';
+function bkFoodHtml(x) {
+  if (!x.foodType && !x.allergy) return '';
+  return `อาหาร: ${esc(BK_FOOD[x.foodType] || 'ยังไม่ระบุ')} · ${bkHasAllergy(x) ? `<span class="bk-alg">แพ้: ${esc(x.allergy)}</span>` : esc(x.allergy || 'ยังไม่ระบุการแพ้')}`;
+}
+/** ข้อความถึงผู้ไม่เข้าร่วม: ผู้ดูแลกำหนดรายกิจกรรม · เว้นว่าง = ข้อความกลาง */
+function bkDeclineText(msg, organizer) {
+  return String(msg || '').trim() || 'ระบบบันทึกแล้วว่าท่านไม่เข้าร่วมกิจกรรมนี้\nกรุณาติดต่อ' + (organizer || BK_ORG) + ' เพื่อสอบถามสิ่งที่ต้องดำเนินการต่อ';
+}
+function bkLinks(t) { return esc(t).replace(/https:[/][/][^\s<]+/g, u => `<a class="link" href="${u}" target="_blank" rel="noopener">${u}</a>`); }
+function bkDeclinePopup(m) {
+  const c = bkCourseById(m.courseId) || {};
+  openModal({ title: 'ท่านแจ้งไม่เข้าร่วม — สิ่งที่ต้องดำเนินการ', icon: 'warning', okText: 'รับทราบ', okClass: 'btn-warn', confirmCancel: false, cancelText: 'ปิด',
+    body: `<div id="bkDeclineBox"><div class="bk-sum"><b>${esc(m.title || c.title || '')}</b>${m.run ? `<div>${m.run.name ? esc(m.run.name) + ' · ' : ''}${esc(bkWhen(m.run))}</div>` : ''}<div>เหตุผลที่แจ้ง: ${esc(m.declineReason || '-')}</div></div>
+      <div class="bk-dmsg"><span class="msr">warning</span><div>${bkLinks(bkDeclineText(m.declineMsg, c.organizer))}</div></div>
+      <small class="hint" style="display:block;margin-top:10px">เปิดอ่านข้อความนี้ซ้ำได้ที่แท็บ "การจองของฉัน"</small></div>` });
 }
 
 /* ---------- แท็บ: กิจกรรมที่เปิดรับจอง ---------- */
@@ -5759,7 +5784,7 @@ function bkOpenHtml() {
 }
 function bkCourseHtml(c) {
   const d = S.bk.data, runs = S.bk.past ? c.runs : c.runs.filter(r => !bkRunPast(r));
-  const mineHere = d.mine.find(m => m.courseId === c.id && m.status !== 'cancel');
+  const mineHere = d.mine.find(m => m.courseId === c.id && bkLive(m));
   return `<div class="card bk-course" data-cid="${esc(c.id)}">
     <div class="bk-c-top">
       ${c.fileId ? `<div class="bk-poster">${thumbHtml('Courses', c, 'lg')}</div>` : ''}
@@ -5776,12 +5801,13 @@ function bkCourseHtml(c) {
       <tbody>${runs.map(r => {
         const mine = bkMineOf(r.id);
         let act;
-        if (mine) act = `${bkBookBadge(mine)}${mine.canCancel ? `<br><a class="link small" data-action="bkCancelMine" data-id="${esc(mine.id)}">ยกเลิกการจอง</a>` : ''}`;
+        if (mine && mine.status === 'decline') act = `${bkBookBadge(mine)}<br><a class="link small" data-action="bkDeclineView" data-id="${esc(mine.id)}">สิ่งที่ต้องดำเนินการ</a>${r.state === 'open' && !mineHere ? `<br><a class="link small" data-action="bkBook" data-id="${esc(r.id)}">เปลี่ยนคำตอบ</a>` : ''}`;
+        else if (mine) act = `${bkBookBadge(mine)}${mine.canCancel ? `<br><a class="link small" data-action="bkCancelMine" data-id="${esc(mine.id)}">ยกเลิกการจอง</a>` : ''}`;
         else if (mineHere) act = '<small class="muted">ท่านจองรุ่นอื่นของกิจกรรมนี้แล้ว</small>';
         else if (r.state !== 'open') act = bkStBadge(r);
         else if (d.needLink) act = '<small class="muted">ผูกบัญชีบุคลากรก่อนจอง</small>';
         else act = `<button class="btn ${r.full ? 'btn-warn' : 'btn-primary'} btn-sm" data-action="bkBook" data-id="${esc(r.id)}"><span class="msr">${r.full ? 'hourglass_top' : 'event_seat'}</span>${r.full ? 'จองเป็นผู้สำรอง' : 'จอง'}</button>`;
-        return `<tr${mine ? ' class="bk-mine"' : ''}>
+        return `<tr${mine && bkLive(mine) ? ' class="bk-mine"' : ''}>
           <td><b>${esc(bkRunLabel(r, c))}</b>${r.note ? `<br><small class="muted">${esc(r.note)}</small>` : ''}<br><small class="muted">${esc(bkWindow(r))}</small></td>
           <td style="white-space:nowrap">${esc(bkWhen(r))}</td>
           <td>${esc(r.place || '-')}<br>${bkModeBadge(r.mode)}${mine && mine.status === 'booked' && r.meetUrl ? ` <a class="link small" href="${esc(r.meetUrl)}" target="_blank" rel="noopener">ลิงก์ห้องประชุม</a>` : ''}</td>
@@ -5797,12 +5823,33 @@ function bkBookOpen(runId) {
   if (!x) return;
   if (!me) return toast('ไม่พบข้อมูลบุคลากรของท่าน กรุณาออกจากระบบแล้วเข้าใหม่', 'err');
   const { c, r } = x;
+  const old = bkMineOf(runId), dec = old && old.status === 'decline' ? old : null;
+  const last = me.last || {}, food = r.mode !== 'online';
+  const lastAlg = last.allergy === 'ไม่แพ้' ? 'N' : last.allergy ? 'Y' : '';
+  const attend = () => ($('#mForm input[name="attend"]:checked') || {}).value || '';
+  const err = (id, msg) => { const bx = $(id); bx.classList.add('req-field-err'); try { bx.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { } toast(msg, 'err'); return false; };
+  const sync = () => {
+    const a = attend();
+    $('#bkJoinFs').disabled = a !== 'Y'; $('#bkJoinFs').classList.toggle('hidden', a !== 'Y');
+    $('#bkNoFs').disabled = a !== 'N'; $('#bkNoFs').classList.toggle('hidden', a !== 'N');
+    const ok = $('#mOk'); ok.classList.toggle('hidden', !a);
+    ok.className = ok.className.replace(/btn-(warn|primary|danger)/, a === 'N' ? 'btn-danger' : r.full ? 'btn-warn' : 'btn-primary');
+    $('.btn-label', ok).textContent = a === 'N' ? 'ยืนยันไม่เข้าร่วม' : r.full ? 'ยืนยันจองเป็นผู้สำรอง' : 'ยืนยันการจอง';
+    if (food) { const y = ($('#mForm input[name="allergyHas"]:checked') || {}).value === 'Y'; $('#bkAlgTxt').classList.toggle('hidden', !y); }
+  };
   const row = (k, v) => `<div class="bk-pi"><span>${esc(k)}</span><b>${esc(v || '-')}</b></div>`;
   openModal({
     title: r.full ? 'จองเป็นผู้สำรอง' : 'จองกิจกรรม/โครงการ', icon: r.full ? 'hourglass_top' : 'event_seat', size: 'lg',
     okText: r.full ? 'ยืนยันจองเป็นผู้สำรอง' : 'ยืนยันการจอง', okClass: r.full ? 'btn-warn' : 'btn-primary', confirmCancel: false,
     body: `<form id="mForm" onsubmit="return false" autocomplete="off">
       <div class="bk-sum"><b>${esc(c.title)}</b><div>${r.name ? esc(r.name) + ' · ' : ''}${esc(bkWhen(r))}</div><div>${esc(r.place || '-')} · ${esc(BK_MODE_LONG[r.mode] || '')}</div></div>
+      <h4 class="bk-h">ท่านจะเข้าร่วมกิจกรรมนี้หรือไม่</h4>
+      <div class="bk-att" id="bkAtt"><label class="y"><input type="radio" name="attend" value="Y"><span class="msr">check_circle</span>เข้าร่วม</label><label class="n"><input type="radio" name="attend" value="N"><span class="msr">cancel</span>ไม่เข้าร่วม</label></div>
+      <fieldset class="bk-fs hidden" id="bkNoFs" disabled>
+        <label class="field" id="bkNoBox" style="margin-top:12px"><span>ไม่เข้าร่วม เนื่องจาก <span class="req">*</span></span><textarea class="input" id="bkReason" name="declineReason" rows="3" maxlength="500" placeholder="เช่น ติดภารกิจ อยู่ระหว่างลา">${esc(dec ? dec.declineReason : '')}</textarea></label>
+        <small class="hint">เมื่อกดยืนยัน ระบบจะแสดงสิ่งที่ท่านต้องดำเนินการต่อ</small>
+      </fieldset>
+      <fieldset class="bk-fs hidden" id="bkJoinFs" disabled>
       ${r.full ? `<div class="pf-warn" id="bkFullNote"><span class="msr">hourglass_top</span><span>รุ่นนี้มีผู้จองเต็ม ${r.capacity} ที่นั่งแล้ว ท่านจะอยู่ใน<b>รายชื่อสำรองลำดับที่ ${r.wait + 1}</b> เมื่อมีที่นั่งว่าง ระบบจะเลื่อนให้อัตโนมัติและแจ้งทางอีเมล</span></div>` : ''}
       ${c.qualify ? `<div class="bk-qual"><b><span class="msr">verified_user</span>คุณสมบัติผู้เข้าร่วม</b><div>${esc(c.qualify)}</div></div>` : ''}
       <h4 class="bk-h">ข้อมูลผู้จอง</h4>
@@ -5811,16 +5858,40 @@ function bkBookOpen(runId) {
       <div class="form-grid" style="margin-top:12px">
         ${posField({ k: 'academicPosition', label: 'ตำแหน่งทางวิชาการ', ph: 'ถ้าไม่มีให้เว้นว่าง' }, me)}
         ${posField({ k: 'adminPosition', label: 'ตำแหน่งทางบริหาร', ph: 'ถ้าไม่มีให้เว้นว่าง' }, me)}
+        ${fieldHtml({ k: 'nickname', label: 'ชื่อเล่น', ph: 'เช่น แนน' }, last.nickname || '')}
+        ${food ? `<div class="field bk-fd" id="bkFoodBox" role="radiogroup" aria-label="ประเภทอาหาร"><span>ประเภทอาหาร <span class="req">*</span></span><div class="bk-ro">${Object.keys(BK_FOOD).map(k => `<label><input type="radio" name="foodType" value="${k}"${last.foodType === k ? ' checked' : ''}>${BK_FOOD[k]}</label>`).join('')}</div></div>
+        <div class="field col-2 bk-fd" id="bkAlgBox" role="radiogroup" aria-label="แพ้อาหาร"><span>แพ้อาหาร <span class="req">*</span></span><div class="bk-ro"><label><input type="radio" name="allergyHas" value="N"${lastAlg === 'N' ? ' checked' : ''}>ไม่แพ้</label><label><input type="radio" name="allergyHas" value="Y"${lastAlg === 'Y' ? ' checked' : ''}>แพ้ (ระบุ)</label></div>
+          <input class="input hidden" id="bkAlgTxt" name="allergy" maxlength="200" placeholder="ระบุอาหารที่แพ้ เช่น กุ้ง ถั่วลิสง" value="${esc(lastAlg === 'Y' ? last.allergy : '')}"><small class="hint">ใช้สำหรับจัดเตรียมอาหารในกิจกรรม เห็นเฉพาะเจ้าหน้าที่ผู้จัด</small></div>` : ''}
         ${fieldHtml({ k: 'email', label: 'Email', type: 'email', col: 2, ph: 'name@example.org', hint: 'ไม่บังคับ แต่แนะนำให้กรอก เพื่อรับอีเมลยืนยันการจองและแจ้งเมื่อเลื่อนจากผู้สำรอง · ตำแหน่งและอีเมลที่แก้ไขจะบันทึกในข้อมูลส่วนตัวของท่านด้วย' }, me.email)}
       </div>
       <label class="bk-ack" id="bkAckBox"><input type="checkbox" id="bkAck" name="supAck" value="Y"><span><b>ข้าพเจ้าได้ขออนุญาตผู้บังคับบัญชาเรียบร้อยแล้ว</b><small>ต้องติ๊กก่อนยืนยันการจอง</small></span></label>
+      </fieldset>
     </form>`,
-    onOpen: () => { $('#bkAck').addEventListener('change', e => { if (e.target.checked) $('#bkAckBox').classList.remove('req-field-err'); }); },
-    validate: () => { if (!$('#bkAck').checked) { const bx = $('#bkAckBox'); bx.classList.add('req-field-err'); try { bx.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { }
-      toast('กรุณาติ๊ก "ได้ขออนุญาตผู้บังคับบัญชาเรียบร้อยแล้ว" ก่อนยืนยันการจอง', 'err'); return false; } },
+    onOpen: () => { sync(); $('#mForm').addEventListener('change', e => { const fd = e.target.closest('.bk-fd'); if (fd) fd.classList.remove('req-field-err'); sync(); });
+      $('#bkReason').addEventListener('input', () => $('#bkNoBox').classList.remove('req-field-err'));
+      $('#bkAck').addEventListener('change', e => { if (e.target.checked) $('#bkAckBox').classList.remove('req-field-err'); }); },
+    validate: () => {
+      if (!attend()) return false;
+      if (attend() === 'N') return $('#bkReason').value.trim() ? undefined : err('#bkNoBox', 'กรุณาระบุเหตุผลที่ไม่เข้าร่วม');
+      if (food) {
+        if (!$('#mForm input[name="foodType"]:checked')) return err('#bkFoodBox', 'กรุณาเลือกประเภทอาหาร');
+        const al = $('#mForm input[name="allergyHas"]:checked');
+        if (!al) return err('#bkAlgBox', 'กรุณาเลือกว่าแพ้อาหารหรือไม่');
+        if (al.value === 'Y' && !$('#bkAlgTxt').value.trim()) return err('#bkAlgBox', 'กรุณาระบุอาหารที่แพ้');
+      }
+      if (!$('#bkAck').checked) return err('#bkAckBox', 'กรุณาติ๊ก "ได้ขออนุญาตผู้บังคับบัญชาเรียบร้อยแล้ว" ก่อนยืนยันการจอง');
+    },
     onOk: async () => {
       const v = collect($('#mForm'));
-      const res = await api('bkBook', S.token, r.id, { email: v.email, academicPosition: v.academicPosition, adminPosition: v.adminPosition, supAck: true });
+      if (v.attend === 'N') {
+        const rd = await api('bkDecline', S.token, r.id, v.declineReason);
+        S.bk.data = rd; bkSetSum(); render(); toast('บันทึกว่าไม่เข้าร่วมแล้ว');
+        const m = rd.mine.find(z => z.id === rd.result.id);
+        if (m) setTimeout(() => bkDeclinePopup(m), 60);   // รอให้ป๊อปอัปเดิมปิดก่อน
+        return;
+      }
+      const res = await api('bkBook', S.token, r.id, { email: v.email, academicPosition: v.academicPosition, adminPosition: v.adminPosition, supAck: true,
+        attend: 'Y', nickname: v.nickname, foodType: v.foodType, allergyHas: v.allergyHas, allergy: v.allergy });
       S.bk.data = res; bkSetSum();
       if (S.user && res.me && S.user.kind === 'user') Object.assign(S.user, { email: res.me.email, academicPosition: res.me.academicPosition, adminPosition: res.me.adminPosition });
       if (S.me && res.me) Object.assign(S.me, { email: res.me.email, academicPosition: res.me.academicPosition, adminPosition: res.me.adminPosition });
@@ -5841,16 +5912,16 @@ async function bkCancelMine(id) {
 /* ---------- แท็บ: การจองของฉัน ---------- */
 function bkMineHtml() {
   const L = S.bk.data.mine.slice().sort((a, b) => (a.status === 'cancel') - (b.status === 'cancel'));
-  return `<div class="card"><div class="card-h"><h3><span class="msr">event_available</span>การจองของฉัน</h3><span class="muted small">${L.filter(m => m.status !== 'cancel').length} รายการ</span></div>
+  return `<div class="card"><div class="card-h"><h3><span class="msr">event_available</span>การจองของฉัน</h3><span class="muted small">จอง ${L.filter(bkLive).length} รายการ${L.some(m => m.status === 'decline') ? ' · ไม่เข้าร่วม ' + L.filter(m => m.status === 'decline').length : ''}</span></div>
   ${L.length ? `<div class="table-wrap"><table class="tbl">
     <thead><tr><th>กิจกรรม / รุ่น</th><th>วันที่ / เวลา</th><th>สถานที่ / รูปแบบ</th><th>สถานะ</th><th></th></tr></thead>
     <tbody>${L.map(m => { const r = m.run; return `<tr${m.status === 'cancel' ? ' class="bk-off"' : ''}>
-      <td><b>${esc(m.title)}</b><br><small class="muted">${esc(r ? (r.name || 'จัดครั้งเดียว') : '(รุ่นถูกลบแล้ว)')} · จองเมื่อ ${esc(thStamp(m.createdAt))}</small>
-        <br><small class="bk-ok"><span class="msr" style="font-size:14px;vertical-align:-2px">task_alt</span>ยืนยันว่าได้ขออนุญาตผู้บังคับบัญชาแล้ว</small></td>
+      <td><b>${esc(m.title)}</b><br><small class="muted">${esc(r ? (r.name || 'จัดครั้งเดียว') : '(รุ่นถูกลบแล้ว)')} · ${m.status === 'decline' ? 'แจ้งเมื่อ ' + esc(thStamp(m.declineAt)) : 'จองเมื่อ ' + esc(thStamp(m.createdAt))}</small>
+        ${m.status === 'decline' ? `<br><small>เนื่องจาก: ${esc(m.declineReason)}</small>` : `<br><small class="bk-ok"><span class="msr" style="font-size:14px;vertical-align:-2px">task_alt</span>ยืนยันว่าได้ขออนุญาตผู้บังคับบัญชาแล้ว</small>${m.nickname || bkFoodHtml(m) ? `<br><small class="muted">${[m.nickname ? 'ชื่อเล่น: ' + esc(m.nickname) : '', bkFoodHtml(m)].filter(Boolean).join(' · ')}</small>` : ''}`}</td>
       <td style="white-space:nowrap">${esc(bkWhen(r))}</td>
       <td>${esc(r ? r.place : '-')}${r ? '<br>' + bkModeBadge(r.mode) : ''}${r && r.meetUrl && m.status === 'booked' ? `<br><a class="link small" href="${esc(r.meetUrl)}" target="_blank" rel="noopener"><span class="msr" style="font-size:14px;vertical-align:-2px">videocam</span>ลิงก์ห้องประชุม</a>` : ''}</td>
       <td>${bkBookBadge(m)}${m.promotedAt && m.status === 'booked' ? `<br><small class="muted">เลื่อนจากสำรอง ${esc(thStamp(m.promotedAt))}</small>` : ''}${m.status === 'cancel' ? `<br><small class="muted">${m.cancelBy === 'self' ? 'ยกเลิกเอง' : 'เจ้าหน้าที่ยกเลิก'} ${esc(thStamp(m.cancelAt))}${m.cancelNote ? ' · ' + esc(m.cancelNote) : ''}</small>` : ''}</td>
-      <td style="text-align:right">${m.canCancel ? `<button class="btn btn-light btn-sm" data-action="bkCancelMine" data-id="${esc(m.id)}"><span class="msr">event_busy</span>ยกเลิก</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`
+      <td style="text-align:right">${m.status === 'decline' ? `<button class="btn btn-light btn-sm" data-action="bkDeclineView" data-id="${esc(m.id)}"><span class="msr">info</span>สิ่งที่ต้องดำเนินการ</button>` : m.canCancel ? `<button class="btn btn-light btn-sm" data-action="bkCancelMine" data-id="${esc(m.id)}"><span class="msr">event_busy</span>ยกเลิก</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`
     : emptyState('event_seat', 'ยังไม่มีการจอง', 'เลือกกิจกรรมที่แท็บ "กิจกรรมที่เปิดรับจอง"')}</div>`;
 }
 
@@ -5861,12 +5932,12 @@ function bkManageHtml() {
   return `
   <div class="toolbar"><div class="search"><span class="msr">search</span><input id="bkQ" placeholder="ค้นหาชื่อกิจกรรม รุ่น สถานที่..." value="${esc(f.q)}"></div></div>
   ${list.length ? list.map(c => {
-    const nb = c.runs.reduce((n, r) => n + r.booked, 0), nw = c.runs.reduce((n, r) => n + r.wait, 0);
+    const nb = c.runs.reduce((n, r) => n + r.booked, 0), nw = c.runs.reduce((n, r) => n + r.wait, 0), nd = c.runs.reduce((n, r) => n + (r.decline || 0), 0);
     return `<div class="card bk-course">
     <div class="card-h bk-mh"><div><h3 style="margin:0">${esc(c.title)}</h3>
       <div class="small muted" style="margin-top:4px">${c.status === 'active' ? '<span class="badge b-green">แสดงให้บุคลากรจอง</span>' : '<span class="badge b-gray">ไม่แสดง (ร่าง)</span>'}
         ${c.fileId ? '<span class="tag"><span class="msr" style="font-size:14px;vertical-align:-3px">image</span> มีโปสเตอร์</span>' : ''}
-        · ${c.single ? '<span class="tag">จัดครั้งเดียว (ไม่มีรุ่น)</span>' : c.runs.length + ' รุ่น'} · จองแล้ว ${nb} คน${nw ? ' · สำรอง ' + nw + ' คน' : ''}${c.cancelled ? ' · ยกเลิก ' + c.cancelled : ''}${c.organizer ? ' · จัดโดย ' + esc(c.organizer) : ''}</div></div>
+        · ${c.single ? '<span class="tag">จัดครั้งเดียว (ไม่มีรุ่น)</span>' : c.runs.length + ' รุ่น'} · จองแล้ว ${nb} คน${nw ? ' · สำรอง ' + nw + ' คน' : ''}${nd ? ' · ไม่เข้าร่วม ' + nd + ' คน' : ''}${c.cancelled ? ' · ยกเลิก ' + c.cancelled : ''}${c.organizer ? ' · จัดโดย ' + esc(c.organizer) : ''}</div></div>
       <div class="actions">
         <button class="btn btn-light btn-sm" data-action="bkRoster" data-id="${esc(c.id)}"><span class="msr">groups</span>รายชื่อผู้จอง</button>
         ${c.single ? '' : `<button class="btn btn-light btn-sm" data-action="bkRunNew" data-id="${esc(c.id)}"><span class="msr">add</span>เพิ่มรุ่น</button>`}
@@ -5879,7 +5950,7 @@ function bkManageHtml() {
         <td><b>${esc(bkRunLabel(r, c))}</b>${r.note ? `<br><small class="muted">${esc(r.note)}</small>` : ''}</td>
         <td style="white-space:nowrap">${esc(bkWhen(r))}</td>
         <td>${esc(r.place || '-')}<br>${bkModeBadge(r.mode)}${r.meetUrl ? ' <span class="tag" title="' + esc(r.meetUrl) + '">มีลิงก์ห้องประชุม</span>' : ''}</td>
-        <td style="text-align:center">${bkSeats(r)}</td>
+        <td style="text-align:center">${bkSeats(r)}${r.decline ? `<br><small class="muted" style="white-space:nowrap">ไม่เข้าร่วม ${r.decline} คน</small>` : ''}</td>
         <td>${bkStBadge(r)}<br><small class="muted">${esc(bkWindow(r))}</small></td>
         <td><div class="actions">
           <button class="icon-btn" data-action="bkRunToggle" data-id="${esc(r.id)}" title="${r.status === 'closed' ? 'เปิดรับจอง' : 'ปิดรับจอง'}"><span class="msr">${r.status === 'closed' ? 'lock_open' : 'lock'}</span></button>
@@ -5938,6 +6009,7 @@ function bkCourseForm(c) {
     { k: 'status', label: 'การแสดงผล', type: 'select', options: [['active', 'แสดงให้บุคลากรจอง'], ['hidden', 'ไม่แสดง (ร่าง)']] },
     { k: 'detail', label: 'รายละเอียดกิจกรรม', type: 'textarea', col: 2, ph: 'วัตถุประสงค์ หัวข้อ วิทยากร สิ่งที่ต้องเตรียม ฯลฯ' },
     { k: 'qualify', label: 'คุณสมบัติผู้เข้าร่วม', type: 'textarea', col: 2, ph: 'เช่น พยาบาลวิชาชีพที่ปฏิบัติงานอย่างน้อย 1 ปี', hint: 'แสดงให้บุคลากรอ่านก่อนจอง (ระบบไม่ตรวจคุณสมบัติให้)' },
+    { k: 'declineMsg', label: 'ข้อความแจ้งผู้ที่ไม่เข้าร่วม (แสดงเป็นป๊อปอัป)', type: 'textarea', col: 2, ph: 'เช่น กรุณาส่งบันทึกข้อความชี้แจงผ่านผู้บังคับบัญชา ถึงงานพัฒนาบุคลากร ภายในวันที่ ...', hint: 'บอกว่าผู้ไม่เข้าร่วมต้องดำเนินการอย่างไร · ใส่ลิงก์ https:// ได้ · เว้นว่าง = ระบบแจ้งให้ติดต่อหน่วยงานที่จัด' },
     { k: 'link', label: 'ลิงก์เอกสารเพิ่มเติม', col: 2, ph: 'https://...', hint: 'ไม่บังคับ เช่น หนังสือเชิญ กำหนดการ' },
     { k: 'poster', label: 'โปสเตอร์ (รูปภาพ ไม่บังคับ)', type: 'file', imageOnly: true, col: 2 }
   ];
@@ -6019,40 +6091,50 @@ async function bkRunToggle(id) {
 function bkRosterRows() {
   const R = S.bk.roster, f = S.bk;
   return R.rows.filter(x => (!f.rRun || x.runId === f.rRun) && (f.rSt === 'all' || (f.rSt === 'active' ? x.status !== 'cancel' : x.status === f.rSt))
-    && match(f.rQ, x.fullName, x.employeeId, x.department, workDeptOf(x), x.position, x.email));
+    && match(f.rQ, x.fullName, x.employeeId, x.department, workDeptOf(x), x.position, x.email, x.nickname));
+}
+/** นับเข้าร่วม/ไม่เข้าร่วม และอาหาร (นับอาหารเฉพาะผู้จองสำเร็จ) — runId ว่าง = ทุกรุ่น */
+function bkStat(runId) {
+  const L = S.bk.roster.rows.filter(x => !runId || x.runId === runId), n = f => L.filter(f).length;
+  const bk = x => x.status === 'booked', isOn = x => ((S.bk.roster.runs.find(r => r.id === x.runId) || {}).mode) === 'online';
+  return { booked: n(bk), wait: n(x => x.status === 'wait'), decline: n(x => x.status === 'decline'), normal: n(x => bk(x) && x.foodType === 'normal'), veg: n(x => bk(x) && x.foodType === 'veg'),
+    halal: n(x => bk(x) && x.foodType === 'halal'), none: n(x => bk(x) && !x.foodType && !isOn(x)), allergy: n(x => bk(x) && bkHasAllergy(x)) };
 }
 function bkRunName(id) { const R = S.bk.roster || {}, r = (R.runs || []).find(x => x.id === id); return r ? bkRunLabel(r, R.course) : '-'; }
 function bkRosterHtml() {
   const R = S.bk.roster, c = R.course, f = S.bk, rows = bkRosterRows();
-  const runs = R.runs;
+  const runs = R.runs, T = bkStat(f.rRun);
   return `
   <div class="card page-head" style="${cvar('teal')}">
     <div class="ph-ic"><span class="msr">groups</span></div>
     <div class="grow"><h2>${esc(c.title)}</h2>
-      <p>${runs.map(r => `<span class="tag">${esc(bkRunLabel(r, c))} · ${esc(bkWhen(r))} · จอง ${r.booked}${r.capacity ? '/' + r.capacity : ''}${r.wait ? ' · สำรอง ' + r.wait : ''}</span>`).join(' ')}</p></div>
+      <p>${runs.map(r => `<span class="tag">${esc(bkRunLabel(r, c))} · ${esc(bkWhen(r))} · จอง ${r.booked}${r.capacity ? '/' + r.capacity : ''}${r.wait ? ' · สำรอง ' + r.wait : ''}${r.decline ? ' · ไม่เข้าร่วม ' + r.decline : ''}</span>`).join(' ')}</p></div>
   </div>
   <div class="toolbar">
     <button class="btn btn-light" data-action="bkRosterBack"><span class="msr">arrow_back</span>กลับ</button>
     <select class="input" id="bkRRun" style="max-width:220px"><option value="">ทุกรุ่น</option>${runs.map(r => `<option value="${esc(r.id)}"${f.rRun === r.id ? ' selected' : ''}>${esc(bkRunLabel(r, c))}</option>`).join('')}</select>
-    <select class="input" id="bkRSt" style="max-width:220px">${[['active', 'จองสำเร็จ + สำรอง'], ['booked', 'จองสำเร็จ'], ['wait', 'สำรอง'], ['cancel', 'ยกเลิก'], ['all', 'ทั้งหมด']].map(o => `<option value="${o[0]}"${f.rSt === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select>
+    <select class="input" id="bkRSt" style="max-width:220px">${[['active', 'เข้าร่วม + ไม่เข้าร่วม'], ['booked', 'เข้าร่วม (จองสำเร็จ)'], ['wait', 'สำรอง'], ['decline', 'ไม่เข้าร่วม'], ['cancel', 'ยกเลิก'], ['all', 'ทั้งหมด (รวมยกเลิก)']].map(o => `<option value="${o[0]}"${f.rSt === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select>
     <div class="search"><span class="msr">search</span><input id="bkRQ" placeholder="ค้นหาชื่อ รหัสบุคลากร ฝ่าย อีเมล..." value="${esc(f.rQ)}"></div>
     <div class="grow"></div>
     <button class="btn btn-light" data-action="bkRosterRefresh"><span class="msr">refresh</span>รีเฟรช</button>
     <button class="btn btn-light" data-action="bkRosterPrint"><span class="msr">print</span>พิมพ์ใบลงชื่อ</button>
     <button class="btn btn-primary" data-action="bkRosterXlsx"><span class="msr">download</span>Excel</button>
   </div>
+  <div class="card bk-stat" id="bkStat"><span class="badge b-green">เข้าร่วม ${T.booked} คน</span><span class="badge b-amber">สำรอง ${T.wait} คน</span><span class="badge b-red">ไม่เข้าร่วม ${T.decline} คน</span>
+    <span class="small"><b>อาหารของผู้เข้าร่วม:</b> ปกติ ${T.normal} · มังสวิรัติ ${T.veg} · อิสลาม ${T.halal}${T.none ? ' · ยังไม่ระบุ ' + T.none : ''} · <span class="${T.allergy ? 'bk-alg' : ''}">แพ้อาหาร ${T.allergy} คน</span></span></div>
   <div class="card"><div class="card-h"><h3><span class="msr">groups</span>รายชื่อผู้จอง</h3><span class="muted small">${rows.length} คน</span></div>
   ${rows.length ? `<div class="table-wrap"><table class="tbl" id="bkRosterTbl">
-    <thead><tr><th style="width:44px">ลำดับ</th><th>ชื่อ-นามสกุล</th><th>ตำแหน่ง / ระดับ</th><th>ฝ่าย</th><th>Email</th><th>รุ่น</th><th>สถานะ</th><th></th></tr></thead>
+    <thead><tr><th style="width:44px">ลำดับ</th><th>ชื่อ-นามสกุล</th><th>ตำแหน่ง / ระดับ</th><th>ฝ่าย</th><th>อาหาร / แพ้อาหาร</th><th>Email</th><th>รุ่น</th><th>สถานะ</th><th></th></tr></thead>
     <tbody>${rows.map((x, i) => `<tr${x.status === 'cancel' ? ' class="bk-off"' : ''}>
       <td class="muted">${i + 1}</td>
-      <td><b>${esc(x.fullName)}</b><br><small class="mono muted">${esc(x.employeeId)}</small></td>
+      <td><b>${esc(x.fullName)}</b>${x.nickname ? ` (${esc(x.nickname)})` : ''}<br><small class="mono muted">${esc(x.employeeId)}</small></td>
       <td>${esc(joinPosLevel(x.position, x.level) || '-')}${x.academicPosition || x.adminPosition ? `<br><small class="muted">${esc([x.academicPosition, x.adminPosition].filter(Boolean).join(' · '))}</small>` : ''}</td>
       <td>${esc(deptTxt(x.department, x) || '-')}</td>
+      <td>${x.status === 'decline' ? '-' : x.foodType || x.allergy ? `${esc(BK_FOOD[x.foodType] || 'ยังไม่ระบุ')}<br><small class="${bkHasAllergy(x) ? 'bk-alg' : 'muted'}">${bkHasAllergy(x) ? 'แพ้: ' : ''}${esc(x.allergy || 'ยังไม่ระบุการแพ้')}</small>` : '<small class="muted">ยังไม่ระบุ</small>'}</td>
       <td class="small">${esc(x.email || '-')}</td>
       <td style="white-space:nowrap">${esc(bkRunName(x.runId))}</td>
-      <td>${bkBookBadge(x)}<br><small class="muted">จอง ${esc(thStamp(x.createdAt))}</small>${x.supAck === 'Y' ? '<br><small class="bk-ok">ขออนุญาตผู้บังคับบัญชาแล้ว</small>' : ''}${x.status === 'cancel' ? `<br><small class="muted">${x.cancelBy === 'self' ? 'ยกเลิกเอง' : 'ยกเลิกโดย ' + esc(x.cancelBy)}${x.cancelNote ? ' · ' + esc(x.cancelNote) : ''}</small>` : ''}</td>
-      <td>${x.status !== 'cancel' ? `<div class="actions"><button class="icon-btn danger" data-action="bkStaffCancel" data-id="${esc(x.id)}" title="ยกเลิกรายชื่อนี้"><span class="msr">person_remove</span></button></div>` : ''}</td></tr>`).join('')}</tbody></table></div>`
+      <td>${bkBookBadge(x)}<br><small class="muted">${x.status === 'decline' ? 'แจ้ง ' + esc(thStamp(x.declineAt)) : 'จอง ' + esc(thStamp(x.createdAt))}</small>${x.status === 'decline' ? `<br><small>เนื่องจาก: ${esc(x.declineReason)}</small>` : ''}${x.supAck === 'Y' ? '<br><small class="bk-ok">ขออนุญาตผู้บังคับบัญชาแล้ว</small>' : ''}${x.status === 'cancel' ? `<br><small class="muted">${x.cancelBy === 'self' ? 'ยกเลิกเอง' : 'ยกเลิกโดย ' + esc(x.cancelBy)}${x.cancelNote ? ' · ' + esc(x.cancelNote) : ''}</small>` : ''}</td>
+      <td>${bkLive(x) ? `<div class="actions"><button class="icon-btn danger" data-action="bkStaffCancel" data-id="${esc(x.id)}" title="ยกเลิกรายชื่อนี้"><span class="msr">person_remove</span></button></div>` : ''}</td></tr>`).join('')}</tbody></table></div>`
     : emptyState('groups', R.rows.length ? 'ไม่พบรายชื่อ' : 'ยังไม่มีผู้จอง', R.rows.length ? 'ลองเปลี่ยนตัวกรอง' : 'เมื่อบุคลากรจอง รายชื่อจะแสดงที่นี่')}</div>`;
 }
 function bkStaffCancel(id) {
@@ -6073,17 +6155,18 @@ function bkRosterXlsx() {
   const R = S.bk.roster, rows = bkRosterRows();
   if (!rows.length) return toast('ไม่มีรายชื่อตามตัวกรองที่เลือก', 'err');
   const head = ['ลำดับ', 'รุ่น', 'สถานะ', 'ลำดับสำรอง', 'รหัสบุคลากร', 'ชื่อ-นามสกุล', 'ตำแหน่ง', 'ระดับ', 'ตำแหน่งทางวิชาการ', 'ตำแหน่งทางบริหาร', 'ฝ่าย', 'ฝ่ายที่ปฏิบัติงาน', 'หน่วยงาน', 'Email',
-    'ขออนุญาตผู้บังคับบัญชาแล้ว (เวลาที่ยืนยัน)', 'จองเมื่อ', 'เลื่อนจากสำรองเมื่อ', 'ยกเลิกเมื่อ', 'ยกเลิกโดย', 'เหตุผลการยกเลิก'];
+    'ขออนุญาตผู้บังคับบัญชาแล้ว (เวลาที่ยืนยัน)', 'จองเมื่อ', 'เลื่อนจากสำรองเมื่อ', 'ยกเลิกเมื่อ', 'ยกเลิกโดย', 'เหตุผลการยกเลิก', 'ชื่อเล่น', 'ประเภทอาหาร', 'แพ้อาหาร', 'ไม่เข้าร่วมเนื่องจาก', 'แจ้งไม่เข้าร่วมเมื่อ'];
   const out = [[R.course.title], ['จัดโดย ' + R.course.organizer + ' · ข้อมูล ณ ' + new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })], [], head];
   const st = { 0: 1, 3: 2 };
   rows.forEach((x, i) => { out.push([i + 1, bkRunName(x.runId), (BK_BST[x.status] || [x.status])[0], x.waitNo || '', x.employeeId, x.fullName, x.position || '', x.level || '', x.academicPosition || '', x.adminPosition || '',
-    x.department || '', workDeptOf(x), x.unit || '', x.email || '', x.supAck === 'Y' ? thStamp(x.supAckAt) : '', thStamp(x.createdAt), x.promotedAt ? thStamp(x.promotedAt) : '',
-    x.cancelAt ? thStamp(x.cancelAt) : '', x.cancelBy === 'self' ? 'ผู้จอง' : x.cancelBy || '', x.cancelNote || '']); st[out.length - 1] = 3; });
-  const s2 = [['รุ่น', 'วันที่ / เวลา', 'สถานที่', 'รูปแบบ', 'จำนวนที่รับ', 'จองสำเร็จ', 'สำรอง']];
-  R.runs.forEach(r => s2.push([bkRunLabel(r, R.course), bkWhen(r), r.place || '', BK_MODE_LONG[r.mode] || r.mode, r.capacity || 'ไม่จำกัด', r.booked, r.wait]));
+    x.department || '', workDeptOf(x), x.unit || '', x.email || '', x.supAck === 'Y' ? thStamp(x.supAckAt) : '', x.status === 'decline' ? '' : thStamp(x.createdAt), x.promotedAt ? thStamp(x.promotedAt) : '',
+    x.cancelAt ? thStamp(x.cancelAt) : '', x.cancelBy === 'self' ? 'ผู้จอง' : x.cancelBy || '', x.cancelNote || '',
+    x.nickname || '', BK_FOOD[x.foodType] || '', x.allergy || '', x.declineReason || '', x.declineAt ? thStamp(x.declineAt) : '']); st[out.length - 1] = 3; });
+  const s2 = [['รุ่น', 'วันที่ / เวลา', 'สถานที่', 'รูปแบบ', 'จำนวนที่รับ', 'จองสำเร็จ', 'สำรอง', 'ไม่เข้าร่วม', 'อาหารปกติ', 'มังสวิรัติ', 'อิสลาม', 'ยังไม่ระบุอาหาร', 'แพ้อาหาร (คน)']];
+  R.runs.forEach(r => { const t = bkStat(r.id); s2.push([bkRunLabel(r, R.course), bkWhen(r), r.place || '', BK_MODE_LONG[r.mode] || r.mode, r.capacity || 'ไม่จำกัด', t.booked, t.wait, t.decline, t.normal, t.veg, t.halal, t.none, t.allergy]); });
   const st2 = { 0: 2 }; for (let i = 1; i < s2.length; i++) st2[i] = 3;
-  const blob = xlsxBlob([{ name: 'รายชื่อผู้จอง', rows: out, styles: st, widths: [7, 14, 11, 9, 12, 26, 22, 7, 16, 20, 22, 22, 20, 26, 20, 16, 16, 16, 12, 26], merges: ['A1:K1', 'A2:K2'], freeze: 4 },
-    { name: 'สรุปรายรุ่น', rows: s2, styles: st2, widths: [16, 30, 30, 22, 12, 10, 8] }]);
+  const blob = xlsxBlob([{ name: 'รายชื่อผู้จอง', rows: out, styles: st, widths: [7, 14, 11, 9, 12, 26, 22, 7, 16, 20, 22, 22, 20, 26, 20, 16, 16, 16, 12, 26, 12, 13, 26, 34, 18], merges: ['A1:K1', 'A2:K2'], freeze: 4 },
+    { name: 'สรุปรายรุ่น', rows: s2, styles: st2, widths: [16, 30, 30, 22, 12, 10, 8, 11, 11, 11, 9, 15, 14] }]);
   const fn = 'รายชื่อผู้จอง_' + safeName(R.course.title) + '.xlsx';
   saveBlobAs(blob, fn); toast('ดาวน์โหลด ' + fn + ' แล้ว (' + rows.length + ' คน)');
 }
@@ -6096,7 +6179,7 @@ async function bkRosterPrint() {
   const logo = await fmLogo();
   const E = fmEsc;
   const tbl = (list, title) => `<h3>${E(title)} (${list.length} คน)</h3><table><thead><tr><th style="width:34px">ที่</th><th style="width:70px">รหัสบุคลากร</th><th>ชื่อ-นามสกุล</th><th>ตำแหน่ง</th><th>ฝ่าย</th><th style="width:120px">ลายมือชื่อ</th></tr></thead>
-    <tbody>${list.map((x, i) => `<tr><td class="c">${i + 1}</td><td class="c">${E(x.employeeId)}</td><td>${E(x.fullName)}</td><td>${E(joinPosLevel(x.position, x.level))}</td><td>${E(x.department || '')}</td><td></td></tr>`).join('')}</tbody></table>`;
+    <tbody>${list.map((x, i) => `<tr><td class="c">${i + 1}</td><td class="c">${E(x.employeeId)}</td><td>${E(x.fullName)}${x.nickname ? ' (' + E(x.nickname) + ')' : ''}</td><td>${E(joinPosLevel(x.position, x.level))}</td><td>${E(x.department || '')}</td><td></td></tr>`).join('')}</tbody></table>`;
   const pages = groups.map(g => `<section class="pg">
     <div class="hd">${logo ? `<img src="${logo}" alt="">` : ''}<div><b>โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา สภากาชาดไทย</b><div>${E(BK_ORG)}</div></div></div>
     <h2>ใบลงชื่อผู้เข้าร่วม: ${E(R.course.title)}</h2>
@@ -6123,11 +6206,12 @@ async function bkAction(a, d) {
     case 'bkRefresh': return busy(async () => { await loadBk(); render(); });
     case 'bkBook': return bkBookOpen(d.id);
     case 'bkCancelMine': return bkCancelMine(d.id);
+    case 'bkDeclineView': { const m = ((S.bk.data || {}).mine || []).find(x => x.id === d.id); return m && bkDeclinePopup(m); }
     case 'bkCourseNew': return bkCourseForm(null);
     case 'bkCourseEdit': return bkCourseForm(bkCourseById(d.id));
     case 'bkCourseDel': {
       const c = bkCourseById(d.id); if (!c) return;
-      const nb = c.runs.reduce((n, r) => n + r.booked + r.wait, 0);
+      const nb = c.runs.reduce((n, r) => n + r.booked + r.wait + (r.decline || 0), 0);
       if (!(await confirmBox('ลบกิจกรรม/โครงการ "' + c.title + '" ?', 'รุ่นทั้งหมด ' + c.runs.length + ' รุ่น และรายชื่อผู้จอง ' + nb + ' คนจะถูกลบด้วย (แนะนำให้ดาวน์โหลด Excel รายชื่อก่อน) — กู้คืนไม่ได้'))) return;
       return busy(async () => { await api('bkDeleteCourse', S.token, c.id); await loadBk(); render(); }, 'ลบกิจกรรม/โครงการแล้ว');
     }
@@ -6136,7 +6220,7 @@ async function bkAction(a, d) {
     case 'bkRunToggle': return bkRunToggle(d.id);
     case 'bkRunDel': {
       const x = bkRunById(d.id); if (!x) return;
-      if (!(await confirmBox('ลบ "' + bkRunLabel(x.r, x.c) + '" ของ ' + x.c.title + ' ?', 'รายชื่อผู้จอง ' + (x.r.booked + x.r.wait) + ' คนของรุ่นนี้จะถูกลบด้วย — กู้คืนไม่ได้'))) return;
+      if (!(await confirmBox('ลบ "' + bkRunLabel(x.r, x.c) + '" ของ ' + x.c.title + ' ?', 'รายชื่อผู้จอง ' + (x.r.booked + x.r.wait + (x.r.decline || 0)) + ' คนของรุ่นนี้จะถูกลบด้วย — กู้คืนไม่ได้'))) return;
       return busy(async () => { await api('bkDeleteRun', S.token, x.r.id); await loadBk(); render(); }, 'ลบรุ่นแล้ว');
     }
     case 'bkRoster': return busy(async () => { S.bk.rRun = ''; S.bk.rSt = 'active'; S.bk.rQ = ''; await bkLoadRoster(d.id); render(); window.scrollTo(0, 0); });
@@ -6208,7 +6292,7 @@ async function loadMyCourses() {
 function myBkList() {
   const d = S.bk.data;
   if (!d || !canSee('booking')) return null;
-  const st = m => m.status === 'cancel' ? 'cancel' : !m.run ? 'gone' : bkRunPast(m.run) ? (m.status === 'booked' ? 'done' : 'gone') : 'todo';
+  const st = m => m.status === 'cancel' || m.status === 'decline' ? m.status : !m.run ? 'gone' : bkRunPast(m.run) ? (m.status === 'booked' ? 'done' : 'gone') : 'todo';
   return d.mine.map(m => Object.assign({}, m, { _st: st(m) }));
 }
 function renderMyCourses() {
@@ -6246,7 +6330,7 @@ function renderMyCourses() {
       <td style="white-space:nowrap">${esc(bkWhen(r))}</td>
       <td>${esc(r ? r.place || '-' : '-')}${r ? '<br>' + bkModeBadge(r.mode) : ''}${r && r.meetUrl && m.status === 'booked' && m._st === 'todo' ? `<br><a class="link small" href="${esc(r.meetUrl)}" target="_blank" rel="noopener"><span class="msr" style="font-size:14px;vertical-align:-2px">videocam</span>ลิงก์ห้องประชุมออนไลน์</a>` : ''}</td>
       <td>${m._st === 'done' ? '<span class="badge b-green">ผ่านไปแล้ว</span>' : bkBookBadge(m)}</td>
-      <td style="text-align:right">${m.canCancel ? `<button class="btn btn-light btn-sm" data-action="bkCancelMine" data-id="${esc(m.id)}"><span class="msr">event_busy</span>ยกเลิก</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div></div>`
+      <td style="text-align:right">${m.status === 'decline' ? `<button class="btn btn-light btn-sm" data-action="bkDeclineView" data-id="${esc(m.id)}"><span class="msr">info</span>สิ่งที่ต้องดำเนินการ</button>` : m.canCancel ? `<button class="btn btn-light btn-sm" data-action="bkCancelMine" data-id="${esc(m.id)}"><span class="msr">event_busy</span>ยกเลิก</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div></div>`
     : empty('event_available', q ? 'ไม่พบกิจกรรมตามคำค้นหา' : !bk.length ? 'ยังไม่มีการจองกิจกรรม/โครงการ' : tab === 'done' ? 'ยังไม่มีกิจกรรมที่ผ่านไปแล้ว' : tab === 'todo' ? 'ไม่มีกิจกรรมที่รอเข้าร่วม' : 'ยังไม่มีการจองกิจกรรม/โครงการ',
       q ? 'ลองเปลี่ยนคำค้นหา' : 'จองกิจกรรมได้ที่เมนู <a class="link" data-go="booking">จองกิจกรรม/โครงการ</a>')}` : ''}
   ${dvAll ? dvMyHtml(dvIn(tab), tab, empty) : ''}`;
