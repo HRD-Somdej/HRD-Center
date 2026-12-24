@@ -1319,8 +1319,8 @@ const APP_INFO = {
   TITLE: 'ศูนย์รวมระบบงานพัฒนาบุคลากร',
   ORG: 'โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา',
   DEPT: 'งานพัฒนาบุคลากร ฝ่ายทรัพยากรบุคคล',
-  VERSION: '4.37.0',
-  BUILD: '2569-12-24.1'   // ต้องตรงกับ APP.BUILD ใน Code.gs
+  VERSION: '4.38.0',
+  BUILD: '2569-12-24.2'   // ต้องตรงกับ APP.BUILD ใน Code.gs
 };
 const HRC_WEB_DEFAULT = 'https://hr-somdej.github.io/hr-connect/';
 /** หน้าที่เปิดตรงได้จากลิงก์ ?page=… (เช่น เมนูย่อยในแอป HR Connect) */
@@ -5768,6 +5768,33 @@ function bkDeclinePopup(m) {
       <div class="bk-dmsg"><span class="msr">warning</span><div>${bkLinks(bkDeclineText(m.declineMsg, c.organizer))}</div></div>
       <small class="hint" style="display:block;margin-top:10px">เปิดอ่านข้อความนี้ซ้ำได้ที่แท็บ "การจองของฉัน"</small></div>` });
 }
+/* build 2569-12-24.2: ไม่เข้าร่วม = กรอกเหตุผล → (1) อ่านสิ่งที่ต้องดำเนินการ กดรับทราบ → (2) กดยืนยันอีกครั้ง จึงบันทึก · ออกกลางทาง = ดำเนินการไม่สำเร็จ ไม่บันทึก
+ * p = { c, r, reason } · รอ 60 ms ให้ป๊อปอัปก่อนหน้าปิดก่อนเปิดอันถัดไป */
+function bkDeclineSum(p) {
+  return `<div class="bk-sum"><b>${esc(p.c.title)}</b><div>${p.r.name ? esc(p.r.name) + ' · ' : ''}${esc(bkWhen(p.r))}</div><div>ไม่เข้าร่วม เนื่องจาก: ${esc(p.reason)}</div></div>`;
+}
+function bkDeclineAck(p) {
+  openModal({ title: 'สิ่งที่ต้องดำเนินการ เมื่อไม่เข้าร่วม', icon: 'warning', okText: 'รับทราบ', okClass: 'btn-warn', confirmCancel: false, cancelText: 'ยกเลิก',
+    body: `<div id="bkAckStep">${bkDeclineSum(p)}
+      <div class="bk-dmsg"><span class="msr">warning</span><div>${bkLinks(bkDeclineText(p.c.declineMsg, p.c.organizer))}</div></div>
+      <small class="hint" style="display:block;margin-top:10px">ขั้นที่ 1 จาก 2 · กดรับทราบแล้ว ต้องกดยืนยันอีกครั้ง ระบบจึงจะบันทึก</small></div>`,
+    onOk: () => { setTimeout(() => bkDeclineConfirm(p), 60); }, onCancel: () => bkDeclineFail(p, bkDeclineAck) });
+}
+function bkDeclineConfirm(p) {
+  openModal({ title: 'ยืนยันไม่เข้าร่วมอีกครั้ง', icon: 'person_off', okText: 'ยืนยันไม่เข้าร่วม', okClass: 'btn-danger', confirmCancel: false, cancelText: 'ไม่ยืนยัน',
+    body: `<div id="bkConfirmStep">${bkDeclineSum(p)}
+      <div class="pf-warn"><span class="msr">info</span><span>ขั้นที่ 2 จาก 2 · ท่านรับทราบสิ่งที่ต้องดำเนินการแล้ว กรุณากด <b>ยืนยันไม่เข้าร่วม</b> หากไม่ยืนยัน ถือว่า<b>ดำเนินการไม่สำเร็จ</b> และระบบจะไม่บันทึก</span></div></div>`,
+    onOk: async () => {
+      S.bk.data = await api('bkDecline', S.token, p.r.id, p.reason, true);
+      bkSetSum(); render(); toast('ดำเนินการสำเร็จ · บันทึกว่าไม่เข้าร่วมแล้ว');
+    }, onCancel: () => bkDeclineFail(p, bkDeclineConfirm) });
+}
+function bkDeclineFail(p, back) {
+  setTimeout(async () => {
+    if (!S.token || S.page !== 'booking') return;   // ออกจากระบบหรือเปลี่ยนหน้าไปแล้ว
+    if (await ask({ tone: 'danger', icon: 'error', title: 'ดำเนินการไม่สำเร็จ', message: 'ท่านยังไม่ได้ยืนยันไม่เข้าร่วม ระบบจึงไม่ได้บันทึกคำตอบครั้งนี้', okText: 'กลับไปดำเนินการต่อ', cancelText: 'ปิด' })) back(p);
+  }, 60);
+}
 
 /* ---------- แท็บ: กิจกรรมที่เปิดรับจอง ---------- */
 function bkOpenHtml() {
@@ -5834,7 +5861,7 @@ function bkBookOpen(runId) {
     $('#bkNoFs').disabled = a !== 'N'; $('#bkNoFs').classList.toggle('hidden', a !== 'N');
     const ok = $('#mOk'); ok.classList.toggle('hidden', !a);
     ok.className = ok.className.replace(/btn-(warn|primary|danger)/, a === 'N' ? 'btn-danger' : r.full ? 'btn-warn' : 'btn-primary');
-    $('.btn-label', ok).textContent = a === 'N' ? 'ยืนยันไม่เข้าร่วม' : r.full ? 'ยืนยันจองเป็นผู้สำรอง' : 'ยืนยันการจอง';
+    $('.btn-label', ok).textContent = a === 'N' ? 'ถัดไป' : r.full ? 'ยืนยันจองเป็นผู้สำรอง' : 'ยืนยันการจอง';
     if (food) { const y = ($('#mForm input[name="allergyHas"]:checked') || {}).value === 'Y'; $('#bkAlgTxt').classList.toggle('hidden', !y); }
   };
   const row = (k, v) => `<div class="bk-pi"><span>${esc(k)}</span><b>${esc(v || '-')}</b></div>`;
@@ -5847,7 +5874,7 @@ function bkBookOpen(runId) {
       <div class="bk-att" id="bkAtt"><label class="y"><input type="radio" name="attend" value="Y"><span class="msr">check_circle</span>เข้าร่วม</label><label class="n"><input type="radio" name="attend" value="N"><span class="msr">cancel</span>ไม่เข้าร่วม</label></div>
       <fieldset class="bk-fs hidden" id="bkNoFs" disabled>
         <label class="field" id="bkNoBox" style="margin-top:12px"><span>ไม่เข้าร่วม เนื่องจาก <span class="req">*</span></span><textarea class="input" id="bkReason" name="declineReason" rows="3" maxlength="500" placeholder="เช่น ติดภารกิจ อยู่ระหว่างลา">${esc(dec ? dec.declineReason : '')}</textarea></label>
-        <small class="hint">เมื่อกดยืนยัน ระบบจะแสดงสิ่งที่ท่านต้องดำเนินการต่อ</small>
+        <small class="hint">ขั้นถัดไป: อ่านสิ่งที่ต้องดำเนินการ กดรับทราบ แล้วกดยืนยันอีกครั้ง ระบบจึงจะบันทึก</small>
       </fieldset>
       <fieldset class="bk-fs hidden" id="bkJoinFs" disabled>
       ${r.full ? `<div class="pf-warn" id="bkFullNote"><span class="msr">hourglass_top</span><span>รุ่นนี้มีผู้จองเต็ม ${r.capacity} ที่นั่งแล้ว ท่านจะอยู่ใน<b>รายชื่อสำรองลำดับที่ ${r.wait + 1}</b> เมื่อมีที่นั่งว่าง ระบบจะเลื่อนให้อัตโนมัติและแจ้งทางอีเมล</span></div>` : ''}
@@ -5884,10 +5911,7 @@ function bkBookOpen(runId) {
     onOk: async () => {
       const v = collect($('#mForm'));
       if (v.attend === 'N') {
-        const rd = await api('bkDecline', S.token, r.id, v.declineReason);
-        S.bk.data = rd; bkSetSum(); render(); toast('บันทึกว่าไม่เข้าร่วมแล้ว');
-        const m = rd.mine.find(z => z.id === rd.result.id);
-        if (m) setTimeout(() => bkDeclinePopup(m), 60);   // รอให้ป๊อปอัปเดิมปิดก่อน
+        setTimeout(() => bkDeclineAck({ c, r, reason: v.declineReason.trim() }), 60);   // ยังไม่บันทึก จนกว่าจะรับทราบและยืนยันอีกครั้ง
         return;
       }
       const res = await api('bkBook', S.token, r.id, { email: v.email, academicPosition: v.academicPosition, adminPosition: v.adminPosition, supAck: true,
